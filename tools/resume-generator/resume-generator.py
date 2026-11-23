@@ -11,6 +11,7 @@ Usage from repository root:
 import argparse
 import base64
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from html import escape
@@ -83,6 +84,46 @@ def _extract_bullets(lines):
         if m:
             out.append(m.group(1).strip())
     return out
+
+
+def _parse_projects(lines):
+    """Parse projects section.
+
+    Expected markdown convention (each project):
+        **Title**          ← bold line alone → project title
+                           ← blank line
+        Description text   ← plain paragraph → description
+                           ← blank line
+        - bullet           ← top-level bullets → achievement list
+        - bullet
+
+    Returns list of (title, description, [bullet_texts]).
+    """
+    projects = []
+    current_title = None
+    current_desc_parts = []
+    current_bullets = []
+
+    for l in lines:
+        title_m = re.match(r"^\*\*(.+?)\*\*\s*$", l)
+        bullet_m = re.match(r"^[-•]\s+(.+)", l)
+        stripped = l.strip()
+
+        if title_m:
+            if current_title is not None:
+                projects.append((current_title, " ".join(current_desc_parts), current_bullets))
+            current_title = title_m.group(1).strip()
+            current_desc_parts = []
+            current_bullets = []
+        elif bullet_m and current_title is not None:
+            current_bullets.append(bullet_m.group(1).strip())
+        elif stripped and stripped != "---" and current_title is not None and not current_bullets:
+            current_desc_parts.append(stripped)
+
+    if current_title is not None:
+        projects.append((current_title, " ".join(current_desc_parts), current_bullets))
+
+    return projects
 
 
 def _parse_education(lines):
@@ -242,7 +283,7 @@ def parse_resume(md_path: Path) -> ResumeData:
         elif "certification" in nl:
             data.certifications = _extract_bullets(slines)
         elif "project" in nl:
-            data.projects = _extract_bullets(slines)
+            data.projects = _parse_projects(slines)
         elif "background" in nl:
             data.background = _parse_background(slines)
         elif "tool" in nl and "software" in nl:
@@ -385,6 +426,39 @@ def render_inline_links(text: str) -> str:
 def create_bullet_list(items: list) -> str:
     lis = "".join(f"    <li>{render_inline_links(i)}</li>\n" for i in items)
     return f"  <ul>\n{lis}  </ul>\n"
+
+
+def render_inline_bold_links(text: str) -> str:
+    """Escape text, rendering **bold** as <strong> and [label](url) as <a>."""
+    parts = re.split(r"(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))", text)
+    out = []
+    for p in parts:
+        bold = re.fullmatch(r"\*\*([^*]+)\*\*", p)
+        link = re.fullmatch(r"\[([^\]]+)\]\(([^)]+)\)", p)
+        if bold:
+            out.append(f"<strong>{esc(bold.group(1))}</strong>")
+        elif link:
+            out.append(f'<a href="{esc(link.group(2))}">{esc(link.group(1))}</a>')
+        else:
+            out.append(esc(p))
+    return "".join(out)
+
+
+def create_projects_html(projects: list) -> str:
+    """Render project entries: title (blue bold) + description paragraph + bullet list."""
+    parts = []
+    for title, desc, bullets in projects:
+        bullet_lis = "".join(f"    <li>{render_inline_links(b)}</li>\n" for b in bullets)
+        bullet_html = f"  <ul>\n{bullet_lis}  </ul>\n" if bullets else ""
+        desc_html = f"  <p>{render_inline_links(desc)}</p>\n" if desc else ""
+        parts.append(
+            f'<div class="proj-entry">\n'
+            f'  <div class="proj-title">{esc(title)}</div>\n'
+            f"{desc_html}"
+            f"{bullet_html}"
+            f"</div>\n"
+        )
+    return "".join(parts)
 
 
 def create_experience_block(exp: Experience, eyebrow: str = "") -> str:
@@ -532,6 +606,16 @@ def fpt_base_css(colors: dict) -> str:
   li {{ margin: 0.28rem 0; }}
   li::marker {{ color: var(--fpt-orange); }}
   li li::marker {{ color: var(--fpt-light-blue); }}
+
+  .proj-entry {{ margin-bottom: 1.2rem; }}
+  .proj-entry a, .proj-entry p a {{ color: #0070c0; text-decoration: none; }}
+  .proj-entry a:hover {{ text-decoration: underline; }}
+  .proj-title {{
+    color: var(--fpt-dark-blue);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.2rem;
+  }}
 
   .masthead {{
     display: flex; align-items: flex-start;
@@ -698,7 +782,7 @@ def render_fpt_slide(data: ResumeData, logo_b64: str, colors: dict) -> str:
 
     # Slide 3: projects (if present)
     if data.projects:
-        proj_html = create_bullet_list(data.projects)
+        proj_html = create_projects_html(data.projects)
         slides.append(
             '<section class="slide" id="projects" data-title="Projects &amp; Awards">\n'
             f"{create_section('Individual Projects & Award', proj_html)}"
@@ -806,7 +890,7 @@ def render_fpt_pdf(data: ResumeData, logo_b64: str, colors: dict) -> str:
 
     if data.projects:
         sections.append(
-            create_section("Individual Projects & Award", create_bullet_list(data.projects))
+            create_section("Individual Projects & Award", create_projects_html(data.projects))
         )
 
     bg_items = "".join(
@@ -1260,17 +1344,23 @@ def render_vintage_slide(data: ResumeData) -> str:
 
     # Projects (optional)
     if data.projects:
-        proj_items = ""
-        for p in data.projects:
-            proj_items += f"  <li>{esc(p)}</li>\n"
+        proj_content = ""
+        for title, desc, bullets in data.projects:
+            bullet_lis = "".join(f"    <li>{esc(b)}</li>\n" for b in bullets)
+            bullet_html = f'  <ul class="tight">\n{bullet_lis}  </ul>\n' if bullets else ""
+            desc_html = f"  <p>{render_inline_links(desc)}</p>\n" if desc else ""
+            proj_content += (
+                f'<div style="margin-bottom:clamp(12px,1.6vw,20px);">\n'
+                f'  <div class="job-role">{esc(title)}</div>\n'
+                f"{desc_html}"
+                f"{bullet_html}"
+                f"</div>\n"
+            )
         slides.append(
             '<section class="slide">\n'
             f"{_vintage_slide_top('Achievements', sec, total)}"
             '<h2 class="h-sec">Projects <span class="amp">&amp;</span> Awards</h2>\n'
-            '<div class="body">\n'
-            f'  <ul class="items" style="justify-content:center;gap:clamp(14px,2vw,26px);">'
-            f'\n{proj_items}  </ul>\n'
-            "</div>\n"
+            f'<div class="body">\n{proj_content}</div>\n'
             "</section>\n"
         )
         sec += 1
@@ -1450,8 +1540,171 @@ go(0);"""
 OUTPUT_MAP = {
     "resume-fpt-slide": "resume-fpt-slides.html",
     "resume-fpt-pdf": "resume-fpt-style.html",
+    "resume-fpt-pdf-file": "resume-fpt-style.html",
     "resume-vintage-slide": "resume-vintage-style.html",
+    "resume-vintage-pdf-file": "resume-vintage-style.html",
 }
+
+PDF_OUTPUT = {
+    "resume-fpt-pdf-file": "resume-fpt.pdf",
+    "resume-vintage-pdf-file": "resume-vintage.pdf",
+}
+
+EDGE_CANDIDATES = [
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+]
+
+
+def _find_browser() -> str | None:
+    for p in EDGE_CANDIDATES:
+        if Path(p).exists():
+            return p
+    return None
+
+
+def export_pdf(html_path: Path, pdf_path: Path) -> None:
+    """Export HTML to PDF via Chrome DevTools Protocol (no header/footer)."""
+    import json, socket, time, threading, urllib.request
+    browser = _find_browser()
+    if not browser:
+        print("No Edge/Chrome found — cannot generate PDF automatically.", file=sys.stderr)
+        sys.exit(1)
+
+    port = 9223
+    proc = subprocess.Popen(
+        [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-sandbox",
+            "--disable-extensions",
+            f"--remote-debugging-port={port}",
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    try:
+        # Wait for debugger endpoint
+        for _ in range(20):
+            try:
+                urllib.request.urlopen(f"http://localhost:{port}/json/version", timeout=1)
+                break
+            except Exception:
+                time.sleep(0.3)
+
+        # Open a new target with our file URL
+        file_url = html_path.as_uri()
+        req = urllib.request.Request(
+            f"http://localhost:{port}/json/new?{file_url}", method="PUT"
+        )
+        resp = urllib.request.urlopen(req)
+        target = json.loads(resp.read())
+        ws_url = target["webSocketDebuggerUrl"]  # e.g. ws://localhost:9223/devtools/page/xxx
+
+        # Minimal WebSocket client using raw socket
+        host, path = ws_url.replace("ws://", "").split("/", 1)
+        ws_host, ws_port = (host.split(":") + ["80"])[:2]
+        path = "/" + path
+
+        sock = socket.create_connection((ws_host, int(ws_port)))
+        # HTTP upgrade handshake
+        import hashlib, base64 as _b64
+        key = _b64.b64encode(b"resumegen12345678").decode()
+        handshake = (
+            f"GET {path} HTTP/1.1\r\n"
+            f"Host: {host}\r\n"
+            "Upgrade: websocket\r\n"
+            "Connection: Upgrade\r\n"
+            f"Sec-WebSocket-Key: {key}\r\n"
+            "Sec-WebSocket-Version: 13\r\n\r\n"
+        )
+        sock.sendall(handshake.encode())
+        # Read until end of HTTP response headers
+        buf = b""
+        while b"\r\n\r\n" not in buf:
+            buf += sock.recv(4096)
+
+        def ws_send(msg: dict):
+            data = json.dumps(msg).encode()
+            length = len(data)
+            mask_key = b"\x00\x00\x00\x00"
+            if length < 126:
+                header = bytes([0x81, 0x80 | length]) + mask_key
+            elif length < 65536:
+                header = bytes([0x81, 0xFE, length >> 8, length & 0xFF]) + mask_key
+            else:
+                header = bytes([0x81, 0xFF]) + length.to_bytes(8, "big") + mask_key
+            sock.sendall(header + data)
+
+        def ws_recv() -> dict:
+            # Read WebSocket frame
+            head = b""
+            while len(head) < 2:
+                head += sock.recv(2 - len(head))
+            payload_len = head[1] & 0x7F
+            if payload_len == 126:
+                b = b""
+                while len(b) < 2: b += sock.recv(2 - len(b))
+                payload_len = int.from_bytes(b, "big")
+            elif payload_len == 127:
+                b = b""
+                while len(b) < 8: b += sock.recv(8 - len(b))
+                payload_len = int.from_bytes(b, "big")
+            data = b""
+            while len(data) < payload_len:
+                data += sock.recv(payload_len - len(data))
+            return json.loads(data.decode())
+
+        # Enable Page domain
+        ws_send({"id": 1, "method": "Page.enable"})
+        ws_recv()
+
+        # Navigate and wait for the navigate response (id=2)
+        ws_send({"id": 2, "method": "Page.navigate", "params": {"url": file_url}})
+        sock.settimeout(10)
+        try:
+            while True:
+                msg = ws_recv()
+                if msg.get("id") == 2:
+                    break
+        except Exception:
+            pass
+        sock.settimeout(None)
+        # Give page JS/CSS time to finish rendering
+        time.sleep(1)
+
+        # Print to PDF without header/footer
+        sock.settimeout(30)
+        ws_send({
+            "id": 3,
+            "method": "Page.printToPDF",
+            "params": {
+                "displayHeaderFooter": False,
+                "printBackground": True,
+                "marginTop": 0.4,
+                "marginBottom": 0.4,
+                "marginLeft": 0.4,
+                "marginRight": 0.4,
+                "paperWidth": 8.5,
+                "paperHeight": 11,
+            },
+        })
+        result = None
+        while True:
+            msg = ws_recv()
+            if msg.get("id") == 3:
+                result = msg
+                break
+        sock.close()
+
+        pdf_bytes = base64.b64decode(result["result"]["data"])
+        pdf_path.write_bytes(pdf_bytes)
+        print(f"PDF written: {pdf_path}")
+    finally:
+        proc.terminate()
 
 
 def main():
@@ -1478,7 +1731,7 @@ def main():
 
     data = parse_resume(md_path)
 
-    if args.format in ("resume-fpt-slide", "resume-fpt-pdf"):
+    if args.format in ("resume-fpt-slide", "resume-fpt-pdf", "resume-fpt-pdf-file"):
         if not theme_path.exists():
             print(f"Error: {theme_path} not found", file=sys.stderr)
             sys.exit(1)
@@ -1499,6 +1752,10 @@ def main():
     out_file = out_dir / OUTPUT_MAP[args.format]
     out_file.write_text(html, encoding="utf-8")
     print(f"Written: {out_file}")
+
+    if args.format in PDF_OUTPUT:
+        pdf_path = out_dir / PDF_OUTPUT[args.format]
+        export_pdf(out_file, pdf_path)
 
 
 if __name__ == "__main__":
