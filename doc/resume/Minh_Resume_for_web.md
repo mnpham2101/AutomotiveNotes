@@ -8,7 +8,7 @@ Phone: 096.462.7117 | Email: <mnpham1986@gmail.com>
 
 ## Objective
 
-Looking for a career as C/C++ developer.
+Looking for a career as C/C++ developer, Automotive developer
 
 ---
 
@@ -40,15 +40,28 @@ Looking for a career as C/C++ developer.
 
 ## Software Tools
 
-- C/C++ programming (C++ 17), Google Unit Test
-- Python, Robot Framework, QXDM and Wireshark
-
+- C/C++ programming (C++ 17)
+- Python, Robot Framework
+- Agentic AI (Claude)
 ---
 
 ## Individual Projects & Award
 
-- FPT Automotive Hackathon, 2026. 4th place. Lead and make most contribution for V2X + ADAS in-car system of allowing mutual awareness for vehicle on NLOS obstruction, via V2X and in-car video feed. https://github.com/mnpham2101/FPT-Hackathon2026
-- Autosar AI-powered deepwiki page. (work in progress). AI-powered web application, running on local machine that accepts only user provided material and answered questions based on managed context, with clear citation.
+**FPT Automotive Hackathon, 2026. 4th place**
+
+Lead and make most contribution for V2X + ADAS in-car system of allowing mutual awareness for vehicle on NLOS obstruction, via V2X and in-car video feed. [GitHub](https://github.com/mnpham2101/FPT-Hackathon2026)
+
+- Architected a three-ECU UDP-over-Ethernet messaging system with ADAS sensor fusion to deliver risk-graded NLOS collision warnings; scalable to additional vehicle roles and sensor inputs without protocol changes.
+- Implemented ETSI CPM (Collective Perception Message) decoder in C++ to parse and validate V2X datagrams and forward structured perception objects over UDP-over-Ethernet; extensible to additional C2X message types (CAM, DENM) on the same pipeline.
+- Implemented Android Automotive OS (AAOS) IVI application in Kotlin to receive collision warnings over UDP-over-Ethernet and render a real-time vehicle-frame awareness view; extensible to additional warning sources and display modes.
+
+**Autosar AI Workspace (work in progress)**
+
+AI-assisted RAG application for AUTOSAR and Automotive SPICE document analysis; accepts user-provided materials only and answers with cited evidence grounded in those sources.
+
+- Architected a workspace-scoped RAG pipeline — document ingestion, semantic chunking, OpenAI embedding, and Qdrant vector search — to deliver grounded AUTOSAR and ASPICE compliance answers; scalable to additional automotive standards and document types.
+- Implemented Python ingestion tools to extract and chunk PDF, DOCX, and Markdown sources and index them as embedding vectors, with metadata tagging by workspace and AUTOSAR/ASPICE process ID; extensible to additional parsers and embedding providers.
+- Implemented a LangChain LCEL AI harness with AUTOSAR and ASPICE-specialised system prompts (traceability, consistency, verifiability) to orchestrate retrieval and answer generation; extensible with additional review personas and structured answer templates.
 
 ---
 
@@ -57,7 +70,7 @@ Looking for a career as C/C++ developer.
 ### FPT Software — Danang, Vietnam
 **Technical Lead, Principle Software Engineer** · Jan 2025 – Present
 
-Involved HMI development for Infotainment in vehicle and for CNC machine
+Involved HMI development for Infotainment in vehicle, and Phone As Key product testing.
 
 **Programming Tasks**
 
@@ -68,12 +81,12 @@ Involved HMI development for Infotainment in vehicle and for CNC machine
 **Technical Lead role**
 
 - Perform code reviews, ensure consistent coding convention and best practice.
-- Communicate directly with customer to address progress, feedbacks, and update requirements. Deliver to customer solutions in timely manner.
-- Involved in Testing for product Phone As Key in vehicle
+- Communicate directly with customer on project progress, requirement changes, and test coverage gaps; clearly articulate timing, blocking points, and proposed solutions.
 
 **Testing role**
 
-- Analyze current test cases for coverage, scope, be informed of product changes and testing needs. Perform Test Analysis and work with developer during SW1 analysis to ensure no requirement gaps, conflicts, testability, and traceability. Work in SW4 team.
+- Analyze current test cases for coverage, scope, be informed of product changes and testing needs. 
+- Perform Test Analysis and work with developer during SW1 analysis to ensure no requirement gaps, conflicts, testability, and traceability. Work in SW4 team.
 
 ### TMA Solutions — Hochiminh City, Vietnam
 **Senior Software Engineer** · Oct 2023 – Dec 2024
