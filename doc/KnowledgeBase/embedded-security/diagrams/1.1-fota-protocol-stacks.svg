@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="490" viewBox="0 0 900 490" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>FOTA Protocol Stacks</title>
+
+  <rect width="900" height="490" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="450" y="25" text-anchor="middle" fill="#0d2b45" font-size="16" font-weight="bold">FOTA Protocol Stacks</text>
+
+  <!-- Column headers -->
+  <text x="70" y="52" text-anchor="middle" fill="#546e7a" font-size="11" font-weight="bold">LAYER</text>
+  <text x="267" y="52" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="bold">HTTPS</text>
+  <text x="519" y="52" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="bold">MQTT</text>
+  <text x="771" y="52" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="bold">CoAP / LwM2M</text>
+
+  <!-- Vertical divider: label col from stack area -->
+  <line x1="140" y1="58" x2="140" y2="462" stroke="#cfd8dc" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- ======= ROW 1: OTA / FOTA Agent ======= -->
+  <!-- Label -->
+  <text x="70" y="90" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">OTA</text>
+  <text x="70" y="106" text-anchor="middle" fill="#37474f" font-size="11">Agent</text>
+
+  <!-- HTTPS -->
+  <rect x="145" y="62" width="244" height="65" rx="5" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5"/>
+  <text x="267" y="90" text-anchor="middle" fill="#1a237e" font-size="12" font-weight="bold">HTTP Client / OTA Agent</text>
+  <text x="267" y="108" text-anchor="middle" fill="#1a237e" font-size="11">esp_https_ota · libcurl · wget</text>
+
+  <!-- MQTT -->
+  <rect x="397" y="62" width="244" height="65" rx="5" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5"/>
+  <text x="519" y="90" text-anchor="middle" fill="#1a237e" font-size="12" font-weight="bold">MQTT OTA Agent / Subscriber</text>
+  <text x="519" y="108" text-anchor="middle" fill="#1a237e" font-size="11">AWS IoT OTA Agent · coreMQTT</text>
+
+  <!-- CoAP/LwM2M -->
+  <rect x="649" y="62" width="244" height="65" rx="5" fill="#e8eaf6" stroke="#3949ab" stroke-width="1.5"/>
+  <text x="771" y="90" text-anchor="middle" fill="#1a237e" font-size="12" font-weight="bold">LwM2M Firmware Object /5</text>
+  <text x="771" y="108" text-anchor="middle" fill="#1a237e" font-size="11">Push / Pull · block-wise transfer</text>
+
+  <!-- ======= ROW 2: Application Protocol ======= -->
+  <!-- Label -->
+  <text x="70" y="161" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">Application</text>
+  <text x="70" y="177" text-anchor="middle" fill="#37474f" font-size="11">Protocol</text>
+
+  <!-- HTTPS -->
+  <rect x="145" y="133" width="244" height="65" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="267" y="161" text-anchor="middle" fill="#0d2b45" font-size="12" font-weight="bold">HTTP/1.1 · HTTP/2</text>
+  <text x="267" y="179" text-anchor="middle" fill="#0d2b45" font-size="11">RFC 9110  ·  port 443</text>
+
+  <!-- MQTT -->
+  <rect x="397" y="133" width="244" height="65" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="519" y="161" text-anchor="middle" fill="#0d2b45" font-size="12" font-weight="bold">MQTT 3.1.1 · MQTT 5.0</text>
+  <text x="519" y="179" text-anchor="middle" fill="#0d2b45" font-size="11">port 8883 (TLS)  ·  1883 (plain)</text>
+
+  <!-- CoAP -->
+  <rect x="649" y="133" width="244" height="65" rx="5" fill="#e3f2fd" stroke="#1e88e5" stroke-width="1.5"/>
+  <text x="771" y="161" text-anchor="middle" fill="#0d2b45" font-size="12" font-weight="bold">CoAP (RFC 7252)</text>
+  <text x="771" y="179" text-anchor="middle" fill="#0d2b45" font-size="11">port 5684 (DTLS)  ·  5683 (plain)</text>
+
+  <!-- ======= ROW 3: Security ======= -->
+  <!-- Label -->
+  <text x="70" y="232" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">Security</text>
+  <text x="70" y="248" text-anchor="middle" fill="#37474f" font-size="11">Layer</text>
+
+  <!-- HTTPS -->
+  <rect x="145" y="204" width="244" height="65" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="267" y="232" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">TLS 1.2 / 1.3</text>
+  <text x="267" y="250" text-anchor="middle" fill="#bf360c" font-size="11">Server auth · mTLS (optional)</text>
+
+  <!-- MQTT -->
+  <rect x="397" y="204" width="244" height="65" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="519" y="232" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">TLS 1.2 / 1.3</text>
+  <text x="519" y="250" text-anchor="middle" fill="#bf360c" font-size="11">Client cert or username / password</text>
+
+  <!-- CoAP -->
+  <rect x="649" y="204" width="244" height="65" rx="5" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.5"/>
+  <text x="771" y="232" text-anchor="middle" fill="#bf360c" font-size="12" font-weight="bold">DTLS 1.2 · OSCORE</text>
+  <text x="771" y="250" text-anchor="middle" fill="#bf360c" font-size="11">PSK or X.509 · end-to-end option</text>
+
+  <!-- ======= ROW 4: Transport ======= -->
+  <!-- Label -->
+  <text x="70" y="303" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">Transport</text>
+  <text x="70" y="319" text-anchor="middle" fill="#37474f" font-size="11">Layer</text>
+
+  <!-- HTTPS -->
+  <rect x="145" y="275" width="244" height="65" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="267" y="303" text-anchor="middle" fill="#4a148c" font-size="12" font-weight="bold">TCP</text>
+  <text x="267" y="321" text-anchor="middle" fill="#4a148c" font-size="11">Reliable · ordered · stream</text>
+
+  <!-- MQTT -->
+  <rect x="397" y="275" width="244" height="65" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="519" y="303" text-anchor="middle" fill="#4a148c" font-size="12" font-weight="bold">TCP</text>
+  <text x="519" y="321" text-anchor="middle" fill="#4a148c" font-size="11">Reliable · ordered · stream</text>
+
+  <!-- CoAP -->
+  <rect x="649" y="275" width="244" height="65" rx="5" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.5"/>
+  <text x="771" y="303" text-anchor="middle" fill="#4a148c" font-size="12" font-weight="bold">UDP</text>
+  <text x="771" y="321" text-anchor="middle" fill="#4a148c" font-size="11">Lightweight · datagram · low overhead</text>
+
+  <!-- ======= ROW 5: Network IP (SHARED) ======= -->
+  <!-- Label -->
+  <text x="70" y="369" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">Network</text>
+  <text x="70" y="385" text-anchor="middle" fill="#37474f" font-size="11">Layer</text>
+
+  <rect x="145" y="346" width="748" height="55" rx="5" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="519" y="370" text-anchor="middle" fill="#1b5e20" font-size="12" font-weight="bold">Network — IP (IPv4 / IPv6)</text>
+  <text x="519" y="388" text-anchor="middle" fill="#1b5e20" font-size="11">Packet routing and addressing — shared across all three stacks</text>
+
+  <!-- ======= ROW 6: Link / Physical (SHARED) ======= -->
+  <!-- Label -->
+  <text x="70" y="430" text-anchor="middle" fill="#37474f" font-size="11" font-weight="bold">Link /</text>
+  <text x="70" y="446" text-anchor="middle" fill="#37474f" font-size="11">Physical</text>
+
+  <rect x="145" y="407" width="748" height="55" rx="5" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+  <text x="519" y="431" text-anchor="middle" fill="#263238" font-size="12" font-weight="bold">Link Layer — Physical Medium</text>
+  <text x="519" y="449" text-anchor="middle" fill="#263238" font-size="11">Wi-Fi (802.11)  ·  LTE / 5G  ·  BLE (MQTT-SN)  ·  6LoWPAN  ·  Ethernet</text>
+
+  <!-- Footer note -->
+  <text x="450" y="478" text-anchor="middle" fill="#90a4ae" font-size="11">▲ data flows upward at the receiver  ·  ▼ data flows downward at the sender</text>
+</svg>

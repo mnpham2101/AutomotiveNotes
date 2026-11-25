@@ -1,0 +1,32 @@
+@startuml 1.1-firmware-memory-layout
+title Firmware Flash Memory Partitions
+
+skinparam rectangle {
+  BackgroundColor<<bootloader>> #DDEEFF
+  BackgroundColor<<active>>     #DDFFDD
+  BackgroundColor<<staging>>    #FFFACD
+  BackgroundColor<<config>>     #FFE4C4
+  BackgroundColor<<rollback>>   #FFE0E0
+  BorderColor Black
+  FontSize 12
+}
+
+rectangle "Flash Memory" {
+  rectangle "Bootloader\n(fixed, protected)" <<bootloader>> as BL
+  rectangle "Active Firmware\n(Primary slot)" <<active>> as FW
+  rectangle "Staging / Download Buffer\n(Secondary slot)" <<staging>> as DL
+  rectangle "Configuration Data\n(persistent settings)" <<config>> as CFG
+  rectangle "Rollback Image\n(optional)" <<rollback>> as RB
+}
+
+BL -[hidden]down-> FW
+FW -[hidden]down-> DL
+DL -[hidden]down-> CFG
+CFG -[hidden]down-> RB
+
+note right of BL : Runs first on every reset.\nVerifies and boots active slot.
+note right of FW : Currently executing firmware.
+note right of DL : New image written here\nbefore verification.
+note right of CFG : Survives firmware updates.
+note right of RB : Last confirmed good image\n(A/B or snapshot).
+@enduml

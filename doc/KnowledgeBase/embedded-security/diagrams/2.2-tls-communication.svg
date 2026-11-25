@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="680" viewBox="0 0 620 680" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>TLS Communication Process (ESP32 AT firmware)</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#263238"/>
+    </marker>
+  </defs>
+
+  <rect width="620" height="680" fill="#ffffff"/>
+
+  <!-- Start node -->
+  <circle cx="260" cy="25" r="10" fill="#1565c0"/>
+
+  <!-- Main flow arrows -->
+  <line x1="260" y1="35" x2="260" y2="60" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="104" x2="260" y2="125" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="169" x2="260" y2="190" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="234" x2="260" y2="240" stroke="#263238" stroke-width="1.5"/>
+  <line x1="260" y1="300" x2="260" y2="325" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="268" y="317" fill="#263238" font-weight="bold">yes</text>
+  <line x1="260" y1="365" x2="260" y2="390" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="430" x2="260" y2="455" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="495" x2="260" y2="520" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="560" x2="260" y2="585" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="260" y1="625" x2="260" y2="645" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Activity 1: start secure connection -->
+  <rect x="80" y="60" width="360" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="87" text-anchor="middle" fill="#0d2b45">Start secure connection with cmd: AT+CIPSTART</text>
+
+  <!-- Activity 2: TLS handshake -->
+  <rect x="80" y="125" width="360" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="152" text-anchor="middle" fill="#0d2b45">Start TLS handshake with server</text>
+
+  <!-- Activity 3: verify certificate chain -->
+  <rect x="80" y="190" width="360" height="44" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="210" text-anchor="middle" fill="#0d2b45">Verify server certificate chain</text>
+  <text x="260" y="226" text-anchor="middle" fill="#0d2b45">against root CA in firmware</text>
+
+  <!-- Decision: certificate trusted? -->
+  <polygon points="260,240 360,270 260,300 160,270" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+  <text x="260" y="275" text-anchor="middle" fill="#0d2b45">Certificate trusted?</text>
+
+  <!-- No branch: abort -->
+  <line x1="360" y1="270" x2="420" y2="270" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="370" y="262" fill="#263238" font-weight="bold">no</text>
+  <rect x="420" y="252" width="160" height="36" rx="6" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <text x="500" y="275" text-anchor="middle" fill="#0d2b45">Abort connection</text>
+  <line x1="500" y1="288" x2="500" y2="322" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="500" cy="332" r="9" fill="#ef6c00"/>
+
+  <!-- Activity 4: agree cipher suite and session key -->
+  <rect x="80" y="325" width="360" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="349" text-anchor="middle" fill="#0d2b45">Agree cipher suite and session key</text>
+
+  <!-- Activity 5: send encrypted request -->
+  <rect x="80" y="390" width="360" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="415" text-anchor="middle" fill="#0d2b45">Send encrypted HTTPS request with cmd: AT+CIPSEND</text>
+
+  <!-- Activity 6: receive encrypted response -->
+  <rect x="80" y="455" width="360" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="480" text-anchor="middle" fill="#0d2b45">Receive encrypted response</text>
+
+  <!-- Activity 7: firmware decrypts -->
+  <rect x="80" y="520" width="360" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="545" text-anchor="middle" fill="#0d2b45">Firmware decrypts data for host RX buffer</text>
+
+  <!-- Activity 8: close connection -->
+  <rect x="80" y="585" width="360" height="40" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <text x="260" y="610" text-anchor="middle" fill="#0d2b45">Close connection</text>
+
+  <!-- Final node -->
+  <circle cx="260" cy="658" r="10" fill="none" stroke="#1565c0" stroke-width="2"/>
+  <circle cx="260" cy="658" r="6" fill="#1565c0"/>
+</svg>

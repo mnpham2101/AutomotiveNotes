@@ -1,0 +1,16 @@
+@startuml 1.1-fota-workflow
+title Firmware Over-the-Air (FOTA) Update Workflow
+
+start
+:1. Update preparation\nBuild, sign and package the image with a\nmanifest: version, HW variant, size, hash;
+:2. Update distribution\nDeploy to the update server; authenticate the\ndevice, open a secure channel, push notify;
+:3. Download over the wireless network\nStream the image into a staging area so the\nrunning firmware is never corrupted;
+:4. Verification and validation\nChecksum and signature check, then confirm\nthe image targets this hardware variant;
+:5. Installation and activation\nEnter programming mode, repoint the boot\nvector, keep a rollback path;
+if (Boot confirmed?) then (yes)
+  stop
+else (no)
+  :Roll back to previous image;
+  stop
+endif
+@enduml

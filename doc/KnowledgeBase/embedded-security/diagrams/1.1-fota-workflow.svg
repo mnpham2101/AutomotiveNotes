@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="845" viewBox="0 0 900 845" font-family="Arial, Helvetica, sans-serif" font-size="13">
+  <title>Firmware Over-the-Air (FOTA) Update Workflow</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#263238"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="845" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="450" y="30" text-anchor="middle" fill="#0d2b45" font-size="16" font-weight="bold">Firmware Over-the-Air (FOTA) Update Workflow</text>
+
+  <!-- Column headers -->
+  <text x="255" y="60" text-anchor="middle" fill="#37474f" font-weight="bold">Workflow stage</text>
+  <text x="690" y="60" text-anchor="middle" fill="#37474f" font-weight="bold">Security controls and tooling</text>
+
+  <!-- Start node -->
+  <circle cx="255" cy="84" r="10" fill="#1565c0"/>
+
+  <!-- Main flow arrows -->
+  <line x1="255" y1="94" x2="255" y2="108" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="255" y1="190" x2="255" y2="228" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="255" y1="310" x2="255" y2="348" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="255" y1="430" x2="255" y2="468" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="255" y1="550" x2="255" y2="588" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="255" y1="670" x2="255" y2="698" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage/control connectors -->
+  <line x1="450" y1="150" x2="498" y2="150" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="450" y1="270" x2="498" y2="270" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="450" y1="390" x2="498" y2="390" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="450" y1="510" x2="498" y2="510" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="450" y1="630" x2="498" y2="630" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Stage 1: update preparation -->
+  <rect x="60" y="110" width="390" height="80" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <circle cx="90" cy="150" r="14" fill="#1565c0"/>
+  <text x="90" y="155" text-anchor="middle" fill="#ffffff" font-weight="bold">1</text>
+  <text x="118" y="136" fill="#0d2b45" font-weight="bold">Update preparation</text>
+  <text x="118" y="156" fill="#0d2b45" font-size="12">Build, sign and package the image with a</text>
+  <text x="118" y="174" fill="#0d2b45" font-size="12">manifest: version, HW variant, size, hash</text>
+
+  <rect x="500" y="110" width="380" height="80" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="514" y="134" fill="#0d2b45" font-size="12">Code signing: AWS Signer or private PKI</text>
+  <text x="514" y="154" fill="#0d2b45" font-size="12">SUIT-style manifest (RFC 9124) + SHA-256</text>
+  <text x="514" y="174" fill="#0d2b45" font-size="12">Immutable, versioned build artifact in CI</text>
+
+  <!-- Stage 2: update distribution -->
+  <rect x="60" y="230" width="390" height="80" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <circle cx="90" cy="270" r="14" fill="#1565c0"/>
+  <text x="90" y="275" text-anchor="middle" fill="#ffffff" font-weight="bold">2</text>
+  <text x="118" y="256" fill="#0d2b45" font-weight="bold">Update distribution</text>
+  <text x="118" y="276" fill="#0d2b45" font-size="12">Deploy to the update server; authenticate the</text>
+  <text x="118" y="294" fill="#0d2b45" font-size="12">device, open a secure channel, push notify</text>
+
+  <rect x="500" y="230" width="380" height="80" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="514" y="254" fill="#0d2b45" font-size="12">S3: private bucket, versioning, SSE-KMS</text>
+  <text x="514" y="274" fill="#0d2b45" font-size="12">Presigned or signed CloudFront URL, short TTL</text>
+  <text x="514" y="294" fill="#0d2b45" font-size="12">AWS IoT Jobs + MQTT push notification</text>
+
+  <!-- Stage 3: download over wireless network -->
+  <rect x="60" y="350" width="390" height="80" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <circle cx="90" cy="390" r="14" fill="#1565c0"/>
+  <text x="90" y="395" text-anchor="middle" fill="#ffffff" font-weight="bold">3</text>
+  <text x="118" y="376" fill="#0d2b45" font-weight="bold">Download over the wireless network</text>
+  <text x="118" y="396" fill="#0d2b45" font-size="12">Stream the image into a staging area so the</text>
+  <text x="118" y="414" fill="#0d2b45" font-size="12">running firmware is never corrupted</text>
+
+  <rect x="500" y="350" width="380" height="80" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="514" y="374" fill="#0d2b45" font-size="12">TLS 1.2 / 1.3, mutual auth, root CA on device</text>
+  <text x="514" y="394" fill="#0d2b45" font-size="12">Inactive A/B slot or external staging flash</text>
+  <text x="514" y="414" fill="#0d2b45" font-size="12">Resumable, chunked transfer with size checks</text>
+
+  <!-- Stage 4: verification and validation -->
+  <rect x="60" y="470" width="390" height="80" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <circle cx="90" cy="510" r="14" fill="#1565c0"/>
+  <text x="90" y="515" text-anchor="middle" fill="#ffffff" font-weight="bold">4</text>
+  <text x="118" y="496" fill="#0d2b45" font-weight="bold">Verification and validation</text>
+  <text x="118" y="516" fill="#0d2b45" font-size="12">Checksum and signature check, then confirm</text>
+  <text x="118" y="534" fill="#0d2b45" font-size="12">the image targets this hardware variant</text>
+
+  <rect x="500" y="470" width="380" height="80" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="514" y="494" fill="#0d2b45" font-size="12">CRC32 / SHA-256 over the downloaded image</text>
+  <text x="514" y="514" fill="#0d2b45" font-size="12">Signature verified with on-device public key</text>
+  <text x="514" y="534" fill="#0d2b45" font-size="12">Device class ID + anti-rollback version check</text>
+
+  <!-- Stage 5: installation and activation -->
+  <rect x="60" y="590" width="390" height="80" rx="6" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+  <circle cx="90" cy="630" r="14" fill="#1565c0"/>
+  <text x="90" y="635" text-anchor="middle" fill="#ffffff" font-weight="bold">5</text>
+  <text x="118" y="616" fill="#0d2b45" font-weight="bold">Installation and activation</text>
+  <text x="118" y="636" fill="#0d2b45" font-size="12">Enter programming mode, repoint the boot</text>
+  <text x="118" y="654" fill="#0d2b45" font-size="12">vector, keep a rollback path</text>
+
+  <rect x="500" y="590" width="380" height="80" rx="6" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+  <text x="514" y="614" fill="#0d2b45" font-size="12">[Automotive] UDS session (0x10 02, 0x34/0x36)</text>
+  <text x="514" y="634" fill="#0d2b45" font-size="12">MCUboot / ESP-IDF: swap slot, confirm image</text>
+  <text x="514" y="654" fill="#0d2b45" font-size="12">Watchdog or boot counter triggers auto revert</text>
+
+  <!-- Decision: boot confirmed? -->
+  <polygon points="255,698 365,740 255,782 145,740" fill="#fff3e0" stroke="#fb8c00" stroke-width="2"/>
+  <text x="255" y="745" text-anchor="middle" fill="#0d2b45">Boot confirmed?</text>
+
+  <!-- No branch: rollback -->
+  <line x1="365" y1="740" x2="468" y2="740" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="378" y="732" fill="#263238" font-weight="bold">no</text>
+  <rect x="470" y="720" width="250" height="40" rx="6" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <text x="595" y="745" text-anchor="middle" fill="#0d2b45">Roll back to previous image</text>
+  <line x1="595" y1="760" x2="595" y2="796" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <circle cx="595" cy="812" r="9" fill="#ef6c00"/>
+
+  <!-- Yes branch: final node -->
+  <line x1="255" y1="782" x2="255" y2="796" stroke="#263238" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="263" y="796" fill="#263238" font-weight="bold">yes</text>
+  <circle cx="255" cy="812" r="10" fill="none" stroke="#1565c0" stroke-width="2"/>
+  <circle cx="255" cy="812" r="6" fill="#1565c0"/>
+</svg>

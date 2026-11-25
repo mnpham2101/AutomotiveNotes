@@ -1,0 +1,19 @@
+@startuml 2.2-tls-communication
+title TLS Communication Process (ESP32 AT firmware)
+
+start
+:Start secure connection\nwith cmd: AT+CIPSTART;
+:Start TLS handshake with server;
+:Verify server certificate chain\nagainst root CA in firmware;
+if (Certificate trusted?) then (yes)
+  :Agree cipher suite and session key;
+  :Send encrypted HTTPS request\nwith cmd: AT+CIPSEND;
+  :Receive encrypted response;
+  :Firmware decrypts data\nfor host RX buffer;
+  :Close connection;
+  stop
+else (no)
+  :Abort connection;
+  stop
+endif
+@enduml
