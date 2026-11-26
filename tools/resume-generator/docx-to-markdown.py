@@ -10,7 +10,7 @@ Usage from repository root:
 
 Defaults:
     --docx doc/resume/Minh_Resume _CPlusPlus.docx
-    --md   doc/resume/Minh_Resume_for_web.md
+    --md   doc/resume/Minh_Resume_source.md
 
 The .docx is the content source. The output follows the conventions that
 resume-generator.py parses:
@@ -35,7 +35,7 @@ REL_NS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 DEFAULT_DOCX = ROOT / "doc" / "resume" / "Minh_Resume _CPlusPlus.docx"
-DEFAULT_MD = ROOT / "doc" / "resume" / "Minh_Resume_for_web.md"
+DEFAULT_MD = ROOT / "doc" / "resume" / "Minh_Resume_source.md"
 
 # Docx heading text (upper case, colon optional) -> markdown heading
 KNOWN_HEADINGS = {

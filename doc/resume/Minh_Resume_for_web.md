@@ -1,16 +1,16 @@
+<!-- page -->
+
 # Minh Pham
 
 Danang, Vietnam
 Phone: 096.462.7117 | Email: <mnpham1986@gmail.com>
 [LinkedIn](https://www.linkedin.com/in/minh-phạm-b4b162127/) | [Website](https://freewindcode.com/) | [GitHub](https://github.com/mnpham2101/)
 
----
-
 ## Objective
 
 Looking for a career as C/C++ developer, Automotive developer
 
----
+<!-- page -->
 
 ## Education
 
@@ -20,30 +20,12 @@ Looking for a career as C/C++ developer, Automotive developer
 **University of North Florida** — 2014 – 2015
 *BS – Electrical & Computer Engineering*
 
----
-
 ## Certifications
 
 - IEEE Wireless Communications Professional – PTI0IEEECOMSOC000438 – (Expire Oct 2021)
 - ISO26262 Automotive Functional Safety Level 1, ID: CBO/M11288-26/M159170
 
----
-
-## Domain-Specific Background
-
-- **Android Platform:** Android Binder as IPC, RPC method, Looper/MsgQueue/Handler as thread and communication.
-- **Advance knowledge of 5G:** focus on RAN protocol stacks
-- **Embedded system knowledge:** Autosar platform, UDS, CAN protocol
-- **Software QC testing:** Design and Perform test on 5G products. Familiar with Test process, V-Model.
-
----
-
-## Software Tools
-
-- C/C++ programming (C++ 17)
-- Python, Robot Framework
-- Agentic AI (Claude)
----
+<!-- page -->
 
 ## Individual Projects & Award
 
@@ -55,6 +37,10 @@ Lead and make most contribution for V2X + ADAS in-car system of allowing mutual 
 - Implemented ETSI CPM (Collective Perception Message) decoder in C++ to parse and validate V2X datagrams and forward structured perception objects over UDP-over-Ethernet; extensible to additional C2X message types (CAM, DENM) on the same pipeline.
 - Implemented Android Automotive OS (AAOS) IVI application in Kotlin to receive collision warnings over UDP-over-Ethernet and render a real-time vehicle-frame awareness view; extensible to additional warning sources and display modes.
 
+<!-- page -->
+
+## Individual Projects & Award (cont.)
+
 **Autosar AI Workspace (work in progress)**
 
 AI-assisted RAG application for AUTOSAR and Automotive SPICE document analysis; accepts user-provided materials only and answers with cited evidence grounded in those sources.
@@ -63,7 +49,22 @@ AI-assisted RAG application for AUTOSAR and Automotive SPICE document analysis; 
 - Implemented Python ingestion tools to extract and chunk PDF, DOCX, and Markdown sources and index them as embedding vectors, with metadata tagging by workspace and AUTOSAR/ASPICE process ID; extensible to additional parsers and embedding providers.
 - Implemented a LangChain LCEL AI harness with AUTOSAR and ASPICE-specialised system prompts (traceability, consistency, verifiability) to orchestrate retrieval and answer generation; extensible with additional review personas and structured answer templates.
 
----
+<!-- page -->
+
+## Domain-Specific Background
+
+- **Android Platform:** Android Binder as IPC, RPC method, Looper/MsgQueue/Handler as thread and communication.
+- **Advance knowledge of 5G:** focus on RAN protocol stacks
+- **Embedded system knowledge:** Autosar platform, UDS, CAN protocol
+- **Software QC testing:** Design and Perform test on 5G products. Familiar with Test process, V-Model.
+
+## Software Tools
+
+- C/C++ programming (C++ 17)
+- Python, Robot Framework
+- Agentic AI (Claude)
+
+<!-- page -->
 
 ## Professional Experience
 
@@ -88,6 +89,10 @@ Involved HMI development for Infotainment in vehicle, and Phone As Key product t
 - Analyze current test cases for coverage, scope, be informed of product changes and testing needs. 
 - Perform Test Analysis and work with developer during SW1 analysis to ensure no requirement gaps, conflicts, testability, and traceability. Work in SW4 team.
 
+<!-- page -->
+
+## Professional Experience (cont.)
+
 ### TMA Solutions — Hochiminh City, Vietnam
 **Senior Software Engineer** · Oct 2023 – Dec 2024
 
@@ -106,6 +111,10 @@ Involved in software developement for Distributed Unit (DU).
 - Perform code review for team member before merge, ensure clean code practice.
 - Provide 5G and clean code training.
 
+<!-- page -->
+
+## Professional Experience (cont.)
+
 ### Rikkeisoft — Hanoi, Vietnam
 **Junior Software Engineer at Alliance Bernstein** · July 2022 – Oct 2023
 
@@ -121,6 +130,10 @@ Involved in software maintenance and new feature delivery for Alliance Bernstein
 **Software Maintaining Tasks**
 
 - Monitored servers that ran Control-M jobs for failed jobs, debugged errors by analyzing logs or codes to find root causes.
+
+<!-- page -->
+
+## Professional Experience (cont.)
 
 ### LGE — Hanoi, Vietnam
 **Embedded System Engineer – Senior Research Engineer** · Sep 2020 – July 2022
@@ -138,6 +151,10 @@ Involved in design and implementation of route-service module in Telematics prod
 - Researched and utilized Telux SDK, IPA driver by Qualcomm to support routing service (layer 3), network connection.
 - Diagnosed issues and bugs by investigating QXDM logs, propriety logs, interworking between various modules.
 
+<!-- page -->
+
+## Professional Experience (cont.)
+
 ### Vinsmart — Hanoi, Vietnam
 **QA Engineer** · Sep 2019 – Sep 2020
 
@@ -152,7 +169,7 @@ Involved in Quality and Assurance for Layer 2 Operation. Tasks include designing
 
 - Presented 3GPP specification to teammates on topics such as DL-CCH, UL-CCH, DMRS, HARQ, MCS, TBS determination,
 
----
+<!-- page -->
 
 ## Hobbies and Other Activities
 

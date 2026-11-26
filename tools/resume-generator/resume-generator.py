@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """
-Resume generator — builds HTML resumes from Minh_Resume_for_web.md.
+Resume generator — builds HTML/PDF resumes from the resume markdown.
+
+Two sources (see docx-to-markdown.py and markdown-to-pages.py):
+    Minh_Resume_source.md   master markdown -> vertical PDF-style HTML + PDF
+    Minh_Resume_for_web.md  landscape pages -> page-turn (flip) HTML decks
 
 Usage from repository root:
     py tools/resume-generator/resume-generator.py resume-fpt-slide
@@ -10,7 +14,9 @@ Usage from repository root:
 
 import argparse
 import base64
+import os
 import re
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -1534,16 +1540,573 @@ go(0);"""
 
 
 # ═══════════════════════════════════════════════════════════════
+#  Page-turn (flip) renderers  —  the horizontal, landscape decks
+#
+#  These are the NEW tooling asked for: they read the page-delimited
+#  landscape markdown produced by markdown-to-pages.py, build one
+#  <page-turn> page per markdown page, and inline-bundle the page-turn
+#  library (C:\...\Websites-Templates\page-turn) so each HTML file is
+#  fully self-contained and opens straight from the file system.
+#
+#  The vertical PDF path (parse_resume + render_*_pdf + export_pdf) and
+#  the original slide renderers above are left untouched / reserved.
+# ═══════════════════════════════════════════════════════════════
+
+PAGE_TURN_DIR = Path(
+    os.environ.get(
+        "PAGE_TURN_DIR",
+        r"C:\Users\MinhP\Documents\Work\Websites-Templates\page-turn",
+    )
+)
+
+# The flip HTML references this classic (non-module) build of the library,
+# relative to the HTML. A classic <script src> loads from file://, so the deck
+# opens by double-click; an ES-module import would be blocked there.
+PAGE_TURN_SCRIPT = "./page-turn/page-turn.global.js"
+
+# Concatenation order respects the modules' dependency graph:
+# styles -> curl -> page-turn -> element -> index (registers <page-turn>).
+_PAGE_TURN_MODULES = ["styles.js", "curl.js", "page-turn.js", "element.js", "index.js"]
+
+
+def _strip_es_module(src: str) -> str:
+    """Turn one ES module into plain top-level script text.
+
+    Drops `import ...` lines and `export { ... } [from ...]` re-export lines, and
+    strips a leading `export ` from declarations. Concatenated in dependency
+    order the modules share one scope, so their cross-references resolve.
+    """
+    out = []
+    for line in src.splitlines():
+        s = line.strip()
+        if s.startswith("import "):
+            continue
+        if re.match(r'^export\s*\{.*\}\s*(from\s+["\'][^"\']+["\'])?\s*;?\s*$', s):
+            continue
+        line = re.sub(r"^(\s*)export\s+", r"\1", line)
+        out.append(line)
+    return "\n".join(out)
+
+
+def build_page_turn_global(src_root: Path = None) -> str:
+    """Build the page-turn ES modules into one classic script registering
+    <page-turn>. Classic (not a module), so it runs when loaded from file://."""
+    src = (src_root or PAGE_TURN_DIR) / "src"
+    if not src.exists():
+        raise FileNotFoundError(
+            f"page-turn library not found at {src}. "
+            f"Set the PAGE_TURN_DIR environment variable to its location."
+        )
+    parts = [
+        "/* page-turn library — classic build, GENERATED from src/. "
+        "Edit src/ and re-run the resume generator, not this file. */"
+    ]
+    for name in _PAGE_TURN_MODULES:
+        parts.append(f"/* --- {name} --- */")
+        parts.append(_strip_es_module((src / name).read_text(encoding="utf-8")))
+    return "\n\n".join(parts)
+
+
+def vendor_page_turn_library(dest_root: Path, src_root: Path = None) -> str:
+    """Copy the page-turn library into `dest_root/page-turn` and write the
+    classic build the HTML references. The HTML loads that build with a plain
+    <script src>, so the deck opens straight off the file system.
+    """
+    src_root = src_root or PAGE_TURN_DIR
+    src = src_root / "src"
+    if not src.exists():
+        raise FileNotFoundError(
+            f"page-turn library not found at {src}. "
+            f"Set the PAGE_TURN_DIR environment variable to its location."
+        )
+    dest = dest_root / "page-turn"
+    dest_src = dest / "src"
+    if dest_src.exists():
+        shutil.rmtree(dest_src)
+    dest.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dest_src)  # a real copy of the library source
+    for extra in ("README.md", "package.json"):
+        p = src_root / extra
+        if p.exists():
+            shutil.copy2(p, dest / extra)
+    # The classic build the flip HTML actually loads.
+    (dest / "page-turn.global.js").write_text(
+        build_page_turn_global(src_root), encoding="utf-8"
+    )
+    return PAGE_TURN_SCRIPT
+
+
+# ---- markdown-page -> HTML --------------------------------------------------
+
+def _flip_inline(text: str) -> str:
+    """Inline markdown -> HTML: **bold**, *italic*, [label](url), bare URLs, <email>."""
+    pattern = (
+        r"(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|"
+        r"<[^>]+@[^>]+>|https?://[^\s)]+)"
+    )
+    out = []
+    for p in re.split(pattern, text):
+        if not p:
+            continue
+        if re.fullmatch(r"\[[^\]]+\]\([^)]+\)", p):
+            m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", p)
+            out.append(f'<a href="{esc(m.group(2))}">{esc(m.group(1))}</a>')
+        elif re.fullmatch(r"\*\*[^*]+\*\*", p):
+            out.append(f"<strong>{esc(p[2:-2])}</strong>")
+        elif re.fullmatch(r"\*[^*]+\*", p):
+            out.append(f"<em>{esc(p[1:-1])}</em>")
+        elif re.fullmatch(r"<[^>]+@[^>]+>", p):
+            e = p[1:-1]
+            out.append(f'<a href="mailto:{esc(e)}">{esc(e)}</a>')
+        elif re.fullmatch(r"https?://[^\s)]+", p):
+            short = p.split("//", 1)[1].rstrip("/")
+            out.append(f'<a href="{esc(p)}">{esc(short)}</a>')
+        else:
+            out.append(esc(p))
+    return "".join(out)
+
+
+def _flip_masthead(name: str, contact_lines: list, logo_b64: str = "") -> str:
+    spans = "".join(
+        f'<div class="r-cline">{_flip_inline(cl)}</div>' for cl in contact_lines
+    )
+    logo = f'<img class="r-logo" src="{logo_b64}" alt="logo">' if logo_b64 else ""
+    return (
+        '<div class="masthead">\n'
+        '  <div class="mh-text">\n'
+        f'    <h1 class="r-name">{esc(name)}</h1>\n'
+        f'    <div class="r-contact">{spans}</div>\n'
+        "  </div>\n"
+        f"  {logo}\n"
+        "</div>\n"
+    )
+
+
+def _render_flip_page(md: str, logo_b64: str = "") -> str:
+    """Render one page of markdown into the inner HTML of a page-turn page."""
+    lines = md.split("\n")
+    parts = []
+    bullets = []
+    chips = []
+    cur_h2 = None
+    i = 0
+
+    def flush():
+        nonlocal bullets, chips
+        if bullets:
+            lis = "".join(f"<li>{b}</li>" for b in bullets)
+            parts.append(f'<ul class="r-ul">{lis}</ul>')
+            bullets = []
+        if chips:
+            cs = "".join(f'<span class="chip">{esc(c)}</span>' for c in chips)
+            parts.append(f'<div class="chips">{cs}</div>')
+            chips = []
+
+    while i < len(lines):
+        line = lines[i].strip()
+        i += 1
+        if not line:
+            flush()
+            continue
+
+        if line.startswith("# "):
+            name = line[2:].strip()
+            contact = []
+            while i < len(lines) and lines[i].strip():
+                contact.append(lines[i].strip())
+                i += 1
+            parts.append(_flip_masthead(name, contact, logo_b64))
+            continue
+
+        if line.startswith("## "):
+            flush()
+            cur_h2 = line[3:].strip()
+            parts.append(f'<h2 class="r-h2">{_flip_inline(cur_h2)}</h2>')
+            continue
+
+        if line.startswith("### "):
+            flush()
+            body = line[4:].strip()
+            m = re.match(r"(.+?)\s+[—–-]\s+(.+)", body)
+            if m:
+                parts.append(
+                    f'<h3 class="r-h3">{esc(m.group(1))} '
+                    f'<span class="loc">— {esc(m.group(2))}</span></h3>'
+                )
+            else:
+                parts.append(f'<h3 class="r-h3">{esc(body)}</h3>')
+            continue
+
+        if line.startswith("- ") or line.startswith("• "):
+            item = line[2:].strip()
+            if cur_h2 and "software tools" in cur_h2.lower():
+                for tok in re.split(r",\s*", item):
+                    tok = tok.strip()
+                    if tok and tok.lower() != "and":
+                        chips.append(tok)
+            else:
+                bullets.append(_flip_inline(item))
+            continue
+
+        # Role line:  **Role** · dates
+        rm = re.match(r"^\*\*(.+?)\*\*\s*·\s*(.+)$", line)
+        if rm:
+            flush()
+            parts.append(
+                '<div class="role-line">'
+                f'<span class="role">{esc(rm.group(1))}</span>'
+                f'<span class="dates">{esc(rm.group(2))}</span></div>'
+            )
+            continue
+
+        # Education entry:  **School** — date
+        em = re.match(r"^\*\*(.+?)\*\*\s*[—–]\s*(.+)$", line)
+        if em:
+            flush()
+            parts.append(
+                '<div class="role-line">'
+                f'<span class="role">{esc(em.group(1))}</span>'
+                f'<span class="dates">{esc(em.group(2))}</span></div>'
+            )
+            continue
+
+        # Bold-only line.  Under a Projects section it is a project title;
+        # elsewhere (e.g. inside an experience entry) it is a subheading.
+        sm = re.match(r"^\*\*(.+?)\*\*$", line)
+        if sm:
+            flush()
+            if cur_h2 and "project" in cur_h2.lower():
+                parts.append(f'<div class="proj-title">{_flip_inline(sm.group(1))}</div>')
+            else:
+                parts.append(f'<h4 class="r-h4">{esc(sm.group(1))}</h4>')
+            continue
+
+        # Italic-only line (degree)
+        im = re.match(r"^\*(.+?)\*$", line)
+        if im:
+            flush()
+            parts.append(f'<p class="r-degree">{esc(im.group(1))}</p>')
+            continue
+
+        flush()
+        parts.append(f'<p class="r-p">{_flip_inline(line)}</p>')
+
+    flush()
+    inner = "\n".join(parts)
+    return (
+        '<section class="rpage">\n'
+        f'  <div class="rpage-in">\n{inner}\n  </div>\n'
+        "</section>"
+    )
+
+
+def parse_pages(md_text: str) -> list:
+    """Split the page-delimited markdown into a list of per-page markdown strings."""
+    chunks = md_text.split("<!-- page -->")
+    return [c.strip() for c in chunks if c.strip()]
+
+
+def render_flip(pages_html: list, *, title: str, favicon: str,
+                theme_css: str, head_extra: str = "",
+                lib_script: str = PAGE_TURN_SCRIPT,
+                book_class: str = "book") -> str:
+    """Assemble the flip HTML document that references the vendored library.
+
+    The library's classic build is loaded with a plain <script src> at the end
+    of the body, which registers <page-turn> and turns every child <section>
+    into a page. Being a classic script (not an ES module), it runs when the
+    deck is opened straight off the file system — no server required. The build
+    is written next to the HTML by vendor_page_turn_library.
+    """
+    book = (
+        f'<div class="stage">\n'
+        f'  <page-turn class="{book_class}" height="100%" '
+        f'duration="820" angle="32" '
+        f'hint="Arrow keys  ·  scroll  ·  drag the corner">\n'
+        + "\n".join(pages_html)
+        + "\n  </page-turn>\n</div>\n"
+    )
+    script = f'<script src="{lib_script}"></script>\n'
+    fav = f'<link rel="icon" type="image/png" href="{favicon}">\n' if favicon else ""
+    return (
+        '<!DOCTYPE html>\n<html lang="en">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        f"<title>{esc(title)}</title>\n"
+        f"{fav}"
+        f"{head_extra}"
+        f"<style>\n{theme_css}\n</style>\n"
+        "</head>\n<body>\n"
+        f"{book}"
+        f"{script}"
+        "</body>\n</html>\n"
+    )
+
+
+# ---- FPT flip theme ---------------------------------------------------------
+
+def fpt_flip_css(colors: dict) -> str:
+    cv = css_vars_block(colors)
+    return f"""{cv}
+
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  html, body {{ height: 100%; }}
+  body {{
+    background: var(--fpt-bg);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--fpt-text);
+  }}
+
+  .stage {{ position: fixed; inset: 0; }}
+  .book {{
+    width: 100%; height: 100%;
+    --pt-paper: #ffffff;
+    --pt-paper-back: #eaf1f8;
+    --pt-ink: var(--fpt-dark-blue);
+    --pt-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --pt-radius: 0px;
+    --pt-shadow: none;
+  }}
+
+  .rpage {{ background: #fff; }}
+  .rpage-in {{
+    position: absolute; inset: 0;
+    padding: clamp(22px, 3.4vw, 48px) clamp(26px, 4vw, 60px);
+    display: flex; flex-direction: column; gap: 0.55rem;
+    overflow: hidden;
+    border-top: 6px solid var(--fpt-orange);
+  }}
+
+  a {{ color: var(--fpt-dark-blue); text-decoration: none; border-bottom: 1px solid transparent; }}
+  a:hover {{ color: var(--fpt-orange); border-bottom-color: var(--fpt-orange); }}
+
+  .masthead {{
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1.5rem; padding-bottom: 0.9rem; margin-bottom: 0.4rem;
+    border-bottom: 3px solid var(--fpt-dark-blue);
+  }}
+  .r-name {{ color: var(--fpt-dark-blue); font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.1; }}
+  .r-contact {{ margin-top: 0.7rem; font-size: clamp(0.78rem, 1.4vw, 0.98rem); color: var(--fpt-gray); }}
+  .r-cline {{ margin-top: 0.15rem; }}
+  .r-logo {{ width: clamp(84px, 11vw, 132px); height: auto; flex-shrink: 0; }}
+
+  .r-h2 {{
+    color: var(--fpt-dark-blue); font-size: clamp(1.25rem, 2.6vw, 1.65rem);
+    padding-bottom: 0.25rem; border-bottom: 2px solid var(--fpt-orange);
+    margin-top: 0.4rem;
+  }}
+  .r-h3 {{ color: var(--fpt-dark-blue); font-size: clamp(1.1rem, 2.2vw, 1.45rem); }}
+  .r-h3 .loc {{ color: var(--fpt-gray); font-weight: 400; font-size: 0.72em; }}
+  .r-h4 {{ color: var(--fpt-dark-blue); font-size: clamp(0.95rem, 1.7vw, 1.1rem); margin-top: 0.5rem; }}
+  .r-degree {{ font-style: italic; color: var(--fpt-gray); font-size: clamp(0.85rem, 1.5vw, 1rem); }}
+
+  .role-line {{
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: baseline; gap: 0.3rem 1rem; margin: 0.15rem 0;
+  }}
+  .role {{ font-weight: 600; font-size: clamp(0.92rem, 1.7vw, 1.08rem); }}
+  .dates {{
+    color: #fff; background: var(--fpt-green); font-size: clamp(0.72rem, 1.2vw, 0.84rem);
+    font-weight: 600; padding: 0.12rem 0.65rem; border-radius: 99px; white-space: nowrap;
+  }}
+
+  .r-p {{ font-size: clamp(0.88rem, 1.55vw, 1.05rem); line-height: 1.5; }}
+  .r-ul {{ margin: 0.1rem 0 0.2rem 1.3rem; }}
+  .r-ul li {{ margin: 0.28rem 0; font-size: clamp(0.84rem, 1.5vw, 1.02rem); line-height: 1.45; }}
+  .r-ul li::marker {{ color: var(--fpt-orange); }}
+
+  .chips {{ display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.3rem; }}
+  .chip {{
+    border: 1.5px solid var(--fpt-light-blue); font-size: clamp(0.8rem, 1.4vw, 0.95rem);
+    padding: 0.2rem 0.75rem; border-radius: 99px; background: #fff;
+  }}
+
+  .sep {{ color: var(--fpt-border); margin: 0 0.3rem; }}
+  .proj-title {{
+    color: var(--fpt-dark-blue); font-weight: 700;
+    font-size: clamp(0.95rem, 1.75vw, 1.12rem); margin-top: 0.55rem;
+  }}
+  .proj-title + .r-p {{ margin-top: 0.1rem; }}"""
+
+
+def render_fpt_flip(pages_md: str, logo_b64: str, colors: dict) -> str:
+    pages = parse_pages(pages_md)
+    pages_html = [_render_flip_page(p, logo_b64) for p in pages]
+    return render_flip(
+        pages_html,
+        title="Minh Pham — Resume",
+        favicon=logo_b64,
+        theme_css=fpt_flip_css(colors),
+    )
+
+
+# ---- Vintage flip theme -----------------------------------------------------
+
+def vintage_flip_css() -> str:
+    return """\
+  :root {
+    --paper: #E9E0C8; --paper-3: #F1EAD7;
+    --ink: #26221A; --ink-soft: #5A5241;
+    --teal: #23564F; --teal-deep: #173A34;
+    --gold: #B4822A; --rust: #9E4526; --line: #B9AC86;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #EFE7D0;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage { position: fixed; inset: 0; }
+  .book {
+    width: 100%; height: 100%;
+    --pt-paper: #EFE7D0;
+    --pt-paper-back: #E1D5B4;
+    --pt-ink: var(--ink);
+    --pt-font: "IBM Plex Mono", monospace;
+    --pt-radius: 0px;
+    --pt-shadow: none;
+  }
+
+  .rpage {
+    background: radial-gradient(120% 130% at 12% 0%, #EFE7D0 0%, var(--paper) 42%, #E3D8BC 100%);
+  }
+  .rpage-in {
+    position: absolute; inset: 0;
+    padding: clamp(26px, 4vw, 58px) clamp(30px, 4.6vw, 72px);
+    display: flex; flex-direction: column; gap: clamp(8px, 1.1vw, 15px);
+    overflow: hidden;
+  }
+  .rpage-in::after {
+    content: ""; position: absolute; inset: clamp(12px, 1.8vw, 24px); pointer-events: none;
+    background:
+      linear-gradient(var(--teal),var(--teal)) top left/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top left/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top right/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top right/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom left/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom left/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom right/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom right/1px 15px no-repeat;
+    opacity: .5;
+  }
+  .rpage-in > * { position: relative; z-index: 2; }
+
+  a { color: var(--rust); text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+
+  .masthead {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 1.5rem; border-bottom: 1.5px solid var(--ink); padding-bottom: 0.7rem;
+  }
+  .r-name {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 5rem); line-height: 0.92;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .r-contact {
+    margin-top: 0.8rem; font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(0.72rem, 1.3vw, 0.9rem); color: var(--ink); letter-spacing: 0.02em;
+  }
+  .r-cline { margin-top: 0.2rem; }
+
+  .r-h2 {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.02; color: var(--ink);
+    margin-top: 0.2rem;
+  }
+  .r-h2 strong { color: var(--rust); font-weight: 700; }
+  .r-h3 {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(1.2rem, 2.4vw, 1.75rem); color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-bottom: 0.3rem;
+  }
+  .r-h3 .loc { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 0.62em; color: var(--ink-soft); }
+  .r-h4 {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600;
+    font-size: clamp(0.78rem, 1.3vw, 0.95rem); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft); margin-top: 0.5rem;
+  }
+  .r-degree { font-style: italic; color: var(--ink-soft); font-size: clamp(0.82rem, 1.4vw, 1rem); }
+
+  .role-line {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: baseline; gap: 0.3rem 1rem;
+  }
+  .role {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--teal);
+    font-size: clamp(0.82rem, 1.5vw, 1rem); letter-spacing: 0.03em;
+  }
+  .dates {
+    font-family: "IBM Plex Mono", monospace; color: var(--rust); font-weight: 600;
+    font-size: clamp(0.76rem, 1.3vw, 0.9rem); letter-spacing: 0.05em; white-space: nowrap;
+  }
+
+  .r-p { font-size: clamp(0.88rem, 1.5vw, 1.1rem); line-height: 1.45; }
+  .r-ul { list-style: none; display: flex; flex-direction: column; gap: clamp(6px, 0.8vw, 11px); }
+  .r-ul li {
+    position: relative; padding-left: 1.3em;
+    font-size: clamp(0.82rem, 1.45vw, 1.02rem); line-height: 1.38; color: var(--ink);
+  }
+  .r-ul li::before {
+    content: ""; position: absolute; left: 0; top: 0.55em;
+    width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+  }
+  .r-ul li strong { color: var(--teal-deep); font-weight: 700; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.1vw, 13px); margin-top: 0.3rem; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace; font-size: clamp(0.78rem, 1.3vw, 0.98rem);
+    padding: 0.4em 0.8em; border: 1.5px solid var(--ink); background: var(--paper-3);
+    color: var(--ink); box-shadow: 3px 3px 0 rgba(38,34,26,.14);
+  }
+
+  .sep { color: var(--line); margin: 0 0.3rem; }
+  .proj-title {
+    font-family: "Zilla Slab", serif; font-weight: 700; color: var(--teal-deep);
+    font-size: clamp(1rem, 1.95vw, 1.4rem); margin-top: 0.55rem; line-height: 1.1;
+  }
+  .proj-title + .r-p { margin-top: 0.1rem; }"""
+
+
+VINTAGE_FONTS = (
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700'
+    "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600"
+    '&display=swap" rel="stylesheet">\n'
+)
+
+
+def render_vintage_flip(pages_md: str) -> str:
+    pages = parse_pages(pages_md)
+    pages_html = [_render_flip_page(p) for p in pages]
+    return render_flip(
+        pages_html,
+        title="Minh Pham — Engineering Dossier",
+        favicon="",
+        theme_css=vintage_flip_css(),
+        head_extra=VINTAGE_FONTS,
+    )
+
+
+# ═══════════════════════════════════════════════════════════════
 #  Main
 # ═══════════════════════════════════════════════════════════════
 
 OUTPUT_MAP = {
+    # Page-turn (flip) HTML decks — horizontal / landscape, NEW tooling.
     "resume-fpt-slide": "resume-fpt-slides.html",
+    "resume-vintage-slide": "resume-vintage-slides.html",
+    # Vertical PDF-style HTML + PDF export — reserved, unchanged.
     "resume-fpt-pdf": "resume-fpt-style.html",
     "resume-fpt-pdf-file": "resume-fpt-style.html",
-    "resume-vintage-slide": "resume-vintage-style.html",
     "resume-vintage-pdf-file": "resume-vintage-style.html",
 }
+
+# Formats whose source is the page-delimited landscape markdown (flip decks).
+FLIP_FORMATS = {"resume-fpt-slide", "resume-vintage-slide"}
 
 PDF_OUTPUT = {
     "resume-fpt-pdf-file": "resume-fpt.pdf",
@@ -1709,7 +2272,7 @@ def export_pdf(html_path: Path, pdf_path: Path) -> None:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate HTML resumes from Minh_Resume_for_web.md"
+        description="Generate HTML/PDF resumes from the resume markdown"
     )
     parser.add_argument(
         "format",
@@ -1719,19 +2282,51 @@ def main():
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent.parent
-    md_path = root / "doc" / "resume" / "Minh_Resume_for_web.md"
+    md_path = root / "doc" / "resume" / "Minh_Resume_source.md"
+    paged_md_path = root / "doc" / "resume" / "Minh_Resume_for_web.md"
     assets_dir = Path(__file__).resolve().parent / "assets"
     theme_path = assets_dir / "fpt-theme-colors.md"
     logo_path = assets_dir / "fpt-logo.png"
     out_dir = root / "doc" / "resume"
 
+    # ── Page-turn flip decks: landscape, sourced from the paged markdown ──
+    if args.format in FLIP_FORMATS:
+        if not paged_md_path.exists():
+            print(
+                f"Error: {paged_md_path} not found.\n"
+                f"Run: py tools/resume-generator/markdown-to-pages.py",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        pages_md = paged_md_path.read_text(encoding="utf-8")
+
+        if args.format == "resume-fpt-slide":
+            if not theme_path.exists() or not logo_path.exists():
+                print(f"Error: FPT theme/logo assets not found", file=sys.stderr)
+                sys.exit(1)
+            colors = parse_theme_colors(theme_path)
+            logo_b64 = load_logo_b64(logo_path)
+            html = render_fpt_flip(pages_md, logo_b64, colors)
+        else:  # resume-vintage-slide
+            html = render_vintage_flip(pages_md)
+
+        # Vendor the page-turn library next to the HTML so it can reference it.
+        vendor_page_turn_library(out_dir)
+
+        out_file = out_dir / OUTPUT_MAP[args.format]
+        out_file.write_text(html, encoding="utf-8")
+        print(f"Written: {out_file}")
+        print(f"Library: {out_dir / 'page-turn'}  (open the HTML directly)")
+        return
+
+    # ── Vertical PDF-style HTML + PDF export: reserved, unchanged ──
     if not md_path.exists():
         print(f"Error: {md_path} not found", file=sys.stderr)
         sys.exit(1)
 
     data = parse_resume(md_path)
 
-    if args.format in ("resume-fpt-slide", "resume-fpt-pdf", "resume-fpt-pdf-file"):
+    if args.format in ("resume-fpt-pdf", "resume-fpt-pdf-file"):
         if not theme_path.exists():
             print(f"Error: {theme_path} not found", file=sys.stderr)
             sys.exit(1)
@@ -1741,11 +2336,7 @@ def main():
 
         colors = parse_theme_colors(theme_path)
         logo_b64 = load_logo_b64(logo_path)
-
-        if args.format == "resume-fpt-slide":
-            html = render_fpt_slide(data, logo_b64, colors)
-        else:
-            html = render_fpt_pdf(data, logo_b64, colors)
+        html = render_fpt_pdf(data, logo_b64, colors)
     else:
         html = render_vintage_slide(data)
 

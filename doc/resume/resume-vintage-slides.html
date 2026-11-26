@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minh Pham — Engineering Dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E9E0C8; --paper-3: #F1EAD7;
+    --ink: #26221A; --ink-soft: #5A5241;
+    --teal: #23564F; --teal-deep: #173A34;
+    --gold: #B4822A; --rust: #9E4526; --line: #B9AC86;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: #EFE7D0;
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .stage { position: fixed; inset: 0; }
+  .book {
+    width: 100%; height: 100%;
+    --pt-paper: #EFE7D0;
+    --pt-paper-back: #E1D5B4;
+    --pt-ink: var(--ink);
+    --pt-font: "IBM Plex Mono", monospace;
+    --pt-radius: 0px;
+    --pt-shadow: none;
+  }
+
+  .rpage {
+    background: radial-gradient(120% 130% at 12% 0%, #EFE7D0 0%, var(--paper) 42%, #E3D8BC 100%);
+  }
+  .rpage-in {
+    position: absolute; inset: 0;
+    padding: clamp(26px, 4vw, 58px) clamp(30px, 4.6vw, 72px);
+    display: flex; flex-direction: column; gap: clamp(8px, 1.1vw, 15px);
+    overflow: hidden;
+  }
+  .rpage-in::after {
+    content: ""; position: absolute; inset: clamp(12px, 1.8vw, 24px); pointer-events: none;
+    background:
+      linear-gradient(var(--teal),var(--teal)) top left/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top left/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top right/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) top right/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom left/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom left/1px 15px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom right/15px 1px no-repeat,
+      linear-gradient(var(--teal),var(--teal)) bottom right/1px 15px no-repeat;
+    opacity: .5;
+  }
+  .rpage-in > * { position: relative; z-index: 2; }
+
+  a { color: var(--rust); text-decoration: none; border-bottom: 1.5px solid var(--gold); }
+
+  .masthead {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    gap: 1.5rem; border-bottom: 1.5px solid var(--ink); padding-bottom: 0.7rem;
+  }
+  .r-name {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(2.4rem, 7vw, 5rem); line-height: 0.92;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .r-contact {
+    margin-top: 0.8rem; font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(0.72rem, 1.3vw, 0.9rem); color: var(--ink); letter-spacing: 0.02em;
+  }
+  .r-cline { margin-top: 0.2rem; }
+
+  .r-h2 {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(1.7rem, 3.6vw, 2.8rem); line-height: 1.02; color: var(--ink);
+    margin-top: 0.2rem;
+  }
+  .r-h2 strong { color: var(--rust); font-weight: 700; }
+  .r-h3 {
+    font-family: "Zilla Slab", serif; font-weight: 700;
+    font-size: clamp(1.2rem, 2.4vw, 1.75rem); color: var(--ink);
+    border-bottom: 1px solid var(--line); padding-bottom: 0.3rem;
+  }
+  .r-h3 .loc { font-family: "IBM Plex Sans", sans-serif; font-weight: 400; font-size: 0.62em; color: var(--ink-soft); }
+  .r-h4 {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600;
+    font-size: clamp(0.78rem, 1.3vw, 0.95rem); letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft); margin-top: 0.5rem;
+  }
+  .r-degree { font-style: italic; color: var(--ink-soft); font-size: clamp(0.82rem, 1.4vw, 1rem); }
+
+  .role-line {
+    display: flex; flex-wrap: wrap; justify-content: space-between;
+    align-items: baseline; gap: 0.3rem 1rem;
+  }
+  .role {
+    font-family: "IBM Plex Mono", monospace; font-weight: 600; color: var(--teal);
+    font-size: clamp(0.82rem, 1.5vw, 1rem); letter-spacing: 0.03em;
+  }
+  .dates {
+    font-family: "IBM Plex Mono", monospace; color: var(--rust); font-weight: 600;
+    font-size: clamp(0.76rem, 1.3vw, 0.9rem); letter-spacing: 0.05em; white-space: nowrap;
+  }
+
+  .r-p { font-size: clamp(0.88rem, 1.5vw, 1.1rem); line-height: 1.45; }
+  .r-ul { list-style: none; display: flex; flex-direction: column; gap: clamp(6px, 0.8vw, 11px); }
+  .r-ul li {
+    position: relative; padding-left: 1.3em;
+    font-size: clamp(0.82rem, 1.45vw, 1.02rem); line-height: 1.38; color: var(--ink);
+  }
+  .r-ul li::before {
+    content: ""; position: absolute; left: 0; top: 0.55em;
+    width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);
+  }
+  .r-ul li strong { color: var(--teal-deep); font-weight: 700; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.1vw, 13px); margin-top: 0.3rem; }
+  .chip {
+    font-family: "IBM Plex Mono", monospace; font-size: clamp(0.78rem, 1.3vw, 0.98rem);
+    padding: 0.4em 0.8em; border: 1.5px solid var(--ink); background: var(--paper-3);
+    color: var(--ink); box-shadow: 3px 3px 0 rgba(38,34,26,.14);
+  }
+
+  .sep { color: var(--line); margin: 0 0.3rem; }
+  .proj-title {
+    font-family: "Zilla Slab", serif; font-weight: 700; color: var(--teal-deep);
+    font-size: clamp(1rem, 1.95vw, 1.4rem); margin-top: 0.55rem; line-height: 1.1;
+  }
+  .proj-title + .r-p { margin-top: 0.1rem; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <page-turn class="book" height="100%" duration="820" angle="32" hint="Arrow keys  ·  scroll  ·  drag the corner">
+<section class="rpage">
+  <div class="rpage-in">
+<div class="masthead">
+  <div class="mh-text">
+    <h1 class="r-name">Minh Pham</h1>
+    <div class="r-contact"></div>
+  </div>
+  
+</div>
+
+<p class="r-p">Danang, Vietnam</p>
+<p class="r-p">Phone: 096.462.7117 | Email: <a href="mailto:mnpham1986@gmail.com">mnpham1986@gmail.com</a></p>
+<p class="r-p"><a href="https://www.linkedin.com/in/minh-phạm-b4b162127/">LinkedIn</a> | <a href="https://freewindcode.com/">Website</a> | <a href="https://github.com/mnpham2101/">GitHub</a></p>
+<h2 class="r-h2">Objective</h2>
+<p class="r-p">Looking for a career as C/C++ developer, Automotive developer</p>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Education</h2>
+<div class="role-line"><span class="role">California Polytechnic University, Pomona</span><span class="dates">March 2012</span></div>
+<p class="r-degree">BS – Electrical &amp; Computer Engineering</p>
+<div class="role-line"><span class="role">University of North Florida</span><span class="dates">2014 – 2015</span></div>
+<p class="r-degree">BS – Electrical &amp; Computer Engineering</p>
+<h2 class="r-h2">Certifications</h2>
+<ul class="r-ul"><li>IEEE Wireless Communications Professional – PTI0IEEECOMSOC000438 – (Expire Oct 2021)</li><li>ISO26262 Automotive Functional Safety Level 1, ID: CBO/M11288-26/M159170</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Individual Projects &amp; Award</h2>
+<div class="proj-title">FPT Automotive Hackathon, 2026. 4th place</div>
+<p class="r-p">Lead and make most contribution for V2X + ADAS in-car system of allowing mutual awareness for vehicle on NLOS obstruction, via V2X and in-car video feed. <a href="https://github.com/mnpham2101/FPT-Hackathon2026">GitHub</a></p>
+<ul class="r-ul"><li>Architected a three-ECU UDP-over-Ethernet messaging system with ADAS sensor fusion to deliver risk-graded NLOS collision warnings; scalable to additional vehicle roles and sensor inputs without protocol changes.</li><li>Implemented ETSI CPM (Collective Perception Message) decoder in C++ to parse and validate V2X datagrams and forward structured perception objects over UDP-over-Ethernet; extensible to additional C2X message types (CAM, DENM) on the same pipeline.</li><li>Implemented Android Automotive OS (AAOS) IVI application in Kotlin to receive collision warnings over UDP-over-Ethernet and render a real-time vehicle-frame awareness view; extensible to additional warning sources and display modes.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Individual Projects &amp; Award (cont.)</h2>
+<div class="proj-title">Autosar AI Workspace (work in progress)</div>
+<p class="r-p">AI-assisted RAG application for AUTOSAR and Automotive SPICE document analysis; accepts user-provided materials only and answers with cited evidence grounded in those sources.</p>
+<ul class="r-ul"><li>Architected a workspace-scoped RAG pipeline — document ingestion, semantic chunking, OpenAI embedding, and Qdrant vector search — to deliver grounded AUTOSAR and ASPICE compliance answers; scalable to additional automotive standards and document types.</li><li>Implemented Python ingestion tools to extract and chunk PDF, DOCX, and Markdown sources and index them as embedding vectors, with metadata tagging by workspace and AUTOSAR/ASPICE process ID; extensible to additional parsers and embedding providers.</li><li>Implemented a LangChain LCEL AI harness with AUTOSAR and ASPICE-specialised system prompts (traceability, consistency, verifiability) to orchestrate retrieval and answer generation; extensible with additional review personas and structured answer templates.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Domain-Specific Background</h2>
+<ul class="r-ul"><li><strong>Android Platform:</strong> Android Binder as IPC, RPC method, Looper/MsgQueue/Handler as thread and communication.</li><li><strong>Advance knowledge of 5G:</strong> focus on RAN protocol stacks</li><li><strong>Embedded system knowledge:</strong> Autosar platform, UDS, CAN protocol</li><li><strong>Software QC testing:</strong> Design and Perform test on 5G products. Familiar with Test process, V-Model.</li></ul>
+<h2 class="r-h2">Software Tools</h2>
+<div class="chips"><span class="chip">C/C++ programming (C++ 17)</span><span class="chip">Python</span><span class="chip">Robot Framework</span><span class="chip">Agentic AI (Claude)</span></div>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Professional Experience</h2>
+<h3 class="r-h3">FPT Software <span class="loc">— Danang, Vietnam</span></h3>
+<div class="role-line"><span class="role">Technical Lead, Principle Software Engineer</span><span class="dates">Jan 2025 – Present</span></div>
+<p class="r-p">Involved HMI development for Infotainment in vehicle, and Phone As Key product testing.</p>
+<h4 class="r-h4">Programming Tasks</h4>
+<ul class="r-ul"><li>Implement backend logic. Use gRPC, D-Bus as IPC method of communication.</li><li>Use Qt Framework, Wayland protocol to development multi-layer, multi-windows application</li><li>Work to remove Qt Framework on existing project and optimize with 3rd party libraries</li></ul>
+<h4 class="r-h4">Technical Lead role</h4>
+<ul class="r-ul"><li>Perform code reviews, ensure consistent coding convention and best practice.</li><li>Communicate directly with customer on project progress, requirement changes, and test coverage gaps; clearly articulate timing, blocking points, and proposed solutions.</li></ul>
+<h4 class="r-h4">Testing role</h4>
+<ul class="r-ul"><li>Analyze current test cases for coverage, scope, be informed of product changes and testing needs.</li><li>Perform Test Analysis and work with developer during SW1 analysis to ensure no requirement gaps, conflicts, testability, and traceability. Work in SW4 team.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Professional Experience (cont.)</h2>
+<h3 class="r-h3">TMA Solutions <span class="loc">— Hochiminh City, Vietnam</span></h3>
+<div class="role-line"><span class="role">Senior Software Engineer</span><span class="dates">Oct 2023 – Dec 2024</span></div>
+<p class="r-p">Involved in software developement for Distributed Unit (DU).</p>
+<h4 class="r-h4">Programming Tasks</h4>
+<ul class="r-ul"><li>Resolve memory leaks issues.</li><li>Implement RLC for both AM/UM mode, MAC counters according to 3GPP and O-RAN requirements.</li><li>Implement abnormal behavior during cell delete, involving NG and F1AP interface.</li><li>Implement UL power control algorithm and proposed UL scheduling algorithm based on both Power Headroom report and UL power control.</li><li>Implement automation test using Robot framework.</li></ul>
+<h4 class="r-h4">Team Coworking</h4>
+<ul class="r-ul"><li>Perform code review for team member before merge, ensure clean code practice.</li><li>Provide 5G and clean code training.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Professional Experience (cont.)</h2>
+<h3 class="r-h3">Rikkeisoft <span class="loc">— Hanoi, Vietnam</span></h3>
+<div class="role-line"><span class="role">Junior Software Engineer at Alliance Bernstein</span><span class="dates">July 2022 – Oct 2023</span></div>
+<p class="r-p">Involved in software maintenance and new feature delivery for Alliance Bernstein.</p>
+<h4 class="r-h4">Programming Tasks</h4>
+<ul class="r-ul"><li>Designed and implemented new daemon to process account balance at the end of day based on the status of data on SQL Server.</li><li>Designed and implemented new service handler to process new transaction requests that were sent to SOAP server. Integrated the service handlers with gSOAP library.</li><li>Programed automation codes using C# and Ranorex framework to read test data from excel files, invoked tested programs, and output test results.</li><li>Implement Stored Procedures or SQL query C++ class to send request to SQL database.</li></ul>
+<h4 class="r-h4">Software Maintaining Tasks</h4>
+<ul class="r-ul"><li>Monitored servers that ran Control-M jobs for failed jobs, debugged errors by analyzing logs or codes to find root causes.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Professional Experience (cont.)</h2>
+<h3 class="r-h3">LGE <span class="loc">— Hanoi, Vietnam</span></h3>
+<div class="role-line"><span class="role">Embedded System Engineer – Senior Research Engineer</span><span class="dates">Sep 2020 – July 2022</span></div>
+<p class="r-p">Involved in design and implementation of route-service module in Telematics products</p>
+<h4 class="r-h4">Programming Tasks</h4>
+<ul class="r-ul"><li>Developed middleware module (Routing-Service, HMI-Service, SMS-Service) for embedded systems.</li><li>Implemented interface and APIs to pass requests and retrieve data asynchronously via android Binders.</li><li>Code in compliance with Autosar platform requirement.</li></ul>
+<h4 class="r-h4">Researching Tasks</h4>
+<ul class="r-ul"><li>Researched and utilized Telux SDK, IPA driver by Qualcomm to support routing service (layer 3), network connection.</li><li>Diagnosed issues and bugs by investigating QXDM logs, propriety logs, interworking between various modules.</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Professional Experience (cont.)</h2>
+<h3 class="r-h3">Vinsmart <span class="loc">— Hanoi, Vietnam</span></h3>
+<div class="role-line"><span class="role">QA Engineer</span><span class="dates">Sep 2019 – Sep 2020</span></div>
+<p class="r-p">Involved in Quality and Assurance for Layer 2 Operation. Tasks include designing, running test cases, debugging for issues and communicating with 3rd party vendors to address issues.</p>
+<h4 class="r-h4">Programming Tasks</h4>
+<ul class="r-ul"><li>Developed DCI decoding tool, TBS calculation tool with Java, Python to support testing tasks. C code to simulate PUCCH Resource used during Common Procedure.</li><li>Improved communication skills, team training, and technical writing.</li></ul>
+<h4 class="r-h4">Team training tasks</h4>
+<ul class="r-ul"><li>Presented 3GPP specification to teammates on topics such as DL-CCH, UL-CCH, DMRS, HARQ, MCS, TBS determination,</li></ul>
+  </div>
+</section>
+<section class="rpage">
+  <div class="rpage-in">
+<h2 class="r-h2">Hobbies and Other Activities</h2>
+<ul class="r-ul"><li>Writing technical blogs at <a href="https://freewindcode.com/blog/">Technical Blogs – My sky (freewindcode.com)</a></li></ul>
+  </div>
+</section>
+  </page-turn>
+</div>
+<script src="./page-turn/page-turn.global.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "page-turn",
+  "version": "0.1.0",
+  "description": "Page-turn transition: the top page rolls up from the bottom corner, diagonally across, revealing the page below. Real DOM content, no dependencies.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "page-turn",
+    "page-curl",
+    "transition",
+    "animation",
+    "book",
+    "flipbook",
+    "3d"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
