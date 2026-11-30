@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" font-family="monospace, Consolas, 'Courier New'" font-size="12">
+
+  <style>
+    .bg       { fill: #0a1520; }
+    .board    { fill: #1a2a1a; stroke: #7ec8a0; stroke-width: 2; }
+    .mcu      { fill: #1e2a3a; stroke: #4a90d9; stroke-width: 1.5; }
+    .usart    { fill: #1e2a3a; stroke: #4a90d9; stroke-width: 1; }
+    .gpio     { fill: #1e3a2a; stroke: #4ab870; stroke-width: 1; }
+    .pc       { fill: #2a1a2a; stroke: #c07ac0; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#7ec8a0"/>
+    </marker>
+  </defs>
+
+  <rect width="680" height="200" class="bg"/>
+
+  <!-- ═══ Discovery Board boundary ═══ -->
+  <rect x="20" y="20" width="440" height="160" rx="6" class="board"/>
+  <text x="36" y="38" fill="#7ec8a0" font-size="11" font-weight="bold">32F411EDISCOVERY Board</text>
+
+  <!-- MCU block -->
+  <rect x="40" y="50" width="260" height="110" rx="4" class="mcu"/>
+  <text x="170" y="68" text-anchor="middle" fill="#c8e0f8" font-size="11" font-weight="bold">MCU (STM32F411)</text>
+  <line x1="40" y1="73" x2="300" y2="73" stroke="#4a90d9" stroke-width="0.5"/>
+
+  <!-- USART2 sub-block -->
+  <rect x="56" y="82" width="100" height="34" rx="3" class="usart"/>
+  <text x="106" y="97" text-anchor="middle" fill="#8aaac8" font-size="10">USART2</text>
+  <text x="106" y="109" text-anchor="middle" fill="#8aaac8" font-size="9">logic block</text>
+
+  <!-- GPIO PA2 sub-block -->
+  <rect x="186" y="82" width="100" height="34" rx="3" class="gpio"/>
+  <text x="236" y="97" text-anchor="middle" fill="#7ac8a0" font-size="10">GPIOA</text>
+  <text x="236" y="109" text-anchor="middle" fill="#7ac8a0" font-size="9">PA2 (AF7)</text>
+
+  <!-- USART2 → GPIOA internal arrow -->
+  <line x1="156" y1="99" x2="186" y2="99" stroke="#f0a050" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- PA2 → Board USB label -->
+  <line x1="286" y1="99" x2="336" y2="99" stroke="#7ec8a0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <text x="170" y="142" text-anchor="middle" fill="#6a8878" font-size="9">TX signal (internal)</text>
+
+  <!-- External USB-to-UART adapter block (outside board, inside diagram) -->
+  <rect x="336" y="68" width="104" height="54" rx="3" fill="#2a1a10" stroke="#d08840" stroke-width="1"/>
+  <text x="388" y="88" text-anchor="middle" fill="#f0a050" font-size="10">USB-UART</text>
+  <text x="388" y="102" text-anchor="middle" fill="#f0a050" font-size="10">adapter</text>
+  <text x="388" y="115" text-anchor="middle" fill="#c07820" font-size="9">(e.g. FTDI/CP2102)</text>
+
+  <!-- Adapter → PC arrow -->
+  <line x1="460" y1="95" x2="536" y2="95" stroke="#c07ac0" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="498" y="88" text-anchor="middle" fill="#c07ac0" font-size="10">USB cable</text>
+
+  <!-- ═══ PC ═══ -->
+  <rect x="536" y="58" width="124" height="74" rx="4" class="pc"/>
+  <text x="598" y="82" text-anchor="middle" fill="#d8a8e8" font-size="11" font-weight="bold">PC</text>
+  <text x="598" y="98" text-anchor="middle" fill="#b888c8" font-size="10">Serial terminal</text>
+  <text x="598" y="112" text-anchor="middle" fill="#b888c8" font-size="10">115200 baud</text>
+  <text x="598" y="124" text-anchor="middle" fill="#8868a8" font-size="9">(e.g. PuTTY / minicom)</text>
+
+  <!-- Note -->
+  <text x="20" y="192" fill="#6a8878" font-size="9" font-style="italic">
+    * Detail data flow within the board — see Internal Board Data Flows section below.
+  </text>
+
+</svg>

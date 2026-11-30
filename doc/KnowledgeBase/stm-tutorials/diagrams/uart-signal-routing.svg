@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="monospace, Consolas, 'Courier New'" font-size="12">
+
+  <style>
+    .bg        { fill: #0a1520; }
+    .cpu-blk   { fill: #2a1a2a; stroke: #c07ac0; stroke-width: 1.5; }
+    .bridge-blk{ fill: #1a2a1a; stroke: #7ec8a0; stroke-width: 1.5; }
+    .usart-blk { fill: #1e2a3a; stroke: #4a90d9; stroke-width: 1.5; }
+    .gpio-blk  { fill: #1e3a2a; stroke: #4ab870; stroke-width: 1.5; }
+    .pin-blk   { fill: #0a2a0a; stroke: #7ec8a0; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="ap" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#c07ac0"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,8 3,0 6" fill="#7ec8a0"/>
+    </marker>
+    <marker id="ao" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0,10 3.5,0 7" fill="#f0a050"/>
+    </marker>
+  </defs>
+
+  <rect width="720" height="520" class="bg"/>
+
+  <!-- ═══ CPU ═══ -->
+  <rect x="250" y="20" width="220" height="58" rx="4" class="cpu-blk"/>
+  <text x="360" y="40" text-anchor="middle" fill="#d8a8e8" font-size="12" font-weight="bold">CPU Core (Cortex-M4)</text>
+  <text x="360" y="56" text-anchor="middle" fill="#b888c8" font-size="10">writes peripheral registers</text>
+  <text x="360" y="69" text-anchor="middle" fill="#b888c8" font-size="10">USART2-&gt;DR = data;  GPIOA-&gt;MODER = …</text>
+
+  <!-- CPU → Bridge -->
+  <line x1="360" y1="78" x2="360" y2="116" stroke="#c07ac0" stroke-width="2" marker-end="url(#ap)"/>
+
+  <!-- ═══ Bridge ═══ -->
+  <rect x="210" y="116" width="300" height="54" rx="4" class="bridge-blk"/>
+  <text x="360" y="138" text-anchor="middle" fill="#a8e8b8" font-size="12" font-weight="bold">AHB ↔ APB Bridge  (Bus Matrix)</text>
+  <text x="360" y="156" text-anchor="middle" fill="#7ab898" font-size="10">CPU register-access hub — connects both buses</text>
+
+  <!-- Bridge left corner → APB1 bus top (connector) -->
+  <line x1="240" y1="170" x2="140" y2="186" stroke="#4a90d9" stroke-width="1" stroke-dasharray="3,2"/>
+  <!-- Bridge right corner → AHB1 bus top (connector) -->
+  <line x1="480" y1="170" x2="580" y2="186" stroke="#4ab870" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- ═══ APB1 BUS — double-headed vertical arrow block (cx=140) ═══
+       tip half-width=18, body half-width=10, tip height=22
+       top=186, bottom=270
+       Points: top-tip, top-right-tip, body-top-right, body-bot-right, bot-right-tip, bot-tip,
+               bot-left-tip, body-bot-left, body-top-left, top-left-tip
+  -->
+  <polygon
+    points="140,186  158,208  150,208  150,248  158,248  140,270  122,248  130,248  130,208  122,208"
+    fill="#1a3060" stroke="#4a90d9" stroke-width="2"/>
+  <text x="100" y="221" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">APB1</text>
+  <text x="100" y="236" text-anchor="middle" fill="#4a90d9" font-size="11" font-weight="bold">BUS</text>
+
+  <!-- ═══ AHB1 BUS — double-headed vertical arrow block (cx=580) ═══ -->
+  <polygon
+    points="580,186  598,208  590,208  590,248  598,248  580,270  562,248  570,248  570,208  562,208"
+    fill="#103020" stroke="#4ab870" stroke-width="2"/>
+  <text x="620" y="221" text-anchor="middle" fill="#4ab870" font-size="11" font-weight="bold">AHB1</text>
+  <text x="620" y="236" text-anchor="middle" fill="#4ab870" font-size="11" font-weight="bold">BUS</text>
+
+  <!-- ═══ USART2 block ═══ -->
+  <rect x="20" y="270" width="240" height="122" rx="4" class="usart-blk"/>
+  <text x="140" y="290" text-anchor="middle" fill="#c8e0f8" font-size="12" font-weight="bold">USART2 Logic Block</text>
+  <line x1="20" y1="296" x2="260" y2="296" stroke="#4a90d9" stroke-width="0.5"/>
+  <text x="36" y="313" fill="#8aaac8" font-size="10">BRR — baud-rate divisor</text>
+  <text x="36" y="328" fill="#8aaac8" font-size="10">CR1 — TE / RE / UE bits</text>
+  <text x="36" y="343" fill="#8aaac8" font-size="10">SR  — TXE / TC status flags</text>
+  <text x="36" y="358" fill="#8aaac8" font-size="10">DR  — data register (CPU writes here)</text>
+  <text x="36" y="375" fill="#f0a050" font-size="10">↳ shifts DR out bit-by-bit → TX signal</text>
+
+  <!-- ═══ GPIOA block ═══ -->
+  <rect x="460" y="270" width="240" height="122" rx="4" class="gpio-blk"/>
+  <text x="580" y="290" text-anchor="middle" fill="#a8e8b8" font-size="12" font-weight="bold">GPIOA — AF Mux</text>
+  <line x1="460" y1="296" x2="700" y2="296" stroke="#4ab870" stroke-width="0.5"/>
+  <text x="476" y="313" fill="#7ac8a0" font-size="10">MODER  bits 5:4  = 10b (AF mode)</text>
+  <text x="476" y="328" fill="#7ac8a0" font-size="10">OSPEEDR bits 7:6 = 10b (Hi speed)</text>
+  <text x="476" y="343" fill="#7ac8a0" font-size="10">AFRL   bits 15:8 = 0x77 (AF7)</text>
+  <text x="476" y="358" fill="#7ac8a0" font-size="10">AF7 → connects TX signal to PA2</text>
+  <text x="476" y="375" fill="#7ac8a0" font-size="10">and drives the physical pin output</text>
+
+  <!-- ═══ TX SIGNAL — right-pointing arrow block (USART2 → GPIOA) ═══
+       Horizontal arrow block from x=262 to x=458, centered at y=330
+       body height=20, tip width=24, tip half-height=18
+  -->
+  <polygon
+    points="262,321  434,321  434,312  458,330  434,348  434,339  262,339"
+    fill="#2a1500" stroke="#f0a050" stroke-width="2"/>
+  <text x="354" y="334" text-anchor="middle" fill="#f0a050" font-size="9" font-weight="bold">TX signal — no bus</text>
+
+  <!-- ═══ GPIOA → PA2 ═══ -->
+  <line x1="580" y1="392" x2="580" y2="428" stroke="#7ec8a0" stroke-width="2" marker-end="url(#ag)"/>
+
+  <!-- PA2 pin -->
+  <rect x="490" y="428" width="180" height="38" rx="4" class="pin-blk"/>
+  <text x="580" y="452" text-anchor="middle" fill="#7ec8a0" font-size="13" font-weight="bold">PA2 — Physical Pin</text>
+
+  <!-- PA2 → external -->
+  <line x1="670" y1="447" x2="710" y2="447" stroke="#7ec8a0" stroke-width="2" marker-end="url(#ag)"/>
+  <text x="580" y="484" text-anchor="middle" fill="#6a9888" font-size="10">ST-Link USB / external device</text>
+
+  <!-- ═══ Legend ═══ -->
+  <rect x="20" y="494" width="680" height="1" fill="#2a3a4a"/>
+  <line x1="30" y1="510" x2="58" y2="510" stroke="#c07ac0" stroke-width="2"/>
+  <text x="64" y="514" fill="#c07ac0" font-size="10">CPU register-access path (via buses)</text>
+  <polygon points="260,504  310,504  310,500  320,508  310,516  310,512  260,512"
+           fill="#2a1500" stroke="#f0a050" stroke-width="1.5"/>
+  <text x="334" y="514" fill="#f0a050" font-size="10">UART TX signal (bypasses buses entirely)</text>
+
+</svg>
