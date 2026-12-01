@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 160" width="620" height="160" font-family="Inter, system-ui, sans-serif">
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7Z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="620" height="160" fill="#FFFFFF" rx="8"/>
+  <rect width="620" height="160" fill="none" stroke="#E2E6ED" stroke-width="1" rx="8"/>
+
+  <!-- Path label -->
+  <text x="30" y="30" font-size="8.5" font-weight="600" fill="#065F46" letter-spacing=".05em">● ADC CONVERSION PATH</text>
+
+  <!-- Block 1: Analog source (outlined endpoint) -->
+  <rect x="30" y="45" width="82" height="30" rx="5" fill="white" stroke="#065F46" stroke-width="2"/>
+  <text x="71" y="57" text-anchor="middle" font-size="8" fill="#065F46" font-weight="600">Analog</text>
+  <text x="71" y="68" text-anchor="middle" font-size="8" fill="#065F46">Source</text>
+
+  <!-- Block 2: PA1 GPIO Analog -->
+  <polygon points="118,75 118,45 196,45 208,60 196,75" fill="#065F46"/>
+  <text x="161" y="57" text-anchor="middle" font-size="8" fill="white" font-weight="600">PA1</text>
+  <text x="161" y="68" text-anchor="middle" font-size="8" fill="white">GPIO Analog</text>
+
+  <!-- Block 3: ADC1 IN1 -->
+  <polygon points="214,75 214,45 292,45 304,60 292,75" fill="#065F46"/>
+  <text x="257" y="57" text-anchor="middle" font-size="8" fill="white" font-weight="600">ADC1</text>
+  <text x="257" y="68" text-anchor="middle" font-size="8" fill="white">IN1 channel</text>
+
+  <!-- Block 4: Conversion -->
+  <polygon points="310,75 310,45 388,45 400,60 388,75" fill="#065F46"/>
+  <text x="353" y="57" text-anchor="middle" font-size="8" fill="white" font-weight="600">12-bit</text>
+  <text x="353" y="68" text-anchor="middle" font-size="8" fill="white">Conversion</text>
+
+  <!-- Block 5: ADC1->DR -->
+  <polygon points="406,75 406,45 484,45 496,60 484,75" fill="#065F46"/>
+  <text x="449" y="57" text-anchor="middle" font-size="8" fill="white" font-weight="600">ADC1→DR</text>
+  <text x="449" y="68" text-anchor="middle" font-size="8" fill="white">result reg</text>
+
+  <!-- Block 6: CPU reads (outlined endpoint) -->
+  <rect x="502" y="45" width="88" height="30" rx="5" fill="white" stroke="#065F46" stroke-width="2"/>
+  <text x="546" y="57" text-anchor="middle" font-size="8" fill="#065F46" font-weight="600">CPU reads</text>
+  <text x="546" y="68" text-anchor="middle" font-size="8" fill="#065F46">ADC1→DR</text>
+
+  <!-- Notes row -->
+  <text x="118" y="98" font-size="7.5" fill="#6B7280" text-anchor="middle">MODER = 11</text>
+  <text x="118" y="108" font-size="7.5" fill="#6B7280" text-anchor="middle">(analog mode)</text>
+
+  <text x="257" y="98" font-size="7.5" fill="#6B7280" text-anchor="middle">SQR3[4:0] = 1</text>
+  <text x="257" y="108" font-size="7.5" fill="#6B7280" text-anchor="middle">(channel seq)</text>
+
+  <text x="353" y="98" font-size="7.5" fill="#6B7280" text-anchor="middle">0–4095</text>
+  <text x="353" y="108" font-size="7.5" fill="#6B7280" text-anchor="middle">maps 0–3.3 V</text>
+
+  <text x="449" y="98" font-size="7.5" fill="#6B7280" text-anchor="middle">EOC flag set</text>
+  <text x="449" y="108" font-size="7.5" fill="#6B7280" text-anchor="middle">when ready</text>
+
+  <!-- Legend -->
+  <rect x="30"  y="130" width="12" height="12" rx="2" fill="#065F46"/>
+  <text x="46"  y="141" font-size="8" fill="#6B7280">ADC conversion path (analog in → digital result)</text>
+  <rect x="340" y="130" width="12" height="12" rx="2" fill="white" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="356" y="141" font-size="8" fill="#6B7280">Input / output endpoint</text>
+
+</svg>
