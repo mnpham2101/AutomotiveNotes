@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 318" width="870" height="318" font-family="Inter, system-ui, sans-serif">
+  <defs>
+    <marker id="arr"      markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#9CA3AF"/></marker>
+    <marker id="arr-stk"  markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#F59E0B"/></marker>
+    <marker id="arr-exti" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6Z" fill="#EF4444"/></marker>
+  </defs>
+
+  <!-- background -->
+  <rect width="870" height="318" fill="#F7F8FB" rx="10"/>
+
+  <!-- title -->
+  <text x="20" y="22" font-size="13" font-weight="700" fill="#1A1D23" font-family="system-ui, sans-serif">Non-Blocking CPU Operation</text>
+  <text x="20" y="37" font-size="9" fill="#6B7280">CPU executes LED blinking, counter increments, SysTick handler and interrupt handling. SysTick tells CPU when to blink. EXTI tells CPU when to stop. Main loop never idles.</text>
+
+  <!-- PHASE BACKGROUNDS -->
+  <rect x="145" y="48" width="167" height="237" rx="5" fill="#3B82F6" fill-opacity="0.05"/>
+  <rect x="344" y="48" width="237" height="237" rx="5" fill="#EF4444"  fill-opacity="0.05"/>
+  <rect x="613" y="48" width="244" height="237" rx="5" fill="#3B82F6" fill-opacity="0.05"/>
+
+  <!-- Phase dividers -->
+  <line x1="312" y1="48" x2="312" y2="285" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+  <line x1="344" y1="48" x2="344" y2="285" stroke="#EF4444" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="581" y1="48" x2="581" y2="285" stroke="#EF4444" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+  <line x1="613" y1="48" x2="613" y2="285" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+
+  <!-- Phase titles -->
+  <text x="228"  y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3B82F6" letter-spacing=".06em">NORMAL OPERATION</text>
+  <text x="462"  y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#EF4444"  letter-spacing=".06em">BUTTON HELD</text>
+  <text x="735"  y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#3B82F6" letter-spacing=".06em">NORMAL OPERATION</text>
+
+  <!-- ROW LABELS -->
+  <text x="136" y="124" text-anchor="end" font-size="11" font-weight="600" fill="#1A1D23">CPU</text>
+  <text x="136" y="137" text-anchor="end" font-size="8.5" fill="#6B7280">main loop</text>
+  <text x="136" y="213" text-anchor="end" font-size="11" font-weight="600" fill="#1A1D23">SysTick</text>
+  <text x="136" y="225" text-anchor="end" font-size="8.5" fill="#6B7280">ISR</text>
+  <text x="136" y="258" text-anchor="end" font-size="11" font-weight="600" fill="#1A1D23">EXTI</text>
+  <text x="136" y="270" text-anchor="end" font-size="8.5" fill="#6B7280">IRQ</text>
+
+  <!-- Row baselines -->
+  <line x1="140" y1="152" x2="857" y2="152" stroke="#1A1D23" stroke-opacity=".1" stroke-width="1"/>
+  <line x1="140" y1="233" x2="857" y2="233" stroke="#1A1D23" stroke-opacity=".1" stroke-width="1"/>
+  <line x1="140" y1="281" x2="857" y2="281" stroke="#1A1D23" stroke-opacity=".1" stroke-width="1"/>
+
+  <!-- LOG always-on guide line -->
+  <line x1="167" y1="102" x2="833" y2="102" stroke="#10B981" stroke-width="1.5" stroke-dasharray="6,10" opacity="0.5"/>
+  <text x="845" y="105" font-size="8" fill="#10B981" font-weight="600">LOG</text>
+  <text x="845" y="115" font-size="7"  fill="#10B981">always</text>
+
+  <!-- MAIN LOOP — NORMAL PHASE 1 -->
+  <!-- Cycle 1 -->
+  <rect x="148" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="158" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="170" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="180" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 2 -->
+  <rect x="194" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="204" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="216" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="226" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 3 -->
+  <rect x="240" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="250" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="262" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="272" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 4 -->
+  <rect x="286" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="296" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="308" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="318" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+
+  <!-- MAIN LOOP — BUTTON HELD -->
+  <text x="462" y="94" text-anchor="middle" font-size="8.5" fill="#EF4444" font-family="monospace">button_pressed = 1  →  if(!flag) skipped</text>
+  <!-- Cycle 1 -->
+  <rect x="347" y="108" width="20" height="40" rx="4" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="357" y="133" text-anchor="middle" font-size="10" fill="#9CA3AF">✕</text>
+  <rect x="369" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="379" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 2 -->
+  <rect x="393" y="108" width="20" height="40" rx="4" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="403" y="133" text-anchor="middle" font-size="10" fill="#9CA3AF">✕</text>
+  <rect x="415" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="425" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 3 -->
+  <rect x="439" y="108" width="20" height="40" rx="4" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="449" y="133" text-anchor="middle" font-size="10" fill="#9CA3AF">✕</text>
+  <rect x="461" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="471" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 4 -->
+  <rect x="485" y="108" width="20" height="40" rx="4" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="495" y="133" text-anchor="middle" font-size="10" fill="#9CA3AF">✕</text>
+  <rect x="507" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="517" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 5 -->
+  <rect x="531" y="108" width="20" height="40" rx="4" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="541" y="133" text-anchor="middle" font-size="10" fill="#9CA3AF">✕</text>
+  <rect x="553" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="563" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+
+  <!-- MAIN LOOP — NORMAL PHASE 2 -->
+  <!-- Cycle 1 -->
+  <rect x="616" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="626" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="638" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="648" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 2 -->
+  <rect x="662" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="672" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="684" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="694" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 3 -->
+  <rect x="708" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="718" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="730" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="740" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 4 -->
+  <rect x="754" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="764" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="776" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="786" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <!-- Cycle 5 -->
+  <rect x="800" y="108" width="20" height="40" rx="4" fill="#3B82F6"/>
+  <text x="810" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LED</text>
+  <rect x="822" y="108" width="20" height="40" rx="4" fill="#10B981"/>
+  <text x="832" y="133" text-anchor="middle" font-size="8" fill="white" font-weight="600" font-family="monospace">LOG</text>
+  <text x="852" y="133" font-size="13" fill="#6B7280">…</text>
+
+  <!-- LED state labels -->
+  <text x="228" y="163" text-anchor="middle" font-size="8.5" fill="#3B82F6" font-weight="600">▲ LED blinking</text>
+  <text x="462" y="163" text-anchor="middle" font-size="8.5" fill="#9CA3AF" font-weight="600">LED stopped</text>
+  <text x="735" y="163" text-anchor="middle" font-size="8.5" fill="#3B82F6" font-weight="600">▲ LED blinking</text>
+
+  <!-- SYSTICK ISR PULSES -->
+  <rect x="163" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="232" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="299" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="384" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="453" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="522" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="655" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="724" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+  <rect x="793" y="203" width="10" height="24" rx="3" fill="#F59E0B"/>
+
+  <text x="168" y="197" text-anchor="middle" font-size="7" fill="#F59E0B" font-family="monospace">tick++</text>
+  <text x="458" y="197" text-anchor="middle" font-size="7" fill="#F59E0B" font-family="monospace">tick++</text>
+  <text x="729" y="197" text-anchor="middle" font-size="7" fill="#F59E0B" font-family="monospace">tick++</text>
+
+  <!-- SysTick → CPU arrows -->
+  <line x1="168" y1="202" x2="168" y2="154" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2,2" opacity="0.55" marker-end="url(#arr-stk)"/>
+  <line x1="458" y1="202" x2="458" y2="154" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2,2" opacity="0.55" marker-end="url(#arr-stk)"/>
+  <line x1="729" y1="202" x2="729" y2="154" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2,2" opacity="0.55" marker-end="url(#arr-stk)"/>
+
+  <!-- ISR returns labels -->
+  <text x="168" y="186" text-anchor="middle" font-size="7.5" fill="#F59E0B">returns</text>
+  <text x="324" y="186" text-anchor="middle" font-size="7.5" fill="#EF4444">returns</text>
+
+  <!-- EXTI IRQ -->
+  <rect x="318" y="250" width="12" height="24" rx="3" fill="#EF4444"/>
+  <text x="324" y="245" text-anchor="middle" font-size="7.5" fill="#EF4444" font-weight="600" font-family="monospace">PRESS</text>
+  <text x="324" y="285" text-anchor="middle" font-size="7.5" fill="#EF4444" font-family="monospace">flag = 1</text>
+
+  <rect x="587" y="250" width="12" height="24" rx="3" fill="#EF4444"/>
+  <text x="593" y="245" text-anchor="middle" font-size="7.5" fill="#EF4444" font-weight="600" font-family="monospace">RELEASE</text>
+  <text x="593" y="285" text-anchor="middle" font-size="7.5" fill="#10B981" font-family="monospace">flag = 0</text>
+
+  <!-- EXTI → CPU arrows -->
+  <line x1="324" y1="249" x2="324" y2="154" stroke="#EF4444" stroke-width="1" stroke-dasharray="3,2" opacity="0.45" marker-end="url(#arr-exti)"/>
+  <line x1="593" y1="249" x2="593" y2="154" stroke="#EF4444" stroke-width="1" stroke-dasharray="3,2" opacity="0.45" marker-end="url(#arr-exti)"/>
+
+  <!-- TIMELINE -->
+  <line x1="140" y1="300" x2="852" y2="300" stroke="#9CA3AF" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="857" y="304" font-size="9.5" fill="#6B7280">time</text>
+
+  <!-- LEGEND -->
+  <rect x="20"  y="295" width="10" height="10" rx="2" fill="#3B82F6"/>
+  <text x="34"  y="304" font-size="8" fill="#6B7280">LED toggle</text>
+  <rect x="110" y="295" width="10" height="10" rx="2" fill="#10B981"/>
+  <text x="124" y="304" font-size="8" fill="#6B7280">UART log (always runs)</text>
+  <rect x="260" y="295" width="10" height="10" rx="2" fill="#F59E0B"/>
+  <text x="274" y="304" font-size="8" fill="#6B7280">SysTick ISR</text>
+  <rect x="350" y="295" width="10" height="10" rx="2" fill="#EF4444"/>
+  <text x="364" y="304" font-size="8" fill="#6B7280">EXTI IRQ</text>
+  <rect x="420" y="295" width="10" height="10" rx="2" fill="none" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2,1.5"/>
+  <text x="434" y="304" font-size="8" fill="#6B7280">LED skipped (flag=1)</text>
+</svg>

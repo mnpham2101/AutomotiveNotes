@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" width="700" height="340" font-family="Inter, system-ui, sans-serif">
+
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7Z" fill="#374151"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7Z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="700" height="340" fill="#F9FAFB" rx="8"/>
+  <rect width="700" height="340" fill="none" stroke="#E5E7EB" stroke-width="1" rx="8"/>
+
+  <!-- ═══ TITLE ═══ -->
+  <text x="350" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">EXTI0 Interrupt Flow — PA0 Button Press to ISR</text>
+
+  <!-- ═══ COLUMN 1: EXTI Peripheral ═══ -->
+  <rect x="30" y="50" width="130" height="220" rx="6" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="95" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#1E40AF" letter-spacing=".04em">EXTI PERIPHERAL</text>
+  <text x="95" y="79" text-anchor="middle" font-size="7.5" fill="#6B7280">0x40013C00</text>
+
+  <!-- EXTI PR box -->
+  <rect x="45" y="90" width="100" height="34" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="95" y="104" text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">EXTI→PR bit 0</text>
+  <text x="95" y="116" text-anchor="middle" font-size="7.5" fill="#374151">set by hardware</text>
+
+  <!-- EXTI IMR box -->
+  <rect x="45" y="136" width="100" height="34" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1"/>
+  <text x="95" y="150" text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">EXTI→IMR bit 0</text>
+  <text x="95" y="162" text-anchor="middle" font-size="7.5" fill="#374151">= 1 (unmasked)</text>
+
+  <!-- AND gate label -->
+  <text x="95" y="192" text-anchor="middle" font-size="7.5" fill="#6B7280" font-style="italic">both must be 1</text>
+  <text x="95" y="204" text-anchor="middle" font-size="8" fill="#1E40AF">→ IRQ signal to NVIC</text>
+
+  <!-- Source label -->
+  <text x="95" y="250" text-anchor="middle" font-size="7.5" fill="#6B7280">RM0383 §10.3</text>
+  <text x="95" y="262" text-anchor="middle" font-size="7.5" fill="#6B7280">(EXTI registers)</text>
+
+  <!-- ═══ ARROW: EXTI → NVIC ═══ -->
+  <line x1="161" y1="190" x2="209" y2="190" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="185" y="183" text-anchor="middle" font-size="7" fill="#6B7280">IRQ6</text>
+
+  <!-- ═══ COLUMN 2: NVIC ═══ -->
+  <rect x="210" y="50" width="130" height="220" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.5"/>
+  <text x="275" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#166534" letter-spacing=".04em">NVIC</text>
+  <text x="275" y="79" text-anchor="middle" font-size="7.5" fill="#6B7280">0xE000E100 (Core)</text>
+
+  <!-- NVIC ISER box -->
+  <rect x="225" y="90" width="100" height="34" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+  <text x="275" y="104" text-anchor="middle" font-size="8" font-weight="600" fill="#166534">NVIC_ISER0 bit 6</text>
+  <text x="275" y="116" text-anchor="middle" font-size="7.5" fill="#374151">= 1 (enabled)</text>
+
+  <!-- NVIC priority box -->
+  <rect x="225" y="136" width="100" height="34" rx="4" fill="#DCFCE7" stroke="#86EFAC" stroke-width="1"/>
+  <text x="275" y="150" text-anchor="middle" font-size="8" font-weight="600" fill="#166534">Priority check</text>
+  <text x="275" y="162" text-anchor="middle" font-size="7.5" fill="#374151">highest pending wins</text>
+
+  <text x="275" y="192" text-anchor="middle" font-size="7.5" fill="#6B7280" font-style="italic">if enabled + highest priority</text>
+  <text x="275" y="204" text-anchor="middle" font-size="8" fill="#166534">→ signal CPU</text>
+
+  <!-- Source labels -->
+  <text x="275" y="250" text-anchor="middle" font-size="7.5" fill="#6B7280">DUI0553 §4.2</text>
+  <text x="275" y="262" text-anchor="middle" font-size="7.5" fill="#6B7280">(NVIC registers)</text>
+
+  <!-- ═══ ARROW: NVIC → CPU ═══ -->
+  <line x1="341" y1="190" x2="389" y2="190" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="365" y="183" text-anchor="middle" font-size="7" fill="#6B7280">interrupt</text>
+
+  <!-- ═══ COLUMN 3: CPU ═══ -->
+  <rect x="390" y="50" width="130" height="220" rx="6" fill="#FFF7ED" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="455" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E" letter-spacing=".04em">CPU CORE</text>
+  <text x="455" y="79" text-anchor="middle" font-size="7.5" fill="#6B7280">Cortex-M4</text>
+
+  <!-- Save context box -->
+  <rect x="405" y="90" width="100" height="34" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="455" y="104" text-anchor="middle" font-size="8" font-weight="600" fill="#92400E">Save context</text>
+  <text x="455" y="116" text-anchor="middle" font-size="7.5" fill="#374151">R0-R3, R12, LR, PC, xPSR</text>
+
+  <!-- Vector fetch box -->
+  <rect x="405" y="136" width="100" height="34" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1"/>
+  <text x="455" y="150" text-anchor="middle" font-size="8" font-weight="600" fill="#92400E">Vector fetch</text>
+  <text x="455" y="162" text-anchor="middle" font-size="7.5" fill="#374151">read [0x0058] from table</text>
+
+  <text x="455" y="192" text-anchor="middle" font-size="7.5" fill="#6B7280" font-style="italic">IRQ6 → offset 0x40+6×4</text>
+  <text x="455" y="204" text-anchor="middle" font-size="8" fill="#92400E">→ jump to ISR</text>
+
+  <!-- Source labels -->
+  <text x="455" y="250" text-anchor="middle" font-size="7.5" fill="#6B7280">DUI0553 §2.3.4</text>
+  <text x="455" y="262" text-anchor="middle" font-size="7.5" fill="#6B7280">(vector table)</text>
+
+  <!-- ═══ ARROW: CPU → ISR ═══ -->
+  <line x1="521" y1="190" x2="569" y2="190" stroke="#1D4ED8" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+  <text x="545" y="183" text-anchor="middle" font-size="7" fill="#1D4ED8">jump</text>
+
+  <!-- ═══ COLUMN 4: ISR ═══ -->
+  <rect x="570" y="50" width="110" height="220" rx="6" fill="#FDF4FF" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="625" y="68" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6B21A8" letter-spacing=".03em">ISR</text>
+  <text x="625" y="79" text-anchor="middle" font-size="7" fill="#6B7280">startup file vector</text>
+
+  <rect x="582" y="90" width="88" height="34" rx="4" fill="#FAE8FF" stroke="#C084FC" stroke-width="1"/>
+  <text x="626" y="104" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6B21A8">EXTI0_IRQHandler</text>
+  <text x="626" y="116" text-anchor="middle" font-size="7" fill="#374151">your C function</text>
+
+  <rect x="582" y="136" width="88" height="34" rx="4" fill="#FAE8FF" stroke="#C084FC" stroke-width="1"/>
+  <text x="626" y="150" text-anchor="middle" font-size="7.5" font-weight="600" fill="#6B21A8">Clear EXTI→PR</text>
+  <text x="626" y="162" text-anchor="middle" font-size="7" fill="#374151">write 1 to bit 0</text>
+
+  <text x="626" y="192" text-anchor="middle" font-size="7.5" fill="#6B7280" font-style="italic">then return:</text>
+  <text x="626" y="204" text-anchor="middle" font-size="8" fill="#6B21A8">CPU restores context</text>
+
+  <!-- Source labels -->
+  <text x="626" y="250" text-anchor="middle" font-size="7.5" fill="#6B7280">RM0383 Table 37</text>
+  <text x="626" y="262" text-anchor="middle" font-size="7.5" fill="#6B7280">(vector address)</text>
+
+  <!-- ═══ BOTTOM: PA0 trigger source ═══ -->
+  <rect x="30" y="290" width="640" height="36" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="350" y="306" text-anchor="middle" font-size="8" font-weight="600" fill="#374151">Trigger: PA0 rising edge (button press) → EXTI_RTSR TR0=1 → EXTI_PR bit 0 set by hardware → chain begins</text>
+  <text x="350" y="319" text-anchor="middle" font-size="7.5" fill="#6B7280">SYSCFG_EXTICR1 (§7.2.3) routes PA0 to EXTI line 0 · RM0383 §10.3.3 configures edge · DUI0553 §4.2 defines NVIC · DUI0553 §2.3.4 defines vector table</text>
+
+</svg>

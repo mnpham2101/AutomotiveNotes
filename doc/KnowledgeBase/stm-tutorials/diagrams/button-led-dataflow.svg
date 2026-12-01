@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 225" width="600" height="225" font-family="Inter, system-ui, sans-serif">
+
+  <defs>
+    <marker id="arr-flag" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7Z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="225" fill="#FFFFFF" rx="8"/>
+  <rect width="600" height="225" fill="none" stroke="#E2E6ED" stroke-width="1" rx="8"/>
+
+  <!-- ═══ PATH LABELS ═══ -->
+  <text x="60" y="47" font-size="8.5" font-weight="600" fill="#0E7490" letter-spacing=".05em">● BUTTON → LED PATH</text>
+  <text x="60" y="137" font-size="8.5" font-weight="600" fill="#B45309" letter-spacing=".05em">● CPU LOG PATH</text>
+
+  <!-- ═══ ROW 1: TEAL — Button → LED (y=55 to 85) ═══ -->
+
+  <!-- Block 1: User Button (source — rounded rect, outlined) -->
+  <rect x="60" y="55" width="82" height="30" rx="5" fill="white" stroke="#0E7490" stroke-width="2"/>
+  <text x="101" y="67" text-anchor="middle" font-size="8" fill="#0E7490" font-weight="600">User</text>
+  <text x="101" y="78" text-anchor="middle" font-size="8" fill="#0E7490" font-weight="600">Button</text>
+
+  <!-- Block 2: PA0 GPIO Input -->
+  <polygon points="148,85 148,55 218,55 230,70 218,85" fill="#0E7490"/>
+  <text x="186" y="67" text-anchor="middle" font-size="8" fill="white" font-weight="600">PA0</text>
+  <text x="186" y="78" text-anchor="middle" font-size="8" fill="white" font-weight="600">GPIO In</text>
+
+  <!-- Block 3: EXTI0 IRQ -->
+  <polygon points="236,85 236,55 306,55 318,70 306,85" fill="#0E7490"/>
+  <text x="274" y="67" text-anchor="middle" font-size="8" fill="white" font-weight="600">EXTI0</text>
+  <text x="274" y="78" text-anchor="middle" font-size="8" fill="white" font-weight="600">IRQ</text>
+
+  <!-- Block 4: CPU ISR -->
+  <polygon points="324,85 324,55 394,55 406,70 394,85" fill="#0E7490"/>
+  <text x="362" y="67" text-anchor="middle" font-size="8" fill="white" font-weight="600">CPU</text>
+  <text x="362" y="78" text-anchor="middle" font-size="8" fill="white" font-weight="600">ISR</text>
+
+  <!-- Block 5: PD12 GPIO Output -->
+  <polygon points="412,85 412,55 482,55 494,70 482,85" fill="#0E7490"/>
+  <text x="450" y="67" text-anchor="middle" font-size="8" fill="white" font-weight="600">PD12</text>
+  <text x="450" y="78" text-anchor="middle" font-size="8" fill="white" font-weight="600">GPIO Out</text>
+
+  <!-- Block 6: LED (destination — outlined) -->
+  <rect x="500" y="55" width="82" height="30" rx="5" fill="white" stroke="#0E7490" stroke-width="2"/>
+  <text x="541" y="67" text-anchor="middle" font-size="8" fill="#0E7490" font-weight="600">LED</text>
+  <text x="541" y="78" text-anchor="middle" font-size="8" fill="#0E7490">LD4 / PD12</text>
+
+  <!-- ═══ L-SHAPED CONNECTOR: CPU ISR → CPU Loop ═══ -->
+  <!-- Down from center-bottom of CPU ISR (362,85) → elbow at y=115 → left to CPU Loop center (101,115) → up to (101,145) -->
+  <path d="M 362,86 L 362,115 L 101,115 L 101,144"
+        stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3" fill="none"
+        marker-end="url(#arr-flag)"/>
+  <text x="230" y="109" text-anchor="middle" font-size="8" fill="#9CA3AF">sets flag</text>
+
+  <!-- "Same CPU" bracket label -->
+  <text x="372" y="100" font-size="7.5" fill="#9CA3AF" font-style="italic">same CPU</text>
+  <text x="372" y="110" font-size="7.5" fill="#9CA3AF" font-style="italic">↓ main loop</text>
+
+  <!-- ═══ ROW 2: AMBER — CPU Log (y=145 to 175) ═══ -->
+
+  <!-- Block 1: CPU Main Loop -->
+  <polygon points="60,175 60,145 130,145 142,160 130,175" fill="#B45309"/>
+  <text x="98" y="157" text-anchor="middle" font-size="8" fill="white" font-weight="600">CPU</text>
+  <text x="98" y="168" text-anchor="middle" font-size="8" fill="white" font-weight="600">Main Loop</text>
+
+  <!-- Block 2: counter++ -->
+  <polygon points="148,175 148,145 218,145 230,160 218,175" fill="#B45309"/>
+  <text x="186" y="157" text-anchor="middle" font-size="8" fill="white" font-weight="600">counter</text>
+  <text x="186" y="168" text-anchor="middle" font-size="8" fill="white" font-weight="600">++</text>
+
+  <!-- Block 3: USART2 -->
+  <polygon points="236,175 236,145 306,145 318,160 306,175" fill="#B45309"/>
+  <text x="274" y="157" text-anchor="middle" font-size="8" fill="white" font-weight="600">USART2</text>
+  <text x="274" y="168" text-anchor="middle" font-size="8" fill="white">APB1</text>
+
+  <!-- Block 4: PA2 GPIO AF7 -->
+  <polygon points="324,175 324,145 394,145 406,160 394,175" fill="#B45309"/>
+  <text x="362" y="157" text-anchor="middle" font-size="8" fill="white" font-weight="600">PA2</text>
+  <text x="362" y="168" text-anchor="middle" font-size="8" fill="white">GPIO AF7</text>
+
+  <!-- Block 5: USB-UART Adapter -->
+  <polygon points="412,175 412,145 482,145 494,160 482,175" fill="#B45309"/>
+  <text x="450" y="157" text-anchor="middle" font-size="8" fill="white" font-weight="600">USB-UART</text>
+  <text x="450" y="168" text-anchor="middle" font-size="8" fill="white">Adapter</text>
+
+  <!-- Block 6: PC Terminal (destination — outlined) -->
+  <rect x="500" y="145" width="82" height="30" rx="5" fill="white" stroke="#B45309" stroke-width="2"/>
+  <text x="541" y="157" text-anchor="middle" font-size="8" fill="#B45309" font-weight="600">PC</text>
+  <text x="541" y="168" text-anchor="middle" font-size="8" fill="#B45309">Terminal</text>
+
+  <!-- ═══ LEGEND ═══ -->
+  <rect x="60"  y="197" width="12" height="12" rx="2" fill="#0E7490"/>
+  <text x="76"  y="208" font-size="8" fill="#6B7280">Button → LED path</text>
+  <rect x="192" y="197" width="12" height="12" rx="2" fill="#B45309"/>
+  <text x="208" y="208" font-size="8" fill="#6B7280">CPU log path</text>
+  <rect x="323" y="197" width="12" height="12" rx="2" fill="white" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="339" y="208" font-size="8" fill="#6B7280">Input / output endpoint</text>
+  <line x1="456" y1="203" x2="480" y2="203" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="484" y="208" font-size="8" fill="#6B7280">ISR → flag</text>
+</svg>

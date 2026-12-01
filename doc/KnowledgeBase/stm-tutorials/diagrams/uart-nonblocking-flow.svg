@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" font-family="Inter, system-ui, sans-serif">
+
+  <rect width="720" height="430" fill="#F9FAFB" rx="8"/>
+  <rect width="720" height="430" fill="none" stroke="#E5E7EB" stroke-width="1" rx="8"/>
+
+  <!-- Title -->
+  <text x="360" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#111827">Non-Blocking UART Logging — Ring Buffer + TXE Interrupt</text>
+
+  <!-- ══ LANE BACKGROUNDS ══ -->
+  <!-- Lane 1: CPU Main Loop -->
+  <rect x="0" y="38" width="720" height="72" rx="0" fill="#EFF6FF"/>
+  <!-- Lane 2: Ring Buffer -->
+  <rect x="0" y="110" width="720" height="52" rx="0" fill="#F3F4F6"/>
+  <!-- Lane 3: UART ISR -->
+  <rect x="0" y="162" width="720" height="72" rx="0" fill="#FFFBEB"/>
+  <!-- Lane 4: UART Hardware -->
+  <rect x="0" y="234" width="720" height="58" rx="0" fill="#FAF5FF"/>
+
+  <!-- Lane dividers -->
+  <line x1="0" y1="110" x2="720" y2="110" stroke="#D1D5DB" stroke-width="1"/>
+  <line x1="0" y1="162" x2="720" y2="162" stroke="#D1D5DB" stroke-width="1"/>
+  <line x1="0" y1="234" x2="720" y2="234" stroke="#D1D5DB" stroke-width="1"/>
+  <line x1="0" y1="292" x2="720" y2="292" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- Label column divider -->
+  <line x1="92" y1="38" x2="92" y2="292" stroke="#D1D5DB" stroke-width="1"/>
+
+  <!-- ══ LANE LABELS ══ -->
+  <text x="46" y="72"  text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">CPU</text>
+  <text x="46" y="83"  text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E40AF">Main Loop</text>
+
+  <text x="46" y="133" text-anchor="middle" font-size="8.5" font-weight="700" fill="#374151">Ring</text>
+  <text x="46" y="144" text-anchor="middle" font-size="8.5" font-weight="700" fill="#374151">Buffer</text>
+
+  <text x="46" y="193" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">UART</text>
+  <text x="46" y="204" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">ISR</text>
+
+  <text x="46" y="258" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6B21A8">UART</text>
+  <text x="46" y="269" text-anchor="middle" font-size="8.5" font-weight="700" fill="#6B21A8">Hardware</text>
+
+  <!-- ══════════════════════════════
+       LANE 1: CPU Main Loop
+  ══════════════════════════════ -->
+
+  <!-- Block: LED blink check -->
+  <rect x="100" y="48" width="100" height="52" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="150" y="69"  text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">LED blink</text>
+  <text x="150" y="81"  text-anchor="middle" font-size="8" fill="#1E40AF">check elapsed</text>
+  <text x="150" y="93"  text-anchor="middle" font-size="7.5" fill="#6B7280">≥ 500 ms?</text>
+
+  <!-- Arrow CPU → -->
+  <line x1="200" y1="74" x2="210" y2="74" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: Button state -->
+  <rect x="210" y="48" width="88" height="52" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="254" y="69"  text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">Button</text>
+  <text x="254" y="81"  text-anchor="middle" font-size="8" fill="#1E40AF">state check</text>
+  <text x="254" y="93"  text-anchor="middle" font-size="7.5" fill="#6B7280">read flag</text>
+
+  <!-- Arrow -->
+  <line x1="298" y1="74" x2="308" y2="74" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: Format log -->
+  <rect x="308" y="48" width="94" height="52" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="355" y="69"  text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">Format</text>
+  <text x="355" y="81"  text-anchor="middle" font-size="8" fill="#1E40AF">log string</text>
+  <text x="355" y="93"  text-anchor="middle" font-size="7.5" fill="#6B7280">"tick=1234\r\n"</text>
+
+  <!-- Arrow -->
+  <line x1="402" y1="74" x2="412" y2="74" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: push_to_buf — highlighted differently -->
+  <rect x="412" y="48" width="104" height="52" rx="4" fill="#1E40AF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="464" y="68"  text-anchor="middle" font-size="8" font-weight="700" fill="white">push_to_buf()</text>
+  <text x="464" y="80"  text-anchor="middle" font-size="7.5" fill="#BAE6FD">copies bytes to</text>
+  <text x="464" y="92"  text-anchor="middle" font-size="7.5" fill="#BAE6FD">ring buffer</text>
+
+  <!-- "~5 cycles" annotation above block -->
+  <text x="464" y="45"  text-anchor="middle" font-size="7.5" fill="#1D4ED8" font-style="italic">~5 cycles, returns immediately</text>
+
+  <!-- Arrow CPU → continues -->
+  <line x1="516" y1="74" x2="526" y2="74" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: CPU continues (same as block 1) -->
+  <rect x="526" y="48" width="100" height="52" rx="4" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="576" y="69"  text-anchor="middle" font-size="8" font-weight="600" fill="#1E40AF">LED blink</text>
+  <text x="576" y="81"  text-anchor="middle" font-size="8" fill="#1E40AF">check elapsed</text>
+  <text x="576" y="93"  text-anchor="middle" font-size="7.5" fill="#6B7280">next iteration</text>
+
+  <!-- Loop arrow -->
+  <path d="M 626,74 L 648,74 L 648,34 L 100,34 L 100,48"
+        fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="4,3"
+        marker-end="url(#arr-blue)"/>
+  <text x="374" y="32" text-anchor="middle" font-size="7.5" fill="#6B7280" font-style="italic">loop</text>
+
+  <!-- ══ VERTICAL ARROW: CPU → Ring Buffer ══ -->
+  <line x1="464" y1="100" x2="464" y2="110" stroke="#1E40AF" stroke-width="2" marker-end="url(#arr-dark)"/>
+
+  <!-- ══════════════════════════════
+       LANE 2: Ring Buffer
+  ══════════════════════════════ -->
+
+  <!-- FIFO cells -->
+  <text x="370" y="128" font-size="8" fill="#6B7280" font-style="italic">head →</text>
+  <!-- 8 cells representing bytes queued -->
+  <rect x="410" y="118" width="22" height="24" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="421" y="134" text-anchor="middle" font-size="8" fill="#374151">t</text>
+  <rect x="432" y="118" width="22" height="24" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="443" y="134" text-anchor="middle" font-size="8" fill="#374151">i</text>
+  <rect x="454" y="118" width="22" height="24" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="465" y="134" text-anchor="middle" font-size="8" fill="#374151">c</text>
+  <rect x="476" y="118" width="22" height="24" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="487" y="134" text-anchor="middle" font-size="8" fill="#374151">k</text>
+  <rect x="498" y="118" width="22" height="24" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1"/>
+  <text x="509" y="134" text-anchor="middle" font-size="8" fill="#374151">=</text>
+  <rect x="520" y="118" width="22" height="24" rx="2" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="542" y="118" width="22" height="24" rx="2" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="564" y="118" width="22" height="24" rx="2" fill="#E5E7EB" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="600" y="128" font-size="8" fill="#6B7280" font-style="italic">← tail</text>
+
+  <!-- FIFO label -->
+  <text x="490" y="154" text-anchor="middle" font-size="8" fill="#6B7280">shared RAM (volatile), written by CPU — drained by ISR</text>
+
+  <!-- VERTICAL ARROW: Ring Buffer → UART ISR -->
+  <line x1="421" y1="152" x2="421" y2="162" stroke="#D97706" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="440" y="160" font-size="7.5" fill="#D97706">TXE int</text>
+
+  <!-- ══════════════════════════════
+       LANE 3: UART ISR
+  ══════════════════════════════ -->
+
+  <!-- ISR trigger label -->
+  <text x="100" y="178" font-size="8" fill="#92400E" font-style="italic">fires when USART2 TXE=1 (shift reg empty)</text>
+
+  <!-- Block: pop byte -->
+  <rect x="100" y="183" width="90" height="42" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="145" y="200" text-anchor="middle" font-size="8" font-weight="600" fill="#92400E">pop byte</text>
+  <text x="145" y="212" text-anchor="middle" font-size="7.5" fill="#6B7280">from ring buf</text>
+  <text x="145" y="223" text-anchor="middle" font-size="7.5" fill="#6B7280">head++</text>
+
+  <line x1="190" y1="204" x2="200" y2="204" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: write DR -->
+  <rect x="200" y="183" width="104" height="42" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="252" y="200" text-anchor="middle" font-size="8" font-weight="600" fill="#92400E">USART2→DR</text>
+  <text x="252" y="212" text-anchor="middle" font-size="7.5" fill="#6B7280">= byte</text>
+  <text x="252" y="223" text-anchor="middle" font-size="7.5" fill="#6B7280">HW takes over</text>
+
+  <line x1="304" y1="204" x2="314" y2="204" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: buf empty check -->
+  <rect x="314" y="183" width="104" height="42" rx="4" fill="#FEF3C7" stroke="#FCD34D" stroke-width="1.5"/>
+  <text x="366" y="200" text-anchor="middle" font-size="8" font-weight="600" fill="#92400E">buffer empty?</text>
+  <text x="366" y="212" text-anchor="middle" font-size="7.5" fill="#6B7280">yes → disable TXE int</text>
+  <text x="366" y="223" text-anchor="middle" font-size="7.5" fill="#6B7280">no → wait for next TXE</text>
+
+  <!-- ISR return annotation -->
+  <text x="440" y="196" font-size="7.5" fill="#9CA3AF" font-style="italic">returns in</text>
+  <text x="440" y="208" font-size="7.5" fill="#9CA3AF" font-style="italic">~10 cycles</text>
+
+  <!-- VERTICAL ARROW: ISR → HW -->
+  <line x1="252" y1="225" x2="252" y2="234" stroke="#6B21A8" stroke-width="2" marker-end="url(#arr-purple)"/>
+
+  <!-- ══════════════════════════════
+       LANE 4: UART Hardware
+  ══════════════════════════════ -->
+
+  <!-- Block: Shift register -->
+  <rect x="100" y="242" width="110" height="42" rx="4" fill="#EDE9FE" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="155" y="259" text-anchor="middle" font-size="8" font-weight="600" fill="#6B21A8">Shift register</text>
+  <text x="155" y="271" text-anchor="middle" font-size="7.5" fill="#6B7280">serialises 8 bits</text>
+  <text x="155" y="282" text-anchor="middle" font-size="7.5" fill="#6B7280">@ 115200 baud</text>
+
+  <line x1="210" y1="263" x2="220" y2="263" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: TX pin -->
+  <rect x="220" y="242" width="82" height="42" rx="4" fill="#EDE9FE" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="261" y="259" text-anchor="middle" font-size="8" font-weight="600" fill="#6B21A8">PA2 TX pin</text>
+  <text x="261" y="271" text-anchor="middle" font-size="7.5" fill="#6B7280">UART2_TX</text>
+  <text x="261" y="282" text-anchor="middle" font-size="7.5" fill="#6B7280">GPIO AF7</text>
+
+  <line x1="302" y1="263" x2="312" y2="263" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: USB-UART adapter -->
+  <rect x="312" y="242" width="110" height="42" rx="4" fill="#EDE9FE" stroke="#C084FC" stroke-width="1.5"/>
+  <text x="367" y="259" text-anchor="middle" font-size="8" font-weight="600" fill="#6B21A8">USB-UART</text>
+  <text x="367" y="271" text-anchor="middle" font-size="7.5" fill="#6B7280">adapter</text>
+
+  <line x1="422" y1="263" x2="432" y2="263" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Block: PC Terminal (destination, outlined) -->
+  <rect x="432" y="242" width="88" height="42" rx="4" fill="white" stroke="#6B21A8" stroke-width="2"/>
+  <text x="476" y="259" text-anchor="middle" font-size="8" font-weight="600" fill="#6B21A8">PC Terminal</text>
+  <text x="476" y="271" text-anchor="middle" font-size="7.5" fill="#6B7280">sees "tick=1234"</text>
+
+  <!-- 86 µs per byte annotation -->
+  <text x="580" y="257" font-size="7.5" fill="#9CA3AF" font-style="italic">86 µs / byte</text>
+  <text x="580" y="269" font-size="7.5" fill="#9CA3AF" font-style="italic">1380 CPU cycles</text>
+  <text x="580" y="281" font-size="7.5" fill="#9CA3AF" font-style="italic">free between ISR</text>
+
+  <!-- ══ FOOTER ══ -->
+  <rect x="10" y="300" width="700" height="118" rx="5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+
+  <text x="360" y="316" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Key points</text>
+
+  <text x="26" y="332" font-size="8.5" fill="#1E40AF">●</text>
+  <text x="38" y="332" font-size="8.5" fill="#374151">CPU writes bytes to the ring buffer in ~5 cycles then continues the main loop immediately — it never waits for UART.</text>
+
+  <text x="26" y="348" font-size="8.5" fill="#D97706">●</text>
+  <text x="38" y="348" font-size="8.5" fill="#374151">The TXE interrupt fires every time the UART shift register empties — the ISR pops one byte and returns in ~10 cycles.</text>
+
+  <text x="26" y="364" font-size="8.5" fill="#6B21A8">●</text>
+  <text x="38" y="364" font-size="8.5" fill="#374151">At 115200 baud: 1 byte = 86 µs = 1380 CPU cycles @ 16 MHz. The CPU is free for all 1380 cycles between ISR calls.</text>
+
+  <text x="26" y="380" font-size="8.5" fill="#374151">●</text>
+  <text x="38" y="380" font-size="8.5" fill="#374151">Ring buffer depth sets burst tolerance. A 32-byte buffer absorbs ~2.8 ms of UART back-pressure without stalling the CPU.</text>
+
+  <text x="26" y="396" font-size="8.5" fill="#374151">●</text>
+  <text x="38" y="396" font-size="8.5" fill="#374151">Same pattern applies to I2C / SPI / CAN / LIN — replace ring buffer + TXE ISR with the peripheral's own DMA or event interrupt.</text>
+
+  <!-- ══ ARROW MARKERS ══ -->
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6Z" fill="#374151"/>
+    </marker>
+    <marker id="arr-blue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6Z" fill="#93C5FD"/>
+    </marker>
+    <marker id="arr-dark" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6Z" fill="#1E40AF"/>
+    </marker>
+    <marker id="arr-amber" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6Z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,1 L6,3.5 L0,6Z" fill="#6B21A8"/>
+    </marker>
+  </defs>
+
+</svg>
