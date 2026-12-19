@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1020" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="HAZOP workflow as a technique in HARA — ISO 26262-3:2018, Clause 6">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+    <marker id="arr-pink" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#c0547a"/>
+    </marker>
+  </defs>
+
+  <!-- ── Style guide ──────────────────────────────────────────────
+       HARA band    fill=#f2f7f2  stroke=#4a7c4a  (green wrapper)
+       Work stage   fill=#eef1f7  stroke=#33415c
+       Input item   fill=#fce4ec  stroke=#c0547a  (light pink)
+       Work product fill=#fff9e6  stroke=#b8860b
+       Outcome exit fill=#f5f5f5  stroke=#9aab9a
+       ─────────────────────────────────────────────────────────── -->
+
+  <!-- Background -->
+  <rect width="780" height="1020" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="390" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">HAZOP Technique — ISO 26262-3:2018, Clause 6</text>
+  <text x="390" y="50" text-anchor="middle" font-size="11" fill="#6b7a99">HAZOP used as a systematic technique within HARA for hazard identification</text>
+
+  <!-- ══ HARA band ══ -->
+  <rect x="40" y="62" width="700" height="800" rx="10" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.6"/>
+  <text x="390" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#4a7c4a" letter-spacing="1">HAZARD ANALYSIS AND RISK ASSESSMENT (HARA) — ISO 26262-3:2018, Clause 6</text>
+
+  <!-- ══ Left column: input items (pink) ══
+       Anchored to their work stage's vertical centre, left of the main flow.
+       Main flow centre: x=390, left edge x=255.
+       Left column: x=58, w=170, right edge x=228. Arrow: 228→255. -->
+
+  <!-- Parameters per Node — aligns with Node Decomposition (y=172, h=68, centre=206) -->
+  <rect x="58" y="172" width="170" height="90" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="143" y="192" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a2332">Parameters per Node</text>
+  <text x="143" y="207" text-anchor="middle" font-size="9.5" fill="#45526b">Function present / absent</text>
+  <text x="143" y="220" text-anchor="middle" font-size="9.5" fill="#45526b">Signal value · direction</text>
+  <text x="143" y="233" text-anchor="middle" font-size="9.5" fill="#45526b">Timing · sequence</text>
+  <text x="143" y="246" text-anchor="middle" font-size="9.5" fill="#45526b">Physical medium</text>
+  <text x="143" y="257" text-anchor="middle" font-size="9" fill="#6b7a99" font-style="italic">items gathered per node</text>
+  <line x1="228" y1="206" x2="253" y2="206" stroke="#c0547a" stroke-width="1.3" marker-end="url(#arr-pink)"/>
+
+  <!-- Guide Words — aligns with Guide Word Application (y=264, h=68, centre=298) -->
+  <rect x="58" y="264" width="170" height="136" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="143" y="283" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a2332">Guide Words</text>
+  <text x="143" y="298" text-anchor="middle" font-size="9.5" fill="#45526b">No / None</text>
+  <text x="143" y="311" text-anchor="middle" font-size="9.5" fill="#45526b">More · Less</text>
+  <text x="143" y="324" text-anchor="middle" font-size="9.5" fill="#45526b">As Well As · Part Of</text>
+  <text x="143" y="337" text-anchor="middle" font-size="9.5" fill="#45526b">Reverse · Other Than</text>
+  <text x="143" y="350" text-anchor="middle" font-size="9.5" fill="#45526b">Early / Late · Before / After</text>
+  <text x="143" y="366" text-anchor="middle" font-size="9" fill="#6b7a99" font-style="italic">IEC 61882:2016</text>
+  <text x="143" y="378" text-anchor="middle" font-size="9" fill="#6b7a99" font-style="italic">applied to each parameter</text>
+  <line x1="228" y1="298" x2="253" y2="298" stroke="#c0547a" stroke-width="1.3" marker-end="url(#arr-pink)"/>
+
+  <!-- ══ Main flow (centre column) ══ -->
+
+  <!-- Item Definition — work stage -->
+  <rect x="255" y="92" width="300" height="56" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="405" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Item Definition</text>
+  <text x="405" y="130" text-anchor="middle" font-size="10.5" fill="#45526b">Functions, boundaries, operating modes</text>
+  <text x="405" y="144" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 5</text>
+  <line x1="405" y1="148" x2="405" y2="170" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Node Decomposition — work stage -->
+  <rect x="255" y="172" width="300" height="68" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="405" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Node Decomposition</text>
+  <text x="405" y="209" text-anchor="middle" font-size="10.5" fill="#45526b">Divide item into nodes: functions,</text>
+  <text x="405" y="223" text-anchor="middle" font-size="10.5" fill="#45526b">signal flows, operational modes</text>
+  <text x="405" y="236" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 6.4.2</text>
+  <line x1="405" y1="240" x2="405" y2="262" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Guide Word Application — work stage -->
+  <rect x="255" y="264" width="300" height="68" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="405" y="285" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Guide Word Application</text>
+  <text x="405" y="301" text-anchor="middle" font-size="10.5" fill="#45526b">Apply each guide word to each parameter</text>
+  <text x="405" y="315" text-anchor="middle" font-size="10.5" fill="#45526b">per node — generate deviations</text>
+  <text x="405" y="328" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 6.4.2.2 — <tspan font-weight="700" font-style="normal" fill="#1a2332">HAZOP</tspan> cited as systematic method</text>
+  <line x1="405" y1="332" x2="405" y2="354" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Deviation Assessment — work stage -->
+  <rect x="255" y="356" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="405" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Deviation Assessment</text>
+  <text x="405" y="393" text-anchor="middle" font-size="10.5" fill="#45526b">Can deviation occur? (credible cause)</text>
+  <text x="405" y="407" text-anchor="middle" font-size="10.5" fill="#45526b">Effect at vehicle level?</text>
+  <text x="405" y="421" text-anchor="middle" font-size="10.5" fill="#45526b">Is the effect a hazard?</text>
+  <text x="405" y="434" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 6.4.2.5 — malfunction taxonomy</text>
+  <line x1="405" y1="436" x2="405" y2="456" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Work Product: Hazard / Deviation List — amber -->
+  <rect x="195" y="458" width="420" height="40" rx="6" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="405" y="474" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">Work Product: Hazard / Deviation List</text>
+  <text x="405" y="490" text-anchor="middle" font-size="10" fill="#6b7a99">candidate hazardous events — node, cause, vehicle-level effect</text>
+  <line x1="405" y1="498" x2="405" y2="518" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Classification of Hazardous Events — work stage wrapper -->
+  <rect x="72" y="520" width="616" height="186" rx="8" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="540" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Classification of Hazardous Events</text>
+  <text x="380" y="555" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 6.4.3 — each axis rated independently, rounded up on doubt</text>
+
+  <!-- S, E, C — pink input items -->
+  <rect x="90"  y="564" width="174" height="68" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="177" y="582" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Severity (S)</text>
+  <text x="177" y="597" text-anchor="middle" font-size="10"   fill="#45526b">S0 no injury</text>
+  <text x="177" y="611" text-anchor="middle" font-size="10"   fill="#45526b">S1 · S2 · S3</text>
+  <text x="177" y="624" text-anchor="middle" font-size="9.5" fill="#6b7a99" font-style="italic">Clause 6.4.3.2</text>
+
+  <rect x="293" y="564" width="174" height="68" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="582" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Exposure (E)</text>
+  <text x="380" y="597" text-anchor="middle" font-size="10"   fill="#45526b">E0 incredible</text>
+  <text x="380" y="611" text-anchor="middle" font-size="10"   fill="#45526b">E1 · E2 · E3 · E4</text>
+  <text x="380" y="624" text-anchor="middle" font-size="9.5" fill="#6b7a99" font-style="italic">Clause 6.4.3.5</text>
+
+  <rect x="496" y="564" width="174" height="68" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="583" y="582" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Controllability (C)</text>
+  <text x="583" y="597" text-anchor="middle" font-size="10"   fill="#45526b">C0 controllable</text>
+  <text x="583" y="611" text-anchor="middle" font-size="10"   fill="#45526b">C1 · C2 · C3</text>
+  <text x="583" y="624" text-anchor="middle" font-size="9.5" fill="#6b7a99" font-style="italic">Clause 6.4.3.8</text>
+
+  <!-- converge S, E, C to ASIL -->
+  <line x1="177" y1="632" x2="177" y2="648" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="177" y1="648" x2="372" y2="648" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="632" x2="380" y2="648" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="632" x2="583" y2="648" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="648" x2="388" y2="648" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="648" x2="380" y2="660" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- ASIL Determination — pink input item -->
+  <rect x="260" y="662" width="240" height="36" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="678" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">ASIL Determination (Table 4)</text>
+  <text x="380" y="692" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">S + E + C → QM / A / B / C / D — Clause 6.4.3.10</text>
+
+  <!-- QM branch — outcome exit -->
+  <line x1="260" y1="680" x2="224" y2="680" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="90" y="662" width="132" height="36" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="156" y="678" text-anchor="middle" font-size="10" fill="#6b7a99">Quality Management</text>
+  <text x="156" y="692" text-anchor="middle" font-size="10" fill="#6b7a99">(no ISO 26262 req.)</text>
+
+  <!-- No ASIL branch — outcome exit -->
+  <line x1="500" y1="680" x2="538" y2="680" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="538" y="662" width="136" height="36" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="606" y="678" text-anchor="middle" font-size="10" fill="#6b7a99">No ASIL required</text>
+  <text x="606" y="692" text-anchor="middle" font-size="10" fill="#6b7a99">(floor axis: S0, E0, C0)</text>
+
+  <!-- end Classification band -->
+  <line x1="405" y1="706" x2="405" y2="728" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Determination of Safety Goals — work stage -->
+  <rect x="255" y="730" width="300" height="56" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="405" y="752" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Determination of Safety Goals</text>
+  <text x="405" y="768" text-anchor="middle" font-size="10.5" fill="#45526b">One per ASIL-carrying hazardous event</text>
+  <text x="405" y="782" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">Clause 6.4.4</text>
+  <line x1="405" y1="786" x2="405" y2="808" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Work Products — amber band -->
+  <rect x="100" y="810" width="600" height="44" rx="8" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="400" y="828" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">Work Products (Clause 6.5)</text>
+  <text x="400" y="845" text-anchor="middle" font-size="10.5" fill="#6b7a99">HARA Report  ·  HARA Verification Report</text>
+
+  <!-- end HARA band -->
+
+  <!-- downstream -->
+  <line x1="405" y1="862" x2="405" y2="884" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="255" y="886" width="300" height="34" rx="5" fill="#f3f7f0" stroke="#33415c" stroke-width="1.2"/>
+  <text x="405" y="907" text-anchor="middle" font-size="11" fill="#45526b">→ Functional Safety Concept (Clause 7)</text>
+
+  <!-- ── Colour legend ── -->
+  <rect x="40" y="928" width="700" height="62" rx="6" fill="#f8f8f8" stroke="#cccccc" stroke-width="1.2"/>
+  <text x="390" y="944" text-anchor="middle" font-size="10" font-weight="700" fill="#45526b" letter-spacing="0.5">COLOUR LEGEND</text>
+
+  <!-- Green — HARA Phase band -->
+  <rect x="62"  y="952" width="14" height="14" rx="3" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.4"/>
+  <text x="82"  y="963" font-size="9.5" fill="#1a2332">HARA Phase</text>
+
+  <!-- Blue-grey — Work Stage -->
+  <rect x="192" y="952" width="14" height="14" rx="3" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="212" y="963" font-size="9.5" fill="#1a2332">Work Stage</text>
+
+  <!-- Pink — Input Item / Parameter -->
+  <rect x="314" y="952" width="14" height="14" rx="3" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="334" y="963" font-size="9.5" fill="#1a2332">Input Item / Parameter</text>
+
+  <!-- Amber — Work Product -->
+  <rect x="494" y="952" width="14" height="14" rx="3" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="514" y="963" font-size="9.5" fill="#1a2332">Work Product</text>
+
+  <!-- Grey — Outcome Exit -->
+  <rect x="618" y="952" width="14" height="14" rx="3" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="638" y="963" font-size="9.5" fill="#1a2332">Outcome Exit</text>
+
+  <text x="82"  y="978" font-size="8.5" fill="#6b7a99">(green)</text>
+  <text x="212" y="978" font-size="8.5" fill="#6b7a99">(blue-grey)</text>
+  <text x="334" y="978" font-size="8.5" fill="#6b7a99">(rose / pink)</text>
+  <text x="514" y="978" font-size="8.5" fill="#6b7a99">(amber)</text>
+  <text x="638" y="978" font-size="8.5" fill="#6b7a99">(light grey)</text>
+</svg>

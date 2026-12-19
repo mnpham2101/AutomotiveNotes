@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 990" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="HARA workflow from item functions to HARA report and verification report">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+  </defs>
+
+  <!-- ── Style guide ──────────────────────────────────────────────
+       HARA band    fill=#f2f7f2  stroke=#4a7c4a  (green wrapper)
+       Concept sub  fill=#f2f7f2  stroke=#4a7c4a  (green — same phase colour)
+       Work stage   fill=#eef1f7  stroke=#33415c
+       Input item   fill=#fce4ec  stroke=#c0547a  (light pink)
+       Work product fill=#fff9e6  stroke=#b8860b
+       Outcome exit fill=#f5f5f5  stroke=#9aab9a
+       ─────────────────────────────────────────────────────────── -->
+
+  <!-- Background -->
+  <rect width="760" height="990" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="380" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">HARA Workflow — ISO 26262-3:2018, Clause 6</text>
+  <text x="380" y="50" text-anchor="middle" font-size="11" fill="#6b7a99">Performed at vehicle level on the item's functional behaviour, before detailed design</text>
+
+  <!-- ══ STEP 1: Item Definition — Concept Phase subphase, OUTSIDE HARA ══ -->
+  <text x="380" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#4a7c4a" letter-spacing="1">CONCEPT PHASE — ITEM DEFINITION (ISO 26262-3:2018, Clause 5)</text>
+  <rect x="230" y="88" width="300" height="62" rx="6" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.6"/>
+  <text x="380" y="110" text-anchor="middle" font-size="12"   font-weight="700" fill="#1a2332">Item Definition</text>
+  <text x="380" y="126" text-anchor="middle" font-size="10.5" fill="#45526b">Functions, boundaries, operating modes</text>
+  <text x="380" y="140" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">ISO 26262-3:2018 Clause 5</text>
+
+  <line x1="380" y1="150" x2="380" y2="188" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══ HARA band — encompasses all HARA work stages and work products ══ -->
+  <rect x="40" y="160" width="680" height="678" rx="10" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.6"/>
+  <text x="380" y="177" text-anchor="middle" font-size="10" font-weight="700" fill="#4a7c4a" letter-spacing="1">HAZARD ANALYSIS AND RISK ASSESSMENT (HARA) — ISO 26262-3:2018, Clause 6</text>
+
+  <!-- ── STEP 2: Situation Analysis ── work stage -->
+  <rect x="230" y="190" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="211" text-anchor="middle" font-size="12"   font-weight="700" fill="#1a2332">Situation Analysis &amp; Hazard Identification</text>
+  <text x="380" y="227" text-anchor="middle" font-size="10.5" fill="#45526b">Operational situations × malfunction taxonomy</text>
+  <text x="380" y="241" text-anchor="middle" font-size="10.5" fill="#45526b">Techniques: <tspan font-weight="700" fill="#1a2332">FMEA</tspan>, <tspan font-weight="700" fill="#1a2332">HAZOP</tspan>, brainstorming</text>
+  <text x="380" y="256" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">Clause 6.4.2</text>
+
+  <line x1="380" y1="270" x2="380" y2="292" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── STEP 3: Classification outer band ── work stage wrapper -->
+  <rect x="72" y="294" width="616" height="224" rx="8" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Classification of Hazardous Events</text>
+  <text x="380" y="329" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 6.4.3 — each axis rated independently, rounded up on doubt</text>
+
+  <!-- S box ── warm input item -->
+  <rect x="90"  y="338" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="177" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Severity (S)</text>
+  <text x="177" y="373" text-anchor="middle" font-size="10"   fill="#45526b">S0 no injury</text>
+  <text x="177" y="387" text-anchor="middle" font-size="10"   fill="#45526b">S1 light/moderate · S2 severe</text>
+  <text x="177" y="401" text-anchor="middle" font-size="10"   fill="#45526b">S3 life-threatening / fatal</text>
+
+  <!-- E box ── warm input item -->
+  <rect x="293" y="338" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Exposure (E)</text>
+  <text x="380" y="373" text-anchor="middle" font-size="10"   fill="#45526b">E0 incredible · E1 very low</text>
+  <text x="380" y="387" text-anchor="middle" font-size="10"   fill="#45526b">E2 low · E3 medium</text>
+  <text x="380" y="401" text-anchor="middle" font-size="10"   fill="#45526b">E4 high probability</text>
+
+  <!-- C box ── warm input item -->
+  <rect x="496" y="338" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="583" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Controllability (C)</text>
+  <text x="583" y="373" text-anchor="middle" font-size="10"   fill="#45526b">C0 controllable · C1 simply</text>
+  <text x="583" y="387" text-anchor="middle" font-size="10"   fill="#45526b">C2 normally controllable</text>
+  <text x="583" y="401" text-anchor="middle" font-size="10"   fill="#45526b">C3 difficult / uncontrollable</text>
+
+  <!-- converge S, E, C down to ASIL -->
+  <line x1="177" y1="418" x2="177" y2="434" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="177" y1="434" x2="372" y2="434" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="418" x2="380" y2="434" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="418" x2="583" y2="434" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="434" x2="388" y2="434" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="434" x2="380" y2="446" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- ASIL Determination ── warm input item -->
+  <rect x="260" y="448" width="240" height="56" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="468" text-anchor="middle" font-size="12"   font-weight="700" fill="#1a2332">ASIL Determination (Table 4)</text>
+  <text x="380" y="483" text-anchor="middle" font-size="10.5" fill="#45526b">S + E + C → QM / A / B / C / D</text>
+  <text x="380" y="496" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">Clause 6.4.3.10</text>
+
+  <!-- QM branch ── outcome exit -->
+  <line x1="260" y1="476" x2="222" y2="476" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="86" y="455" width="136" height="46" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="154" y="472" text-anchor="middle" font-size="10" fill="#6b7a99">Quality Management</text>
+  <text x="154" y="487" text-anchor="middle" font-size="10" fill="#6b7a99">(no ISO 26262 req.)</text>
+
+  <!-- No ASIL branch ── outcome exit -->
+  <line x1="500" y1="476" x2="538" y2="476" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="538" y="455" width="140" height="46" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="608" y="472" text-anchor="middle" font-size="10" fill="#6b7a99">No ASIL required</text>
+  <text x="608" y="487" text-anchor="middle" font-size="10" fill="#6b7a99">(floor axis: S0, E0, C0)</text>
+
+  <line x1="380" y1="504" x2="380" y2="536" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── STEP 4: Safety Goals ── work stage -->
+  <rect x="230" y="538" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="559" text-anchor="middle" font-size="12"   font-weight="700" fill="#1a2332">Determination of Safety Goals</text>
+  <text x="380" y="575" text-anchor="middle" font-size="10.5" fill="#45526b">One per hazardous event with ASIL</text>
+  <text x="380" y="589" text-anchor="middle" font-size="10.5" fill="#45526b">Expressed as functional objectives, not solutions</text>
+  <text x="380" y="604" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">Clause 6.4.4 · attributes per ISO 26262-8 Clause 6</text>
+
+  <line x1="380" y1="618" x2="380" y2="640" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── STEP 5: Verification ── work stage -->
+  <rect x="230" y="642" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="663" text-anchor="middle" font-size="12"   font-weight="700" fill="#1a2332">HARA Verification</text>
+  <text x="380" y="679" text-anchor="middle" font-size="10.5" fill="#45526b">Operational situation coverage, consistency</text>
+  <text x="380" y="693" text-anchor="middle" font-size="10.5" fill="#45526b">with item definition &amp; other items' HARAs</text>
+  <text x="380" y="708" text-anchor="middle" font-size="10"   fill="#6b7a99" font-style="italic">Clause 6.4.6 · per ISO 26262-8 Clause 9</text>
+
+  <line x1="380" y1="722" x2="380" y2="744" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── Work Products ── work product band (inside HARA band) -->
+  <rect x="80" y="746" width="600" height="80" rx="8" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="380" y="764" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">Work Products (Clause 6.5)</text>
+
+  <!-- HARA Report ── work product sub-box -->
+  <rect x="100" y="772" width="228" height="44" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="214" y="790" text-anchor="middle" font-size="11"  font-weight="700" fill="#1a2332">HARA Report</text>
+  <text x="214" y="806" text-anchor="middle" font-size="10"  fill="#6b7a99">hazardous events, ASILs, safety goals</text>
+
+  <!-- HARA Verification Report ── work product sub-box -->
+  <rect x="432" y="772" width="228" height="44" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="546" y="790" text-anchor="middle" font-size="11"  font-weight="700" fill="#1a2332">HARA Verification Report</text>
+  <text x="546" y="806" text-anchor="middle" font-size="10"  fill="#6b7a99">evidence of completeness &amp; consistency</text>
+
+  <!-- end HARA band -->
+
+  <!-- downstream — outside HARA band -->
+  <line x1="380" y1="838" x2="380" y2="860" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="230" y="862" width="300" height="34" rx="5" fill="#f3f7f0" stroke="#33415c" stroke-width="1.2"/>
+  <text x="380" y="883" text-anchor="middle" font-size="11" fill="#45526b">→ Functional Safety Concept (Clause 7)</text>
+
+  <!-- ── Colour legend ── -->
+  <rect x="40" y="916" width="680" height="62" rx="6" fill="#f8f8f8" stroke="#cccccc" stroke-width="1.2"/>
+  <text x="380" y="932" text-anchor="middle" font-size="10" font-weight="700" fill="#45526b" letter-spacing="0.5">COLOUR LEGEND</text>
+
+  <!-- Green — Phase band -->
+  <rect x="62"  y="940" width="14" height="14" rx="3" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.4"/>
+  <text x="82"  y="951" font-size="9.5" fill="#1a2332">Phase Band</text>
+
+  <!-- Blue-grey — Work Stage -->
+  <rect x="180" y="940" width="14" height="14" rx="3" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="200" y="951" font-size="9.5" fill="#1a2332">Work Stage</text>
+
+  <!-- Pink — Input Item / Parameter -->
+  <rect x="296" y="940" width="14" height="14" rx="3" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="316" y="951" font-size="9.5" fill="#1a2332">Input Item / Parameter</text>
+
+  <!-- Amber — Work Product -->
+  <rect x="466" y="940" width="14" height="14" rx="3" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="486" y="951" font-size="9.5" fill="#1a2332">Work Product</text>
+
+  <!-- Grey — Outcome Exit -->
+  <rect x="590" y="940" width="14" height="14" rx="3" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="610" y="951" font-size="9.5" fill="#1a2332">Outcome Exit</text>
+
+  <!-- second row labels for longer items -->
+  <text x="82"  y="966" font-size="8.5" fill="#6b7a99">(green)</text>
+  <text x="200" y="966" font-size="8.5" fill="#6b7a99">(blue-grey)</text>
+  <text x="316" y="966" font-size="8.5" fill="#6b7a99">(rose / pink)</text>
+  <text x="486" y="966" font-size="8.5" fill="#6b7a99">(amber)</text>
+  <text x="610" y="966" font-size="8.5" fill="#6b7a99">(light grey)</text>
+</svg>

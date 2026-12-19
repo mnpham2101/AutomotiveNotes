@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="Organizations in HARA distributed development: OEM, Tier-1 supplier and subcontractor responsibilities per ISO 26262-8 Clause 5">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+    <marker id="arr-rev" markerWidth="9" markerHeight="9" refX="2" refY="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+  </defs>
+
+  <rect width="820" height="580" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="410" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">Organizations in HARA — Distributed Development</text>
+  <text x="410" y="48" text-anchor="middle" font-size="11" fill="#6b7a99">ISO 26262-8:2018, Clause 5 — applies at every tier of the customer–supplier chain (5.4.1.2)</text>
+
+  <!-- ═══ OEM / Customer column ═══ -->
+  <rect x="30" y="70" width="240" height="446" rx="8" fill="#eef1f7" stroke="#2563a8" stroke-width="1.5"/>
+  <text x="150" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">OEM / Customer</text>
+  <text x="150" y="110" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Item-level responsibility</text>
+
+  <!-- OEM responsibilities -->
+  <rect x="46" y="124" width="208" height="130" rx="5" fill="#ffffff" stroke="#2563a8" stroke-width="1.0"/>
+  <text x="150" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Responsibilities</text>
+  <text x="56" y="162" font-size="10" fill="#45526b">• Owns item definition (3-5)</text>
+  <text x="56" y="177" font-size="10" fill="#45526b">• Performs or commissions HARA</text>
+  <text x="56" y="192" font-size="10" fill="#45526b">• Verifies &amp; approves supplier</text>
+  <text x="66" y="205" font-size="10" fill="#45526b">HARA if delegated (8-5.4.3.2)</text>
+  <text x="56" y="220" font-size="10" fill="#45526b">• Appoints safety manager</text>
+  <text x="56" y="235" font-size="10" fill="#45526b">• Defines safety plan (2-6.4.6)</text>
+
+  <!-- OEM: selects supplier -->
+  <rect x="46" y="268" width="208" height="68" rx="5" fill="#ffffff" stroke="#2563a8" stroke-width="1.0"/>
+  <text x="150" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Supplier Selection</text>
+  <text x="56" y="304" font-size="10" fill="#45526b">Evaluates capability, QMS,</text>
+  <text x="56" y="318" font-size="10" fill="#45526b">track record, FSA history (8-5.4.2)</text>
+
+  <!-- OEM: I3 review -->
+  <rect x="46" y="350" width="208" height="68" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.0"/>
+  <text x="150" y="369" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">HARA Confirmation Review</text>
+  <text x="56" y="386" font-size="10" fill="#45526b">I3 independence required</text>
+  <text x="56" y="400" font-size="10" fill="#45526b">regardless of ASIL (2-Table 1)</text>
+
+  <!-- OEM: safety plan -->
+  <rect x="46" y="432" width="208" height="54" rx="5" fill="#ffffff" stroke="#2563a8" stroke-width="1.0"/>
+  <text x="150" y="451" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Own Safety Plan</text>
+  <text x="56" y="468" font-size="10" fill="#45526b">Both parties define plans (2-6.4.6.10)</text>
+
+  <!-- ═══ DIA column (centre) ═══ -->
+  <rect x="296" y="70" width="228" height="446" rx="8" fill="#f3f7f0" stroke="#33415c" stroke-width="1.5"/>
+  <text x="410" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">DIA</text>
+  <text x="410" y="110" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Development Interface Agreement (8-5.4.3)</text>
+
+  <rect x="310" y="126" width="200" height="210" rx="5" fill="#ffffff" stroke="#33415c" stroke-width="1.0"/>
+  <text x="410" y="146" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Joint Agreement Covers</text>
+  <text x="320" y="166" font-size="10" fill="#45526b">a) Both safety managers named</text>
+  <text x="320" y="182" font-size="10" fill="#45526b">b) Joint tailoring of activities</text>
+  <text x="320" y="198" font-size="10" fill="#45526b">c) Activity split (who does what)</text>
+  <text x="320" y="214" font-size="10" fill="#45526b">d) Work products exchanged</text>
+  <text x="320" y="230" font-size="10" fill="#45526b">e) RASIC per activity</text>
+  <text x="320" y="246" font-size="10" fill="#45526b">f) HW metric target values</text>
+  <text x="320" y="262" font-size="10" fill="#45526b">g) Validation responsibility</text>
+  <text x="320" y="278" font-size="10" fill="#45526b">h) FSA planning</text>
+  <text x="320" y="294" font-size="10" fill="#45526b">k) Audit rights at supplier</text>
+
+  <!-- HARA handoff box — expanded height for quote text -->
+  <rect x="310" y="350" width="200" height="82" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.2"/>
+  <text x="410" y="369" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">HARA Handoff Rule</text>
+  <text x="320" y="388" font-size="10" fill="#45526b">"If the supplier conducts the</text>
+  <text x="320" y="402" font-size="10" fill="#45526b">HARA, it shall be provided to</text>
+  <text x="320" y="416" font-size="10" fill="#45526b">the customer for verification</text>
+  <text x="320" y="430" font-size="9.5" fill="#6b7a99" font-style="italic">and approval." — 8-5.4.3.2</text>
+
+  <!-- Concept phase owner -->
+  <rect x="310" y="446" width="200" height="42" rx="5" fill="#ffffff" stroke="#33415c" stroke-width="1.0"/>
+  <text x="410" y="463" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Concept Phase Owner</text>
+  <text x="320" y="479" font-size="10" fill="#45526b">Creates FSC (8-5.4.3.3)</text>
+
+  <!-- ═══ Supplier column ═══ -->
+  <rect x="550" y="70" width="240" height="446" rx="8" fill="#fbeaf7" stroke="#7a2f5d" stroke-width="1.5"/>
+  <text x="670" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#1a2332">Supplier (Tier-1 / Tier-N)</text>
+  <text x="670" y="110" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Element-level responsibility</text>
+
+  <!-- Supplier responsibilities -->
+  <rect x="566" y="124" width="208" height="130" rx="5" fill="#ffffff" stroke="#7a2f5d" stroke-width="1.0"/>
+  <text x="670" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Responsibilities</text>
+  <text x="576" y="162" font-size="10" fill="#45526b">• May perform HARA if agreed</text>
+  <text x="586" y="177" font-size="10" fill="#45526b">in DIA (8-5.4.3.2)</text>
+  <text x="576" y="192" font-size="10" fill="#45526b">• Appoints own safety manager</text>
+  <text x="576" y="207" font-size="10" fill="#45526b">• Reports progress &amp; anomalies</text>
+  <text x="576" y="222" font-size="10" fill="#45526b">• Checks feasibility of received</text>
+  <text x="586" y="237" font-size="10" fill="#45526b">safety requirements (8-5.4.4)</text>
+
+  <!-- Supplier: own safety plan -->
+  <rect x="566" y="268" width="208" height="68" rx="5" fill="#ffffff" stroke="#7a2f5d" stroke-width="1.0"/>
+  <text x="670" y="287" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Own Safety Plan</text>
+  <text x="576" y="304" font-size="10" fill="#45526b">Defines its safety activities</text>
+  <text x="576" y="318" font-size="10" fill="#45526b">(2-6.4.6.10, 8-5.5.3)</text>
+
+  <!-- Supplier: subcontract note -->
+  <rect x="566" y="350" width="208" height="82" rx="5" fill="#ffffff" stroke="#7a2f5d" stroke-width="1.0"/>
+  <text x="670" y="369" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">Subcontract Cascade</text>
+  <text x="576" y="387" font-size="10" fill="#45526b">Same DIA obligations apply</text>
+  <text x="576" y="401" font-size="10" fill="#45526b">to subcontractors at every</text>
+  <text x="576" y="415" font-size="10" fill="#45526b">tier (8-5.4.1.2 Note 1)</text>
+
+  <!-- Supplier: FSA -->
+  <rect x="566" y="446" width="208" height="54" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.0"/>
+  <text x="670" y="465" text-anchor="middle" font-size="11" font-weight="600" fill="#1a2332">FSA Reports</text>
+  <text x="576" y="482" font-size="10" fill="#45526b">Delivered to both sides (8-5.4.5)</text>
+
+  <!-- ═══ Bidirectional arrows between columns ═══ -->
+  <!-- OEM <-> DIA -->
+  <line x1="270" y1="230" x2="296" y2="230" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arr-rev)"/>
+  <!-- DIA <-> Supplier -->
+  <line x1="524" y1="230" x2="550" y2="230" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)" marker-start="url(#arr-rev)"/>
+
+  <!-- Work-product flow arrows (HARA handoff) -->
+  <line x1="270" y1="390" x2="308" y2="390" stroke="#b8860b" stroke-width="1.3" marker-end="url(#arr)"/>
+  <line x1="524" y1="390" x2="564" y2="390" stroke="#b8860b" stroke-width="1.3" marker-start="url(#arr-rev)"/>
+
+  <!-- Footer -->
+  <text x="410" y="540" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Internal suppliers can be managed the same way as external suppliers (8-5.4.1.2 Note 2).</text>
+  <text x="410" y="556" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">The concept-phase owner (OEM or supplier per DIA) creates the Functional Safety Concept (8-5.4.3.3).</text>
+</svg>

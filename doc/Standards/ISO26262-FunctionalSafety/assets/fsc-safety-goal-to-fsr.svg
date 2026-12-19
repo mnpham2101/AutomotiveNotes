@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="Segoe UI, Arial, sans-serif" role="img"
+     aria-label="Safety goals to functional safety requirements — ISO 26262-3:2018, Clause 7">
+
+  <style>
+    .title      { font-size: 15px; font-weight: 700; fill: #1a2332; }
+    .subtitle   { font-size: 11px; fill: #6b7a99; font-style: italic; }
+    .tag        { font-size: 12px; font-weight: 600; fill: #33415c; text-anchor: middle; }
+    .label-main { font-size: 12px; font-weight: 700; fill: #1a2332; text-anchor: middle; }
+    .label-sub  { font-size: 11px; fill: #45526b; text-anchor: middle; }
+    .label-sm   { font-size: 10.5px; fill: #45526b; text-anchor: middle; }
+    .dots       { font-size: 20px; font-weight: 700; fill: #33415c; text-anchor: middle; }
+    .footnote   { font-size: 10px; fill: #8592ab; font-style: italic; }
+    .divider    { stroke: #33415c; stroke-width: 1; }
+    .arrow      { stroke: #33415c; stroke-width: 1.6; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="760" height="530" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="380" y="26" text-anchor="middle" class="title">From Safety Goals to Functional Safety Requirements — ISO 26262-3:2018, Clause 7</text>
+  <text x="380" y="43" text-anchor="middle" class="subtitle">Each safety goal spawns ≥ 1 FSR; one FSR may satisfy several goals simultaneously (Clause 7.4.2.2)</text>
+
+  <!-- ══════════════════════════════════════
+       TOP BOX — HARA results (3-6)
+  ══════════════════════════════════════ -->
+  <!-- clause cell -->
+  <rect x="274" y="58" width="34" height="60" rx="4" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="291" y="93" class="tag">3-6</text>
+  <!-- content cell -->
+  <rect x="308" y="58" width="202" height="60" rx="4" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="409" y="82" class="label-main">Results of hazard analysis</text>
+  <text x="409" y="100" class="label-main">and risk assessment</text>
+
+  <!-- ══════════════════════════════════════
+       TRUNK + BRANCHES
+  ══════════════════════════════════════ -->
+  <line x1="409" y1="118" x2="409" y2="142" class="arrow"/>
+  <line x1="130" y1="142" x2="628" y2="142" class="arrow" marker-end="none" stroke="#33415c" stroke-width="1.6"/>
+  <line x1="130" y1="142" x2="130" y2="168" class="arrow"/>
+  <line x1="409" y1="142" x2="409" y2="168" class="arrow"/>
+  <line x1="628" y1="142" x2="628" y2="168" class="arrow"/>
+
+  <!-- ══════════════════════════════════════
+       SAFETY GOAL A  (3-6)
+  ══════════════════════════════════════ -->
+  <rect x="22"  y="170" width="30"  height="72" rx="4" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="37"  y="212" class="tag">3-6</text>
+  <rect x="52"  y="170" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="130" y="193" class="label-main">Safety goal A</text>
+  <rect x="52"  y="206" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="130" y="230" class="label-sub">Assigned ASIL</text>
+
+  <!-- ══════════════════════════════════════
+       SAFETY GOAL B  (3-6)
+  ══════════════════════════════════════ -->
+  <rect x="301" y="170" width="30"  height="72" rx="4" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="316" y="212" class="tag">3-6</text>
+  <rect x="331" y="170" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="409" y="193" class="label-main">Safety goal B</text>
+  <rect x="331" y="206" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="409" y="230" class="label-sub">Assigned ASIL</text>
+
+  <!-- ellipsis -->
+  <text x="542" y="215" class="dots">…</text>
+
+  <!-- ══════════════════════════════════════
+       SAFETY GOAL N  (3-6)
+  ══════════════════════════════════════ -->
+  <rect x="568" y="170" width="30"  height="72" rx="4" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="583" y="212" class="tag">3-6</text>
+  <rect x="598" y="170" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="676" y="193" class="label-main">Safety goal N</text>
+  <rect x="598" y="206" width="156" height="36" rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="676" y="230" class="label-sub">Assigned ASIL</text>
+
+  <!-- ══════════════════════════════════════
+       ARROWS  safety goals → FSRs
+       A → FSR-L   A+B → FSR-M   B+N → FSR-R
+  ══════════════════════════════════════ -->
+  <!-- A → FSR-left (nearly straight) -->
+  <line x1="130" y1="242" x2="118" y2="338" class="arrow"/>
+  <!-- A → FSR-middle (diagonal) -->
+  <line x1="130" y1="242" x2="343" y2="338" class="arrow"/>
+  <!-- B → FSR-middle (nearly straight) -->
+  <line x1="409" y1="242" x2="348" y2="338" class="arrow"/>
+  <!-- B → FSR-right (diagonal) -->
+  <line x1="409" y1="242" x2="574" y2="338" class="arrow"/>
+  <!-- N → FSR-right (nearly straight) -->
+  <line x1="676" y1="242" x2="579" y2="338" class="arrow"/>
+
+  <!-- ══════════════════════════════════════
+       FSR LEFT  (3-7)
+  ══════════════════════════════════════ -->
+  <rect x="10"  y="340" width="30"  height="118" rx="4" fill="#dbe8f7" stroke="#2563a8" stroke-width="1.5"/>
+  <text x="25"  y="405" class="tag">3-7</text>
+  <rect x="40"  y="340" width="186" height="46"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="133" y="358" class="label-main">Functional safety</text>
+  <text x="133" y="376" class="label-main">requirement</text>
+  <rect x="40"  y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="86"  y="420" class="label-sm">Assigned</text>
+  <text x="86"  y="436" class="label-sm">ASIL</text>
+  <rect x="133" y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="179" y="420" class="label-sm">Allocated</text>
+  <text x="179" y="436" class="label-sm">to element</text>
+
+  <!-- ══════════════════════════════════════
+       FSR MIDDLE  (3-7)
+  ══════════════════════════════════════ -->
+  <rect x="235" y="340" width="30"  height="118" rx="4" fill="#dbe8f7" stroke="#2563a8" stroke-width="1.5"/>
+  <text x="250" y="405" class="tag">3-7</text>
+  <rect x="265" y="340" width="186" height="46"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="358" y="358" class="label-main">Functional safety</text>
+  <text x="358" y="376" class="label-main">requirement</text>
+  <rect x="265" y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="311" y="420" class="label-sm">Assigned</text>
+  <text x="311" y="436" class="label-sm">ASIL</text>
+  <rect x="358" y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="404" y="420" class="label-sm">Allocated</text>
+  <text x="404" y="436" class="label-sm">to element</text>
+
+  <!-- ══════════════════════════════════════
+       FSR RIGHT  (3-7)
+  ══════════════════════════════════════ -->
+  <rect x="460" y="340" width="30"  height="118" rx="4" fill="#dbe8f7" stroke="#2563a8" stroke-width="1.5"/>
+  <text x="475" y="405" class="tag">3-7</text>
+  <rect x="490" y="340" width="186" height="46"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="583" y="358" class="label-main">Functional safety</text>
+  <text x="583" y="376" class="label-main">requirement</text>
+  <rect x="490" y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="536" y="420" class="label-sm">Assigned</text>
+  <text x="536" y="436" class="label-sm">ASIL</text>
+  <rect x="583" y="386" width="93"  height="72"  rx="4" fill="#ffffff"  stroke="#33415c" stroke-width="1.4"/>
+  <text x="629" y="420" class="label-sm">Allocated</text>
+  <text x="629" y="436" class="label-sm">to element</text>
+
+  <!-- ══════════════════════════════════════
+       FOOTNOTE
+  ══════════════════════════════════════ -->
+  <text x="20" y="488" class="footnote">Adapted from ISO 26262-3:2018, Clause 7 (Figure 7). Clause numbers shown in shaded cells: 3-6 = safety goal (ISO 26262-3:2018,</text>
+  <text x="20" y="502" class="footnote">Clause 6.4.4); 3-7 = functional safety requirement (ISO 26262-3:2018, Clause 7.4.2). FSR cells use blue to distinguish</text>
+  <text x="20" y="516" class="footnote">them from safety goals. Each FSR carries the ASIL of its parent goal; ASIL decomposition per ISO 26262-9:2018, Clause 5.</text>
+
+</svg>

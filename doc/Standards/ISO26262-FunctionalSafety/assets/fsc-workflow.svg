@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 940" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="FSC workflow from safety goals to FSC report and verification report">
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0,0 L9,4.5 L0,9 Z" fill="#33415c"/>
+    </marker>
+  </defs>
+
+  <!-- ── Style guide ──────────────────────────────────────────────
+       FSC band     fill=#f7f1f0  stroke=#7c4a4a  (warm wrapper)
+       Concept sub  fill=#f2f7f2  stroke=#4a7c4a  (green — preceding phase)
+       Work stage   fill=#eef1f7  stroke=#33415c
+       Input item   fill=#fce4ec  stroke=#c0547a  (light pink)
+       Work product fill=#fff9e6  stroke=#b8860b
+       Outcome exit fill=#f5f5f5  stroke=#9aab9a
+       ─────────────────────────────────────────────────────────── -->
+
+  <!-- Background -->
+  <rect width="760" height="940" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="380" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#1a2332">FSC Workflow — ISO 26262-3:2018, Clause 7</text>
+  <text x="380" y="50" text-anchor="middle" font-size="11" fill="#6b7a99">Derives FSRs from safety goals and allocates them to architectural elements</text>
+
+  <!-- ══ INPUTS — from preceding concept-phase sub-phases ══ -->
+  <text x="380" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="#4a7c4a" letter-spacing="1">INPUTS FROM CONCEPT PHASE</text>
+
+  <!-- Left input: HARA Outputs -->
+  <rect x="80" y="88" width="280" height="62" rx="6" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.6"/>
+  <text x="220" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">HARA Outputs</text>
+  <text x="220" y="126" text-anchor="middle" font-size="10.5" fill="#45526b">Safety goals with ASILs</text>
+  <text x="220" y="140" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">ISO 26262-3:2018 Clause 6</text>
+
+  <!-- Right input: Item Definition + Architecture -->
+  <rect x="400" y="88" width="280" height="62" rx="6" fill="#f2f7f2" stroke="#4a7c4a" stroke-width="1.6"/>
+  <text x="540" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Item Definition + Architecture</text>
+  <text x="540" y="126" text-anchor="middle" font-size="10.5" fill="#45526b">Functions, boundaries, preliminary design</text>
+  <text x="540" y="140" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 5 + preliminary Clause 7.2</text>
+
+  <!-- Converge arrows from inputs -->
+  <line x1="220" y1="150" x2="220" y2="162" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="220" y1="162" x2="372" y2="162" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="540" y1="150" x2="540" y2="162" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="540" y1="162" x2="388" y2="162" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="162" x2="380" y2="198" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ══ FSC BAND — encompasses all FSC work stages and work products ══ -->
+  <rect x="40" y="172" width="680" height="600" rx="10" fill="#f7f1f0" stroke="#7c4a4a" stroke-width="1.6"/>
+  <text x="380" y="189" text-anchor="middle" font-size="10" font-weight="700" fill="#7c4a4a" letter-spacing="1">FUNCTIONAL SAFETY CONCEPT (FSC) — ISO 26262-3:2018, Clause 7</text>
+
+  <!-- ── STEP 1: FSR Derivation outer band ── work stage wrapper -->
+  <rect x="72" y="200" width="616" height="240" rx="8" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">Derivation of Functional Safety Requirements</text>
+  <text x="380" y="236" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 7.4.2 — at least one FSR per safety goal</text>
+
+  <!-- Safety Strategies box ── input item (pink) -->
+  <rect x="90" y="248" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="177" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Safety Strategies</text>
+  <text x="177" y="283" text-anchor="middle" font-size="10" fill="#45526b">Fault avoidance / detection</text>
+  <text x="177" y="297" text-anchor="middle" font-size="10" fill="#45526b">Safe state · Tolerance · Degradation</text>
+  <text x="177" y="311" text-anchor="middle" font-size="10" fill="#45526b">Warning · FTTI · Arbitration</text>
+
+  <!-- Timing Constraints box ── input item (pink) -->
+  <rect x="293" y="248" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Timing Constraints</text>
+  <text x="380" y="283" text-anchor="middle" font-size="10" fill="#45526b">FTTI from safety goal</text>
+  <text x="380" y="297" text-anchor="middle" font-size="10" fill="#45526b">Safe state &amp; EOTI</text>
+  <text x="380" y="311" text-anchor="middle" font-size="10" fill="#45526b">FHTI ≤ FTTI</text>
+
+  <!-- Operating Modes box ── input item (pink) -->
+  <rect x="496" y="248" width="174" height="80" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="583" y="267" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1a2332">Operating Modes</text>
+  <text x="583" y="283" text-anchor="middle" font-size="10" fill="#45526b">Modes in which FSR applies</text>
+  <text x="583" y="297" text-anchor="middle" font-size="10" fill="#45526b">Functional redundancies</text>
+  <text x="583" y="311" text-anchor="middle" font-size="10" fill="#45526b">Driver actions (Cl. 7.4.2.7)</text>
+
+  <!-- Converge parameter boxes down to FSR result -->
+  <line x1="177" y1="328" x2="177" y2="344" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="177" y1="344" x2="372" y2="344" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="328" x2="380" y2="344" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="328" x2="583" y2="344" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="583" y1="344" x2="388" y2="344" stroke="#33415c" stroke-width="1.3"/>
+  <line x1="380" y1="344" x2="380" y2="358" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+
+  <!-- FSR result box ── input item (pink) -->
+  <rect x="200" y="360" width="360" height="56" rx="5" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="380" y="380" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">FSRs + Warning &amp; Degradation Strategy</text>
+  <text x="380" y="396" text-anchor="middle" font-size="10.5" fill="#45526b">Each FSR carries ASIL, safe state, timing budget</text>
+  <text x="380" y="409" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clauses 7.4.2.3–7.4.2.7</text>
+
+  <!-- end derivation outer band -->
+
+  <line x1="380" y1="440" x2="380" y2="466" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── STEP 2: FSR Allocation ── work stage -->
+  <rect x="230" y="468" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="489" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">FSR Allocation</text>
+  <text x="380" y="505" text-anchor="middle" font-size="10.5" fill="#45526b">Allocate to system architectural elements</text>
+  <text x="380" y="519" text-anchor="middle" font-size="10.5" fill="#45526b">Each FSR inherits ASIL from its safety goal</text>
+  <text x="380" y="534" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 7.4.2.8</text>
+
+  <!-- ASIL Decomposition side exit (left) ── outcome exit -->
+  <line x1="230" y1="506" x2="192" y2="506" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="56" y="485" width="136" height="46" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="124" y="502" text-anchor="middle" font-size="10" fill="#6b7a99">ASIL Decomposition</text>
+  <text x="124" y="517" text-anchor="middle" font-size="10" fill="#6b7a99">(Part 9, Clause 5)</text>
+
+  <!-- Freedom from Interference side exit (right) ── outcome exit -->
+  <line x1="530" y1="506" x2="568" y2="506" stroke="#33415c" stroke-width="1.3" marker-end="url(#arr)"/>
+  <rect x="568" y="485" width="136" height="46" rx="5" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="636" y="502" text-anchor="middle" font-size="10" fill="#6b7a99">Freedom from</text>
+  <text x="636" y="517" text-anchor="middle" font-size="10" fill="#6b7a99">Interference (Part 9, Cl. 6)</text>
+
+  <line x1="380" y1="548" x2="380" y2="576" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── STEP 3: Verification ── work stage -->
+  <rect x="230" y="578" width="300" height="80" rx="6" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="380" y="599" text-anchor="middle" font-size="12" font-weight="700" fill="#1a2332">FSC Verification</text>
+  <text x="380" y="615" text-anchor="middle" font-size="10.5" fill="#45526b">Consistency with safety goals, hazard coverage</text>
+  <text x="380" y="629" text-anchor="middle" font-size="10.5" fill="#45526b">Traceability: FSRs → safety goals</text>
+  <text x="380" y="644" text-anchor="middle" font-size="10" fill="#6b7a99" font-style="italic">Clause 7.4.4 · per ISO 26262-8 Clause 9</text>
+
+  <line x1="380" y1="658" x2="380" y2="680" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ── Work Products ── work product band (inside FSC band) -->
+  <rect x="80" y="682" width="600" height="80" rx="8" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="380" y="700" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">Work Products (Clause 7.5)</text>
+
+  <!-- FSC Document ── work product sub-box -->
+  <rect x="100" y="710" width="228" height="44" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="214" y="728" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">FSC Document</text>
+  <text x="214" y="744" text-anchor="middle" font-size="10" fill="#6b7a99">FSRs, allocation, W&amp;D strategy</text>
+
+  <!-- FSC Verification Report ── work product sub-box -->
+  <rect x="432" y="710" width="228" height="44" rx="5" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="546" y="728" text-anchor="middle" font-size="11" font-weight="700" fill="#1a2332">FSC Verification Report</text>
+  <text x="546" y="744" text-anchor="middle" font-size="10" fill="#6b7a99">consistency &amp; hazard coverage</text>
+
+  <!-- end FSC band -->
+
+  <!-- Downstream — outside FSC band -->
+  <line x1="380" y1="772" x2="380" y2="800" stroke="#33415c" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="140" y="802" width="480" height="34" rx="5" fill="#f3f7f0" stroke="#33415c" stroke-width="1.2"/>
+  <text x="380" y="823" text-anchor="middle" font-size="11" fill="#45526b">→ Technical Safety Concept (Part 4) · HW (Part 5) · SW (Part 6)</text>
+
+  <!-- ── Colour legend ── -->
+  <rect x="40" y="860" width="680" height="62" rx="6" fill="#f8f8f8" stroke="#cccccc" stroke-width="1.2"/>
+  <text x="380" y="876" text-anchor="middle" font-size="10" font-weight="700" fill="#45526b" letter-spacing="0.5">COLOUR LEGEND</text>
+
+  <!-- Warm — Phase band -->
+  <rect x="62" y="884" width="14" height="14" rx="3" fill="#f7f1f0" stroke="#7c4a4a" stroke-width="1.4"/>
+  <text x="82" y="895" font-size="9.5" fill="#1a2332">Phase Band</text>
+
+  <!-- Blue-grey — Work Stage -->
+  <rect x="180" y="884" width="14" height="14" rx="3" fill="#eef1f7" stroke="#33415c" stroke-width="1.4"/>
+  <text x="200" y="895" font-size="9.5" fill="#1a2332">Work Stage</text>
+
+  <!-- Pink — Input Item / Parameter -->
+  <rect x="296" y="884" width="14" height="14" rx="3" fill="#fce4ec" stroke="#c0547a" stroke-width="1.4"/>
+  <text x="316" y="895" font-size="9.5" fill="#1a2332">Input Item / Parameter</text>
+
+  <!-- Amber — Work Product -->
+  <rect x="466" y="884" width="14" height="14" rx="3" fill="#fff9e6" stroke="#b8860b" stroke-width="1.5"/>
+  <text x="486" y="895" font-size="9.5" fill="#1a2332">Work Product</text>
+
+  <!-- Grey — Outcome Exit -->
+  <rect x="590" y="884" width="14" height="14" rx="3" fill="#f5f5f5" stroke="#9aab9a" stroke-width="1.2"/>
+  <text x="610" y="895" font-size="9.5" fill="#1a2332">Outcome Exit</text>
+
+  <!-- second row labels -->
+  <text x="82" y="910" font-size="8.5" fill="#6b7a99">(warm)</text>
+  <text x="200" y="910" font-size="8.5" fill="#6b7a99">(blue-grey)</text>
+  <text x="316" y="910" font-size="8.5" fill="#6b7a99">(rose / pink)</text>
+  <text x="486" y="910" font-size="8.5" fill="#6b7a99">(amber)</text>
+  <text x="610" y="910" font-size="8.5" fill="#6b7a99">(light grey)</text>
+</svg>
