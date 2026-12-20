@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 780" width="900" height="780" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="780" fill="#ffffff"/>
+  <text x="450" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#111827">STM32F411 flash and RAM memory map with a bootloader</text>
+
+  <!-- ===== Boot alias ===== -->
+  <text x="170" y="54" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0000_0000</text>
+  <rect x="180" y="50" width="250" height="36" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="305" y="72" text-anchor="middle" font-size="11.5" fill="#374151">Boot alias (Main Flash when BOOT0 = 0)</text>
+  <line x1="430" y1="68" x2="448" y2="68" stroke="#9ca3af"/>
+  <text x="452" y="64" font-size="11.5" fill="#374151"><tspan font-weight="700">Reset always fetches from 0x0000_0000.</tspan></text>
+  <text x="452" y="79" font-size="11.5" fill="#374151">BOOT0 selects the alias: Main Flash, System memory or SRAM.</text>
+  <text x="305" y="104" text-anchor="middle" font-size="14" fill="#6b7280">⋮</text>
+
+  <!-- ===== Flash is non-volatile memory (NVM) ===== -->
+  <path d="M 52 110 L 46 110 L 46 594 L 52 594" fill="none" stroke="#6b7280" stroke-width="1.4"/>
+  <text transform="translate(30 352) rotate(-90)" text-anchor="middle" font-size="11.5" font-weight="700" fill="#374151">Main Flash = non-volatile memory (NVM), 512 KB</text>
+
+  <!-- ===== Sector 0: vector table + bootloader code ===== -->
+  <text x="170" y="114" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#111827">0x0800_0000</text>
+  <rect x="180" y="110" width="250" height="36" fill="#9fc5e8" stroke="#3d6a99" stroke-width="1.2"/>
+  <text x="190" y="132" font-size="12" font-weight="700" fill="#111827">Sector 0 · 16 KB: vector table</text>
+  <rect x="180" y="146" width="250" height="84" fill="#cfe2f3" stroke="#3d6a99" stroke-width="1.2"/>
+  <text x="190" y="170" font-size="12" font-weight="700" fill="#111827">Bootloader code</text>
+  <text x="190" y="187" font-size="11" fill="#374151">Reset_Handler, main(), Boot()</text>
+  <text x="190" y="203" font-size="11" fill="#374151">.text, .rodata, .data initial values</text>
+  <line x1="430" y1="128" x2="448" y2="128" stroke="#9ca3af"/>
+  <text x="452" y="117" font-size="11.5" font-weight="700" fill="#1f4e79">Vector table @ 0x0800_0000 (1 word = 4 bytes)</text>
+  <text x="452" y="132" font-size="11.5" fill="#374151"><tspan font-family="Consolas, monospace">+0x00</tspan>  Initial SP value (loaded into MSP)</text>
+  <text x="452" y="147" font-size="11.5" fill="#374151"><tspan font-family="Consolas, monospace">+0x04</tspan>  Reset vector = address of Reset_Handler</text>
+  <text x="452" y="162" font-size="11.5" fill="#374151"><tspan font-family="Consolas, monospace">+0x08 … +0x3C</tspan>  NMI, faults, SVC, PendSV, SysTick</text>
+  <text x="452" y="177" font-size="11.5" fill="#374151"><tspan font-family="Consolas, monospace">+0x40 …</tspan>  interrupt vectors IRQ0, IRQ1, …</text>
+  <line x1="430" y1="195" x2="448" y2="195" stroke="#9ca3af"/>
+  <text x="452" y="199" font-size="11.5" fill="#374151">Reset_Handler code follows the table.</text>
+  <text x="452" y="214" font-size="11.5" fill="#374151">Its address is stored in word 1 (Thumb bit set).</text>
+
+  <!-- ===== Sector 1 ===== -->
+  <text x="170" y="234" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0800_4000</text>
+  <rect x="180" y="230" width="250" height="52" fill="#cfe2f3" stroke="#3d6a99" stroke-width="1.2"/>
+  <text x="190" y="252" font-size="12" font-weight="700" fill="#111827">Sector 1 · 16 KB</text>
+  <text x="190" y="269" font-size="11" fill="#374151">Bootloader rest, unused = erased 0xFF</text>
+  <line x1="430" y1="250" x2="448" y2="250" stroke="#9ca3af"/>
+  <text x="452" y="244" font-size="11.5" fill="#374151">Bootloader owns sectors 0–1 (32 KB).</text>
+  <text x="452" y="259" font-size="11.5" fill="#374151">Its unused tail stays erased.</text>
+
+  <!-- ===== Bootloader / application boundary ===== -->
+  <line x1="75" y1="282" x2="880" y2="282" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="170" y="298" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#c0392b">0x0800_8000</text>
+  <text x="452" y="298" font-size="11.5" font-weight="700" fill="#c0392b">Start of application: 0x0800_8000 (sector boundary)</text>
+  <text x="452" y="275" font-size="11.5" font-weight="700" fill="#c0392b">End of bootloader: 0x0800_7FFF</text>
+
+  <!-- ===== Application sectors 2-6 ===== -->
+  <rect x="180" y="282" width="250" height="52" fill="#d9ead3" stroke="#5b8c4b" stroke-width="1.2"/>
+  <text x="190" y="304" font-size="12" font-weight="700" fill="#111827">Sector 2 · 16 KB</text>
+  <text x="190" y="321" font-size="11" fill="#374151">Application vector table + code</text>
+  <line x1="430" y1="318" x2="448" y2="318" stroke="#9ca3af"/>
+  <text x="452" y="322" font-size="11.5" font-weight="700" fill="#2d5a1e">Application vector table @ 0x0800_8000</text>
+  <text x="452" y="337" font-size="11.5" fill="#374151">word 1 = application Reset_Handler (read by Boot())</text>
+
+  <text x="170" y="338" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0800_C000</text>
+  <rect x="180" y="334" width="250" height="52" fill="#d9ead3" stroke="#5b8c4b" stroke-width="1.2"/>
+  <text x="190" y="356" font-size="12" font-weight="700" fill="#111827">Sector 3 · 16 KB</text>
+  <text x="190" y="373" font-size="11" fill="#374151">Application</text>
+
+  <text x="170" y="390" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0801_0000</text>
+  <rect x="180" y="386" width="250" height="52" fill="#d9ead3" stroke="#5b8c4b" stroke-width="1.2"/>
+  <text x="190" y="408" font-size="12" font-weight="700" fill="#111827">Sector 4 · 64 KB</text>
+  <text x="190" y="425" font-size="11" fill="#374151">Application</text>
+
+  <text x="170" y="442" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0802_0000</text>
+  <rect x="180" y="438" width="250" height="52" fill="#d9ead3" stroke="#5b8c4b" stroke-width="1.2"/>
+  <text x="190" y="460" font-size="12" font-weight="700" fill="#111827">Sector 5 · 128 KB</text>
+  <text x="190" y="477" font-size="11" fill="#374151">Application</text>
+  <line x1="430" y1="440" x2="448" y2="440" stroke="#9ca3af"/>
+  <text x="452" y="436" font-size="11.5" fill="#374151">Sectors 2–6: application code, constants</text>
+  <text x="452" y="451" font-size="11.5" fill="#374151">and the initial values of its .data.</text>
+
+  <text x="170" y="494" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0804_0000</text>
+  <rect x="180" y="490" width="250" height="52" fill="#d9ead3" stroke="#5b8c4b" stroke-width="1.2"/>
+  <text x="190" y="512" font-size="12" font-weight="700" fill="#111827">Sector 6 · 128 KB</text>
+  <text x="190" y="529" font-size="11" fill="#374151">Application</text>
+
+  <!-- ===== Sector 7: NVM ===== -->
+  <text x="170" y="546" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0806_0000</text>
+  <rect x="180" y="542" width="250" height="52" fill="#fff2cc" stroke="#bf9000" stroke-width="1.2"/>
+  <text x="190" y="564" font-size="12" font-weight="700" fill="#111827">Sector 7 · 128 KB</text>
+  <text x="190" y="581" font-size="11" fill="#374151">Optional data / boot metadata</text>
+  <line x1="430" y1="568" x2="448" y2="568" stroke="#9ca3af"/>
+  <text x="452" y="564" font-size="11.5" font-weight="700" fill="#7f6000">Optional data sector: 0x0806_0000</text>
+  <text x="452" y="579" font-size="11.5" fill="#374151">Not required by a bootloader (tutorial 1.14 uses it for metadata).</text>
+
+  <text x="170" y="598" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#111827">0x0807_FFFF</text>
+  <line x1="180" y1="594" x2="430" y2="594" stroke="#111827" stroke-width="1.6"/>
+  <text x="452" y="598" font-size="11.5" font-weight="700" fill="#111827">End of Flash (512 KB)</text>
+  <text x="305" y="622" text-anchor="middle" font-size="11" font-style="italic" fill="#6b7280">… peripherals start at 0x4000_0000 …</text>
+
+  <!-- ===== SRAM ===== -->
+  <text x="170" y="644" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#111827">0x2000_0000</text>
+  <rect x="180" y="640" width="250" height="56" fill="#e1d5f0" stroke="#7d5ba6" stroke-width="1.2"/>
+  <text x="190" y="662" font-size="12" font-weight="700" fill="#111827">SRAM · 128 KB</text>
+  <text x="190" y="679" font-size="11" fill="#374151">.data, .bss, heap</text>
+  <rect x="180" y="696" width="250" height="40" fill="#d5c4ea" stroke="#7d5ba6" stroke-width="1.2"/>
+  <text x="190" y="720" font-size="11.5" fill="#374151">Stack: grows down from _estack</text>
+  <line x1="430" y1="668" x2="448" y2="668" stroke="#9ca3af"/>
+  <text x="452" y="664" font-size="11.5" font-weight="700" fill="#4a2f7a">Start of RAM: 0x2000_0000</text>
+  <text x="452" y="679" font-size="11.5" fill="#374151">Reset_Handler copies .data here and zeroes .bss.</text>
+  <text x="170" y="740" text-anchor="end" font-family="Consolas, monospace" font-size="11" font-weight="700" fill="#111827">0x2002_0000</text>
+  <line x1="430" y1="716" x2="448" y2="716" stroke="#9ca3af"/>
+  <text x="452" y="712" font-size="11.5" font-weight="700" fill="#4a2f7a">_estack = 0x2002_0000</text>
+  <text x="452" y="727" font-size="11.5" fill="#374151">Top of RAM = Initial SP value in vector word 0.</text>
+
+  <text x="450" y="766" text-anchor="middle" font-size="11" fill="#6b7280">Not to scale: every sector is drawn the same height. Addresses grow downward.</text>
+</svg>
