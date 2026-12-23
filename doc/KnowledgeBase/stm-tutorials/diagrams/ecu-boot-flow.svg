@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="600" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="599" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● BOOTLOADER FLOW - FROM RESET TO THE APPLICATION (1.14)</text>
+<rect x="100.0" y="52" width="300" height="46" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="250.0" y="72.45" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">Reset (power-on, NRST, software)</text>
+<text x="250.0" y="87.45" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="middle">MSP = [0x08000000], PC = [0x08000004]</text>
+<polyline points="250,98 250,112" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="100.0" y="114" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="250.0" y="134.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Reset_Handler (startup file)</text>
+<text x="250.0" y="149.45" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="middle">copy .data, zero .bss, call main()</text>
+<rect x="38.0" y="126" width="50" height="22" rx="11" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="63.0" y="141" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T1</text>
+<polyline points="250,160 250,174" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="100.0" y="176" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="250.0" y="196.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">boot_clock_init() + boot_uart_init()</text>
+<text x="250.0" y="211.45" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="middle">HSI 16 MHz asserted, USART2 polled TX</text>
+<rect x="38.0" y="188" width="50" height="22" rx="11" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="63.0" y="203" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T2</text>
+<polyline points="250,222 250,236" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="100.0" y="238" width="300" height="46" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="258.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">boot_verify_app()</text>
+<text x="250.0" y="273.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">magic? size? CRC32 of app == app_crc?</text>
+<rect x="38.0" y="250" width="50" height="22" rx="11" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="63.0" y="265" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T3</text>
+<polyline points="250,284 250,298" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="252.0" y="284.2" width="46.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="256" y="294" font-size="9.8" font-weight="500" fill="#059669" text-anchor="start">BOOT_OK</text>
+<rect x="100.0" y="300" width="300" height="46" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="320.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">boot_jump_to_app()</text>
+<text x="250.0" y="335.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">vector check, de-init, VTOR, MSP, branch</text>
+<rect x="38.0" y="312" width="50" height="22" rx="11" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="63.0" y="327" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T4</text>
+<polyline points="250,346 250,360" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="362" width="300" height="46" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="250.0" y="382.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Application Reset_Handler @ 0x08008000</text>
+<text x="250.0" y="397.45" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">its own copy-down, then main(): VTOR first</text>
+<rect x="38.0" y="374" width="50" height="22" rx="11" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="63.0" y="389" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T5</text>
+<rect x="560" y="300" width="300" height="84" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="710.0" y="325.85" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="middle">Stay resident</text>
+<text x="710.0" y="340.85" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">log the reason over UART</text>
+<text x="710.0" y="354.45000000000005" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">blink LD5 (red) forever</text>
+<text x="710.0" y="368.05000000000007" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">never execute unverified code</text>
+<polyline points="400.0,261 530,261 530,330 558,330" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="456.0" y="247.2" width="161.7" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="460.0" y="257" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">NO_META / BAD_SIZE / BAD_CRC</text>
+<polyline points="400.0,323 530,323 530,360 558,360" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="456.0" y="309.2" width="117.8" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="460.0" y="319" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">vector table invalid</text>
+<rect x="560" y="52" width="400" height="112" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="570" y="84.45" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">UART evidence (115200 8N1)</text>
+<text x="570" y="99.45" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] ecu-bootloader 1.0  SYSCLK=HSI 16MHz</text>
+<text x="570" y="113.35000000000001" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] meta size=0x00001A40 crc=0x5E1F02C4</text>
+<text x="570" y="127.25000000000001" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] CRC OK jumping to 0x08008000</text>
+<text x="570" y="141.15" font-size="10.5" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  STUB  ] alive, VTOR=0x08008000</text>
+<rect x="560" y="420" width="400" height="120" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="570" y="450.25" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Task map (child documents)</text>
+<text x="570" y="465.25" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T1  1.14.1  project + memory map</text>
+<text x="570" y="478.85" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T2  1.14.2  clock + polled UART log</text>
+<text x="570" y="492.45000000000005" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T3  1.14.3  CRC image verification</text>
+<text x="570" y="506.05000000000007" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T4  1.14.4  jump to the application</text>
+<text x="570" y="519.6500000000001" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T5  1.14.5  jump-target stub app     T6  1.14.6  provisioning</text>
+<text x="24" y="586" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">The bootloader enables no interrupt: every step above runs with polling only.</text>
+</svg>

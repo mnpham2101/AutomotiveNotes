@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="420" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="419" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - WINDOWS OF 100 MS: ONE SAMPLE IS ENOUGH, NONE IS SILENT</text>
+<rect x="60.0" y="90" width="111.11111111111111" height="60" rx="0" fill="#E5E7EB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="115.55555555555556" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W1</text>
+<rect x="171.11111111111111" y="90" width="111.11111111111111" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="226.66666666666669" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W2</text>
+<rect x="282.22222222222223" y="90" width="111.11111111111109" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="337.77777777777777" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W3</text>
+<rect x="393.3333333333333" y="90" width="111.11111111111114" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="448.8888888888889" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W4</text>
+<rect x="504.44444444444446" y="90" width="111.11111111111109" height="60" rx="0" fill="#FEE2E2" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="560.0" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W5</text>
+<rect x="615.5555555555555" y="90" width="111.11111111111109" height="60" rx="0" fill="#FEE2E2" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="671.1111111111111" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W6</text>
+<rect x="726.6666666666666" y="90" width="111.1111111111112" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="782.2222222222222" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W7</text>
+<rect x="837.7777777777778" y="90" width="111.11111111111109" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="893.3333333333334" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W8</text>
+<rect x="948.8888888888889" y="90" width="111.11111111111109" height="60" rx="0" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="1004.4444444444445" y="108" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">W9</text>
+<polyline points="93.33333333333334,145 93.33333333333334,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="160.0,145 160.0,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="226.66666666666666,145 226.66666666666666,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="293.33333333333337,145 293.33333333333337,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="360.0,145 360.0,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="426.6666666666667,145 426.6666666666667,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="760.0,145 760.0,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="826.6666666666666,145 826.6666666666666,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="893.3333333333334,145 893.3333333333334,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="960.0,145 960.0,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<polyline points="1026.6666666666665,145 1026.6666666666665,122" fill="none" stroke="#0F766E" stroke-width="2"/>
+<text x="560.0" y="132" font-size="10" font-weight="400" fill="#991B1B" text-anchor="middle">ECHO wire pulled at 350 ms ... reconnected at 590 ms</text>
+<polyline points="60,170 1060,170" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<polyline points="60.0,166 60.0,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="60.0" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">0</text>
+<polyline points="171.11111111111111,166 171.11111111111111,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="171.11111111111111" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">100</text>
+<polyline points="282.22222222222223,166 282.22222222222223,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="282.22222222222223" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">200</text>
+<polyline points="393.3333333333333,166 393.3333333333333,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="393.3333333333333" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">300</text>
+<polyline points="504.44444444444446,166 504.44444444444446,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="504.44444444444446" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">400</text>
+<polyline points="615.5555555555555,166 615.5555555555555,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="615.5555555555555" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">500</text>
+<polyline points="726.6666666666666,166 726.6666666666666,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="726.6666666666666" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">600</text>
+<polyline points="837.7777777777778,166 837.7777777777778,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="837.7777777777778" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">700</text>
+<polyline points="948.8888888888889,166 948.8888888888889,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="948.8888888888889" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">800</text>
+<polyline points="1060.0,166 1060.0,174" fill="none" stroke="#6B7280" stroke-width="1.4"/>
+<text x="1060.0" y="188" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="middle">900</text>
+<text x="1060" y="204" font-size="9.4" font-weight="400" fill="#6B7280" text-anchor="end">ms after wdg_init()</text>
+<rect x="129.0" y="62.8" width="44.1" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="169.11111111111111" y="72" font-size="9.2" font-weight="500" fill="#6B7280" text-anchor="end">skipped</text>
+<rect x="250.5" y="62.8" width="33.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="280.22222222222223" y="72" font-size="9.2" font-weight="500" fill="#0F766E" text-anchor="end">1: ok</text>
+<rect x="361.6" y="62.8" width="33.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="391.3333333333333" y="72" font-size="9.2" font-weight="500" fill="#0F766E" text-anchor="end">2: ok</text>
+<rect x="472.7" y="62.8" width="33.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="502.44444444444446" y="72" font-size="9.2" font-weight="500" fill="#0F766E" text-anchor="end">1: ok</text>
+<rect x="563.2" y="62.8" width="54.4" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="613.5555555555555" y="72" font-size="9.2" font-weight="500" fill="#DC2626" text-anchor="end">0: SILENT</text>
+<rect x="664.0" y="62.8" width="64.7" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="724.6666666666666" y="72" font-size="9.2" font-weight="500" fill="#DC2626" text-anchor="end">0: (silent)</text>
+<rect x="770.0" y="62.8" width="69.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="835.7777777777778" y="72" font-size="9.2" font-weight="500" fill="#059669" text-anchor="end">2: RECOVERED</text>
+<rect x="917.1" y="62.8" width="33.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="946.8888888888889" y="72" font-size="9.2" font-weight="500" fill="#0F766E" text-anchor="end">1: ok</text>
+<rect x="1028.2" y="62.8" width="33.8" height="13.2" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1058.0" y="72" font-size="9.2" font-weight="500" fill="#0F766E" text-anchor="end">2: ok</text>
+<text x="60" y="222" font-size="10" font-weight="400" fill="#374151" text-anchor="start">The last sample (330 ms) still counts for W4, so the stop is judged at the end of W5 (500 ms): 150 ms later, between one and two windows.</text>
+<rect x="60" y="250" width="300" height="140" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="70" y="284.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">TIM3_IRQHandler</text>
+<text x="70" y="299.05" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">SR = ~UIF; s_ticks++</text>
+<text x="70" y="312.45" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">for each channel:</text>
+<text x="70" y="325.84999999999997" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  n = chan_take_alive(ch)</text>
+<text x="70" y="339.24999999999994" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  first window: skip</text>
+<text x="70" y="352.6499999999999" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  n == 0 &amp;&amp; !silent: hold safe</text>
+<text x="70" y="366.0499999999999" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  n  &gt; 0 &amp;&amp;  silent: release</text>
+<rect x="390" y="250" width="330" height="140" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="400" y="284.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Main loop: wdg_poll()</text>
+<text x="400" y="299.05" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start">silent    = atomic_take(&amp;s_went_silent)</text>
+<text x="400" y="312.45" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start">recovered = atomic_take(&amp;s_recovered)</text>
+<text x="400" y="325.84999999999997" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start">log one line per bit set</text>
+<text x="400" y="339.24999999999994" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start"></text>
+<text x="400" y="352.6499999999999" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start">the ISR only sets bits;</text>
+<text x="400" y="366.0499999999999" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start">formatting stays in the main loop</text>
+<rect x="750" y="250" width="310" height="140" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="760" y="290.75" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">TIM3 set-up</text>
+<text x="760" y="305.75" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">PSC 15999: 1 kHz</text>
+<text x="760" y="319.15" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">ARR window - 1</text>
+<text x="760" y="332.54999999999995" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">UG, then SR = 0 (no false first IRQ)</text>
+<text x="760" y="345.94999999999993" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">UIE, NVIC prio 5, CEN</text>
+<text x="760" y="359.3499999999999" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">DBG_TIM3_STOP: pauses at breakpoints</text>
+</svg>

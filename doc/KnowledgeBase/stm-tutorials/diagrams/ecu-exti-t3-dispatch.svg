@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" width="1100" height="420" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="420" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="419" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 3 - THE EXTI9_5 DISPATCHER</text>
+<rect x="30" y="80" width="220" height="120" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="140.0" y="124.15" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">EXTI lines 5-9</text>
+<text x="140.0" y="139.15" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">PR &amp; IMR &amp; 0x3E0</text>
+<text x="140.0" y="152.55" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">= pending, unmasked</text>
+<text x="140.0" y="165.95000000000002" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">lines of this vector</text>
+<rect x="300" y="70" width="330" height="150" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="310" y="115.75" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">EXTI9_5_IRQHandler  (prio 4)</text>
+<text x="310" y="130.75" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">pending = PR &amp; IMR &amp; 0x3E0</text>
+<text x="310" y="144.15" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">PR = pending   (clear first)</text>
+<text x="310" y="157.55" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">for line 5..9:</text>
+<text x="310" y="170.95000000000002" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  pending and handler set?</text>
+<text x="310" y="184.35000000000002" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">    s_handler_9_5[line - 5]()</text>
+<polyline points="250,140 298,140" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="690" y="60" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="810.0" y="78.75" font-size="10.5" font-weight="600" fill="#111827" text-anchor="middle">5  -</text>
+<rect x="690" y="94" width="240" height="30" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="810.0" y="112.75" font-size="10.5" font-weight="600" fill="#312E81" text-anchor="middle">6  mag_drdy  (1.21)</text>
+<rect x="690" y="128" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="810.0" y="146.75" font-size="10.5" font-weight="600" fill="#111827" text-anchor="middle">7  -</text>
+<rect x="690" y="162" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="810.0" y="180.75" font-size="10.5" font-weight="600" fill="#111827" text-anchor="middle">8  -</text>
+<rect x="690" y="196" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="810.0" y="214.75" font-size="10.5" font-weight="600" fill="#111827" text-anchor="middle">9  -</text>
+<text x="690" y="50" font-size="10.5" font-weight="600" fill="#312E81" text-anchor="start">s_handler_9_5[5]</text>
+<polyline points="630,145 688,109" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="960" y="90" width="110" height="70" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="1015.0" y="122.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">exti_attach</text>
+<text x="1015.0" y="137.65" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="middle">(6, mag_drdy)</text>
+<polyline points="958,112 932,100" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="30" y="260" width="330" height="140" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="40" y="314.15" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Why clear before calling</text>
+<text x="40" y="329.15" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">an edge during a handler sets PR again</text>
+<text x="40" y="342.54999999999995" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">the vector re-enters after this pass</text>
+<text x="40" y="355.94999999999993" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">clearing afterwards would erase it</text>
+<rect x="385" y="260" width="330" height="140" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="395" y="314.15" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Why a table</text>
+<text x="395" y="329.15" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">exti.c owns the vector, modules own lines</text>
+<text x="395" y="342.54999999999995" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">dependency: mag.c -&gt; exti.c, never back</text>
+<text x="395" y="355.94999999999993" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">null slot: cleared and ignored</text>
+<rect x="740" y="260" width="330" height="140" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="750" y="307.45" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">Temporary test (this Task)</text>
+<text x="750" y="322.45" font-size="10" font-weight="400" fill="#047857" text-anchor="start">PC6 input, pull-up</text>
+<text x="750" y="335.84999999999997" font-size="10" font-weight="400" fill="#047857" text-anchor="start">exti_attach(6, pc6_edge)</text>
+<text x="750" y="349.24999999999994" font-size="10" font-weight="400" fill="#047857" text-anchor="start">exti_route(PORT_C, 6, FALLING)</text>
+<text x="750" y="362.6499999999999" font-size="10" font-weight="400" fill="#047857" text-anchor="start">wire to GND: several edges per touch</text>
+</svg>

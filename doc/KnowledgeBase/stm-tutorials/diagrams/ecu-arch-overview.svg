@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="600" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="599" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● 1.17 - DATA PATH ARCHITECTURE: ISRS MOVE DATA, THE MAIN LOOP THINKS</text>
+<text x="30" y="62" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start" letter-spacing=".05em">SENSORS</text>
+<text x="215" y="62" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start" letter-spacing=".05em">SENSOR ISRs  (prio 2-4)</text>
+<text x="490" y="62" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start" letter-spacing=".05em">CHANNELS  g_chan[]</text>
+<text x="690" y="62" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start" letter-spacing=".05em">MAIN LOOP  (thread)</text>
+<text x="915" y="62" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start" letter-spacing=".05em">OUTPUTS</text>
+<rect x="30" y="75" width="160" height="90" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="110.0" y="111.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">MPU-6500</text>
+<text x="110.0" y="126.05" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">SPI1 PB3/4/5, CS PB0</text>
+<text x="110.0" y="139.25" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">INT -&gt; PB1</text>
+<rect x="30" y="195" width="160" height="90" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="110.0" y="231.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">HC-SR04</text>
+<text x="110.0" y="246.05" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">TRIG PA1 (TIM2 CH2)</text>
+<text x="110.0" y="259.25" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">ECHO PA15 (TIM2 CH1)</text>
+<rect x="30" y="315" width="160" height="90" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="110.0" y="351.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">HMC5883L</text>
+<text x="110.0" y="366.05" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">I2C3 PA8 / PC9</text>
+<text x="110.0" y="379.25" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">DRDY -&gt; PC6</text>
+<rect x="215" y="75" width="245" height="90" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="337.5" y="111.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">prio 3  EXTI1 -&gt; DMA2 S0/S3</text>
+<text x="337.5" y="126.05" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">INT starts 15-byte SPI burst</text>
+<text x="337.5" y="139.25" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">DMA TC: copy 6 bytes</text>
+<rect x="215" y="195" width="245" height="90" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="337.5" y="231.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">prio 2  TIM2 capture</text>
+<text x="337.5" y="246.05" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">both edges on CH1</text>
+<text x="337.5" y="259.25" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">falling edge: width in us</text>
+<rect x="215" y="315" width="245" height="90" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="337.5" y="351.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">prio 4  EXTI9_5 -&gt; I2C3 -&gt; DMA1 S2</text>
+<text x="337.5" y="366.05" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">DRDY starts the read</text>
+<text x="337.5" y="379.25" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">DMA TC: copy 6 bytes</text>
+<polyline points="190,120 213,120" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<polyline points="190,240 213,240" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<polyline points="190,360 213,360" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<rect x="490" y="75" width="165" height="90" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="572.5" y="104.45" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">g_chan[CH_A]</text>
+<text x="572.5" y="119.45" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">ready  (the token)</text>
+<text x="572.5" y="132.65" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">alive   overrun</text>
+<text x="572.5" y="145.85" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">silent</text>
+<polyline points="460,120 488,120" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="490" y="195" width="165" height="90" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="572.5" y="224.45" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">g_chan[CH_B]</text>
+<text x="572.5" y="239.45" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">ready  (the token)</text>
+<text x="572.5" y="252.64999999999998" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">alive   overrun</text>
+<text x="572.5" y="265.84999999999997" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">silent</text>
+<polyline points="460,240 488,240" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="490" y="315" width="165" height="90" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="572.5" y="344.45" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">g_chan[CH_C]</text>
+<text x="572.5" y="359.45" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">ready  (the token)</text>
+<text x="572.5" y="372.65" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">alive   overrun</text>
+<text x="572.5" y="385.84999999999997" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">silent</text>
+<polyline points="460,360 488,360" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="450.8" y="172.2" width="46.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="474" y="182" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">publish</text>
+<rect x="690" y="75" width="195" height="330" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="787.5" y="170.55" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">while (1)</text>
+<text x="787.5" y="185.55" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">imu_poll()</text>
+<text x="787.5" y="198.95000000000002" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">sonar_poll()</text>
+<text x="787.5" y="212.35000000000002" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">mag_poll()</text>
+<text x="787.5" y="225.75000000000003" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">wdg_poll()</text>
+<text x="787.5" y="239.15000000000003" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle"></text>
+<text x="787.5" y="252.55000000000004" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">each poll:</text>
+<text x="787.5" y="265.95000000000005" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_ready -&gt; copy</text>
+<text x="787.5" y="279.35" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_release</text>
+<text x="787.5" y="292.75" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">convert + threshold</text>
+<text x="787.5" y="306.15" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_output(alarm)</text>
+<text x="787.5" y="319.54999999999995" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_log_due -&gt; log</text>
+<polyline points="655,120 688,120" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="655,240 688,240" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="655,360 688,360" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="657.0" y="172.2" width="30.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="672" y="182" font-size="9.8" font-weight="500" fill="#B45309" text-anchor="middle">take</text>
+<rect x="915" y="75" width="160" height="120" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="925" y="112.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">GPIO outputs</text>
+<text x="925" y="127.85" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start">PD12 LD4  GPIO_A</text>
+<text x="925" y="141.04999999999998" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start">PD13 LD3  GPIO_B</text>
+<text x="925" y="154.24999999999997" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start">PD14 LD5  GPIO_C</text>
+<text x="925" y="167.44999999999996" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start">PD15 LD6  heartbeat</text>
+<rect x="915" y="225" width="160" height="90" rx="6" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="995.0" y="261.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Logger (1.16)</text>
+<text x="995.0" y="276.05" font-size="9.8" font-weight="400" fill="#C7D2FE" text-anchor="middle">2 KB ring</text>
+<text x="995.0" y="289.25" font-size="9.8" font-weight="400" fill="#C7D2FE" text-anchor="middle">DMA1 S6 -&gt; USART2</text>
+<rect x="915" y="345" width="160" height="60" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="995.0" y="372.65" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">PC terminal</text>
+<text x="995.0" y="387.65" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">115200 8N1</text>
+<polyline points="885,135 913,135" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="885,270 913,270" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="995,315 995,343" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<rect x="490" y="450" width="395" height="70" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="687.5" y="482.55" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">prio 5  TIM3 software watchdog, every 100 ms</text>
+<text x="687.5" y="497.55" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">n = chan_take_alive()  (LDREX/STREX);  n == 0 -&gt; hold output safe</text>
+<polyline points="572,448 572,407" fill="none" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-red)"/>
+<rect x="540.6" y="418.2" width="62.9" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="572" y="428" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="middle">take alive</text>
+<polyline points="885,485 1088,485 1088,135 1077,135" fill="none" stroke="#DC2626" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-red)"/>
+<rect x="1036.8" y="460.2" width="46.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="1060" y="470" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="middle">pin low</text>
+<rect x="30" y="440" width="430" height="110" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="40" y="472.45" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Priority ladder (preemption, grouping 3)</text>
+<text x="40" y="487.45" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">2 TIM2 echo: 116 us   3 IMU: 10 ms   4 MAG: 33 ms</text>
+<text x="40" y="500.84999999999997" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">5 TIM3 watchdog: 100 ms   6 UART DMA, B1</text>
+<text x="40" y="514.25" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">15 SysTick   faults above all (1.22)</text>
+<text x="40" y="527.65" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">shortest deadline -&gt; highest priority</text>
+<text x="30" y="580" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">ISRs: register access + copy, no maths, no log.  Main loop: maths, decisions, text.  Watchdog: counts liveness, records events.</text>
+</svg>

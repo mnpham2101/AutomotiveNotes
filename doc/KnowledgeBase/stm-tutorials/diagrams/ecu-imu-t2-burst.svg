@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 480" width="1100" height="480" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="480" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="479" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 2 - ONE BURST: INT EDGE TO PUBLISHED SAMPLE</text>
+<text x="30" y="94" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">INT (PB1)</text>
+<text x="30" y="144" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">EXTI1 ISR</text>
+<text x="30" y="194" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">CS (PB0)</text>
+<text x="30" y="244" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">SCK</text>
+<text x="30" y="294" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">DMA2 S0 ISR</text>
+<text x="30" y="344" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">ready</text>
+<path d="M86.4,100.0 L120.0,100.0 L120.0,80.0 L455.7,80.0 L455.7,100.0 L1060.0,100.0" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+<rect x="125.37142857142857" y="130" width="11.414285714285711" height="20" rx="2" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<path d="M86.4,180.0 L133.4,180.0 L133.4,200.0 L945.9,200.0 L945.9,180.0 L1060.0,180.0" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+<rect x="134.42857142857142" y="230" width="51.71428571428572" height="20" rx="2" fill="#1E3A5F" stroke="#3730A3" stroke-width="1.2"/>
+<text x="160.28571428571428" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">A</text>
+<rect x="188.14285714285714" y="230" width="51.71428571428572" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="214.0" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">1</text>
+<rect x="241.85714285714286" y="230" width="51.714285714285694" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="267.7142857142857" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">2</text>
+<rect x="295.57142857142856" y="230" width="51.71428571428572" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="321.42857142857144" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">3</text>
+<rect x="349.2857142857143" y="230" width="51.71428571428572" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="375.1428571428571" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">4</text>
+<rect x="403.0" y="230" width="51.71428571428572" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="428.8571428571429" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">5</text>
+<rect x="456.7142857142857" y="230" width="51.71428571428572" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="482.57142857142856" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">6</text>
+<rect x="510.42857142857144" y="230" width="51.714285714285666" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="536.2857142857142" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">7</text>
+<rect x="564.1428571428571" y="230" width="51.71428571428578" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="590.0" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">8</text>
+<rect x="617.8571428571429" y="230" width="51.714285714285666" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="643.7142857142858" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">9</text>
+<rect x="671.5714285714286" y="230" width="51.71428571428578" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="697.4285714285714" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">10</text>
+<rect x="725.2857142857143" y="230" width="51.714285714285666" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="751.1428571428571" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">11</text>
+<rect x="779.0" y="230" width="51.714285714285666" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="804.8571428571429" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">12</text>
+<rect x="832.7142857142857" y="230" width="51.71428571428578" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="858.5714285714286" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">13</text>
+<rect x="886.4285714285714" y="230" width="51.714285714285666" height="20" rx="2" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="912.2857142857142" y="244" font-size="8.5" font-weight="400" fill="#FFFFFF" text-anchor="middle">14</text>
+<rect x="939.1428571428571" y="280" width="16.785714285714334" height="20" rx="2" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<path d="M86.4,350.0 L952.6,350.0 L952.6,330.0 L1060.0,330.0" fill="none" stroke="#059669" stroke-width="1.6"/>
+<line x1="120.0" y1="70" x2="120.0" y2="360" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="123.0" y="66" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">0</text>
+<line x1="133.42857142857142" y1="70" x2="133.42857142857142" y2="360" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="136.42857142857142" y="66" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">2 us</text>
+<line x1="455.7142857142857" y1="70" x2="455.7142857142857" y2="360" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="458.7142857142857" y="66" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">50 us</text>
+<line x1="939.1428571428571" y1="70" x2="939.1428571428571" y2="360" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="942.1428571428571" y="66" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">122 us</text>
+<rect x="196.0" y="72.2" width="183.6" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="287.8571428571429" y="82" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">pulse ends - PR1 already latched</text>
+<rect x="312.8" y="212.2" width="447.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="536.2857142857142" y="222" font-size="9.8" font-weight="500" fill="#4338CA" text-anchor="middle">A = address 0xBB, then 14 data bytes: accel 1-6, temp 7-8, gyro 9-14 (8 us each)</text>
+<rect x="30" y="385" width="330" height="80" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="40" y="409.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">EXTI1_IRQHandler</text>
+<text x="40" y="424.45" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">PR = PR1;  busy? miss++ : busy = 1</text>
+<text x="40" y="437.65" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">LIFCR, NDTR = 15, CS low</text>
+<text x="40" y="450.84999999999997" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">S0 EN, S3 EN, CR2 = RX|TXDMAEN</text>
+<rect x="385" y="385" width="330" height="80" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="395" y="409.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">DMA2_Stream0_IRQHandler</text>
+<text x="395" y="424.45" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">LISR snapshot, LIFCR, BSY wait, CS high</text>
+<text x="395" y="437.65" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">CR2 = 0, busy = 0, TEIF0? err++</text>
+<text x="395" y="450.84999999999997" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">alive++, free? copy rx[1..6], publish</text>
+<rect x="740" y="385" width="330" height="80" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="750" y="409.45" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="start">Failure shows as silence</text>
+<text x="750" y="424.45" font-size="9.8" font-weight="400" fill="#B91C1C" text-anchor="start">no TC  -&gt; busy stays 1, every INT = miss</text>
+<text x="750" y="437.65" font-size="9.8" font-weight="400" fill="#B91C1C" text-anchor="start">TEIF0 -&gt; no alive++</text>
+<text x="750" y="450.84999999999997" font-size="9.8" font-weight="400" fill="#B91C1C" text-anchor="start">1.23 watchdog: channel A silent</text>
+</svg>

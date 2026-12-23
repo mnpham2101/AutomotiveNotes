@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="560" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="559" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - METADATA V2 AND THE CONFIGURATION CONTRACT</text>
+<text x="40" y="62" font-size="11" font-weight="600" fill="#312E81" text-anchor="start">Sector 7  @ 0x08060000</text>
+<rect x="40" y="74" width="300" height="30" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="50" y="94" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x00</text>
+<text x="100" y="94" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">magic</text>
+<text x="330" y="94" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">0xB007DA7A</text>
+<rect x="40" y="106" width="300" height="30" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="50" y="126" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x04</text>
+<text x="100" y="126" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">app_size</text>
+<text x="330" y="126" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">image bytes</text>
+<rect x="40" y="138" width="300" height="30" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="50" y="158" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x08</text>
+<text x="100" y="158" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">app_crc</text>
+<text x="330" y="158" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">CRC of image</text>
+<rect x="40" y="170" width="300" height="30" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+<text x="50" y="190" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x0C</text>
+<text x="100" y="190" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">version</text>
+<text x="330" y="190" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">2</text>
+<rect x="40" y="202" width="300" height="30" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+<text x="50" y="222" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x10</text>
+<text x="100" y="222" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">cfg_size</text>
+<text x="330" y="222" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">16 bytes</text>
+<rect x="40" y="234" width="300" height="30" rx="3" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.2"/>
+<text x="50" y="254" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x14</text>
+<text x="100" y="254" font-size="11" font-weight="600" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">cfg_crc</text>
+<text x="330" y="254" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">CRC of cfg[]</text>
+<text x="350" y="166" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="start">v1 fields (1.14) keep their offsets</text>
+<text x="350" y="262" font-size="9.8" font-weight="400" fill="#0F766E" text-anchor="start">v2 header (1.15)</text>
+<rect x="40" y="266" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="283" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x18</text>
+<text x="100" y="283" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">imu_rate_hz</text>
+<text x="330" y="283" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">100</text>
+<rect x="40" y="293" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="310" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x1A</text>
+<text x="100" y="310" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">imu_tilt_limit_cdeg</text>
+<text x="330" y="310" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">1500</text>
+<rect x="40" y="320" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="337" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x1C</text>
+<text x="100" y="337" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">sonar_period_ms</text>
+<text x="330" y="337" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">60</text>
+<rect x="40" y="347" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="364" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x1E</text>
+<text x="100" y="364" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">sonar_limit_mm</text>
+<text x="330" y="364" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">300</text>
+<rect x="40" y="374" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="391" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x20</text>
+<text x="100" y="391" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">mag_rate_hz</text>
+<text x="330" y="391" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">30</text>
+<rect x="40" y="401" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="418" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x22</text>
+<text x="100" y="418" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">mag_ref_deg</text>
+<text x="330" y="418" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">0</text>
+<rect x="40" y="428" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="445" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x24</text>
+<text x="100" y="445" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">mag_window_deg</text>
+<text x="330" y="445" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">45</text>
+<rect x="40" y="455" width="300" height="26" rx="3" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/>
+<text x="50" y="472" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x26</text>
+<text x="100" y="472" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">wdg_window_ms</text>
+<text x="330" y="472" font-size="10" font-weight="400" fill="#4B5563" text-anchor="end">100</text>
+<text x="350" y="478" font-size="9.8" font-weight="400" fill="#B45309" text-anchor="start">cfg[]  ecu_cfg_t, 8 x uint16_t</text>
+<rect x="560" y="70" width="410" height="104" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="765.0" y="106.15" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Bootloader  (boot_meta.h)</text>
+<text x="765.0" y="121.15" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">knows the header only</text>
+<text x="765.0" y="134.55" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">treats cfg[] as cfg_size bytes of opaque words</text>
+<text x="765.0" y="147.95000000000002" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">never changes when the configuration grows</text>
+<rect x="560" y="196" width="410" height="104" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="765.0" y="232.15" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Application  (boot_meta.h + ecu_cfg.h)</text>
+<text x="765.0" y="247.15" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">typed view: const ecu_cfg_t *cfg = ecu_cfg();</text>
+<text x="765.0" y="260.55" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">null when version != 2 or cfg_size too short</text>
+<text x="765.0" y="273.95" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">fields are only ever appended</text>
+<rect x="560" y="322" width="410" height="104" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="765.0" y="358.15" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">Host  (make_meta.py + ecu_cfg.json)</text>
+<text x="765.0" y="373.15" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">CFG_FIELDS mirrors ecu_cfg_t, same order</text>
+<text x="765.0" y="386.54999999999995" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">packs "&lt;8H" little-endian, checks ranges</text>
+<text x="765.0" y="399.94999999999993" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">computes cfg_crc with the STM32 CRC</text>
+<polyline points="342,150 558,122" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<polyline points="342,330 558,248" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="558,374 342,400" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<text x="24" y="536" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">Two headers form the contract shared by both projects: flash_layout.h (where) and boot_meta.h (what). ecu_cfg.h belongs to the application.</text>
+</svg>

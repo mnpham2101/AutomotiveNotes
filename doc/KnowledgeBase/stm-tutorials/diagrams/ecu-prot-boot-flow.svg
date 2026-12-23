@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" width="1000" height="640" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="640" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="639" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● BOOTLOADER 1.1 FLOW - WHAT 1.15 ADDS</text>
+<rect x="100.0" y="56" width="300" height="50" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="250.0" y="78.45" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">Reset, clock, polled UART log</text>
+<text x="250.0" y="93.45" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="middle">1.14 Tasks 1-2, banner 1.1</text>
+<rect x="38.0" y="68" width="50" height="22" rx="11" fill="#9CA3AF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="63.0" y="83" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1.14</text>
+<polyline points="250,106 250,120" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="100.0" y="122" width="300" height="50" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="144.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">boot_ob_report()</text>
+<text x="250.0" y="159.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">read FLASH_OPTCR: RDP level, WRP 0-1</text>
+<rect x="38.0" y="134" width="50" height="22" rx="11" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="63.0" y="149" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T4</text>
+<polyline points="250,172 250,186" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="188" width="300" height="50" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="210.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">magic, version == 2</text>
+<text x="250.0" y="225.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">v1 metadata reads version 0xFFFFFFFF</text>
+<rect x="38.0" y="200" width="50" height="22" rx="11" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="63.0" y="215" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T2</text>
+<polyline points="250,238 250,252" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="254" width="300" height="50" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="276.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">app_size, cfg_size</text>
+<text x="250.0" y="291.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">non-zero, within limits, multiple of 4</text>
+<rect x="38.0" y="266" width="50" height="22" rx="11" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="63.0" y="281" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T2</text>
+<polyline points="250,304 250,318" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="320" width="300" height="50" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="250.0" y="342.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">CRC over cfg[]</text>
+<text x="250.0" y="357.45" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">cfg_size / 4 words == cfg_crc ?</text>
+<rect x="38.0" y="332" width="50" height="22" rx="11" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="63.0" y="347" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">T2</text>
+<polyline points="250,370 250,384" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="386" width="300" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="250.0" y="408.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">CRC over the image</text>
+<text x="250.0" y="423.45" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="middle">app_size / 4 words == app_crc ?</text>
+<rect x="38.0" y="398" width="50" height="22" rx="11" fill="#9CA3AF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="63.0" y="413" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1.14</text>
+<polyline points="250,436 250,450" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="100.0" y="452" width="300" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="250.0" y="474.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">boot_jump_to_app()</text>
+<text x="250.0" y="489.45" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="middle">unchanged from 1.14 Task 4</text>
+<rect x="38.0" y="464" width="50" height="22" rx="11" fill="#9CA3AF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="63.0" y="479" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1.14</text>
+<rect x="100.0" y="518" width="300" height="46" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="250.0" y="538.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Application  @ 0x08008000</text>
+<text x="250.0" y="553.45" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">reads its configuration through ecu_cfg()</text>
+<polyline points="250,502 250,516" fill="none" stroke="#059669" stroke-width="1.4" marker-end="url(#a-green)"/>
+<rect x="560" y="330" width="300" height="84" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="710.0" y="355.85" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="middle">Stay resident</text>
+<text x="710.0" y="370.85" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">log the reason over UART</text>
+<text x="710.0" y="384.45000000000005" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">blink LD5 (red)</text>
+<text x="710.0" y="398.05000000000007" font-size="10.2" font-weight="400" fill="#B91C1C" text-anchor="middle">application never runs</text>
+<polyline points="400.0,213 520,213 520,350 558,350" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="404.0" y="198.2" width="123.2" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="408.0" y="208" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">NO_META / BAD_VERSION</text>
+<polyline points="400.0,279 528,279 528,364 558,364" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="404.0" y="264.2" width="134.2" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="408.0" y="274" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">BAD_SIZE / BAD_CFG_SIZE</text>
+<polyline points="400.0,345 536,345 536,378 558,378" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="404.0" y="330.2" width="68.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="408.0" y="340" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">BAD_CFG_CRC</text>
+<polyline points="400.0,411 544,411 544,392 558,392" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="404.0" y="396.2" width="46.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="408.0" y="406" font-size="9.8" font-weight="500" fill="#DC2626" text-anchor="start">BAD_CRC</text>
+<rect x="404.0" y="132.2" width="145.2" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="408.0" y="142" font-size="9.8" font-weight="500" fill="#6B7280" text-anchor="start">report only: never blocks</text>
+<rect x="560" y="56" width="420" height="128" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="570" y="90.25" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">UART evidence (115200 8N1)</text>
+<text x="570" y="105.25" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] ecu-bootloader 1.1  SYSCLK=HSI 16MHz</text>
+<text x="570" y="118.85" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] OPTCR=0x0FFCAAED RDP=L0 WRP sectors 0-1 ON</text>
+<text x="570" y="132.45" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] meta size=0x00001A9C crc=0x3B9F20D7</text>
+<text x="570" y="146.04999999999998" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] CFG OK size=0x00000010 crc=0xAACC8A0A</text>
+<text x="570" y="159.64999999999998" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  BOOT  ] CRC OK jumping to 0x08008000</text>
+<rect x="560" y="450" width="420" height="132" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="570" y="479.45" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Task map (child documents)</text>
+<text x="570" y="494.45" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T1  1.15.1  metadata v2 + configuration contract</text>
+<text x="570" y="508.05" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T2  1.15.2  bootloader configuration check</text>
+<text x="570" y="521.65" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T3  1.15.3  host tooling v2 (make_meta.py)</text>
+<text x="570" y="535.25" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T4  1.15.4  option-byte report</text>
+<text x="570" y="548.85" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T5  1.15.5  write-protect the bootloader</text>
+<text x="570" y="562.45" font-size="10.2" font-weight="400" fill="#92400E" text-anchor="start">T6  1.15.6  readout protection (final provisioning)</text>
+<text x="24" y="620" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">Orange tags: new in 1.15. Grey tags: unchanged from 1.14. The configuration is checked before the image because it is cheaper.</text>
+</svg>

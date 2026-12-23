@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="470" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="469" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 4 - HAND OVER THE CORE TO THE APPLICATION</text>
+<rect x="24" y="64" width="250" height="140" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="34" y="105.25" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Application vector table</text>
+<text x="34" y="120.25" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x08008000 + 0x00   initial SP</text>
+<text x="34" y="133.45" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">      e.g. 0x20020000</text>
+<text x="34" y="146.64999999999998" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x08008000 + 0x04   Reset_Handler</text>
+<text x="34" y="159.84999999999997" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">      e.g. 0x080081C5  (bit 0 = Thumb)</text>
+<text x="34" y="173.04999999999995" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0x08008000 + 0x08.. NMI, HardFault, ...</text>
+<rect x="330" y="64" width="380" height="50" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="340" y="86.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">1  validate the two words</text>
+<text x="340" y="101.65" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="start">SP inside SRAM, 8-byte aligned; PC odd, inside app region</text>
+<polyline points="520,114 520,122" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="330" y="122" width="380" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="340" y="144.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">2  flush and de-init</text>
+<text x="340" y="159.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="start">wait TC; reset USART2, GPIOA/D, CRC via RCC; clocks off</text>
+<polyline points="520,172 520,180" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="330" y="180" width="380" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="340" y="202.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">3  silence the core</text>
+<text x="340" y="217.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="start">__disable_irq; SysTick off; NVIC ICER/ICPR = all ones</text>
+<polyline points="520,230 520,238" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="330" y="238" width="380" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="340" y="260.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">4  relocate the vector table</text>
+<text x="340" y="275.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="start">SCB-&gt;VTOR = 0x08008000; __DSB(); __ISB()</text>
+<polyline points="520,288 520,296" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="330" y="296" width="380" height="50" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="340" y="318.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">5  restore PRIMASK</text>
+<text x="340" y="333.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="start">__enable_irq(): reset-like state, no IRQ enabled</text>
+<polyline points="520,346 520,354" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="330" y="354" width="380" height="50" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="340" y="376.65" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="start">6  MSR MSP, sp ;  BX pc</text>
+<text x="340" y="391.65" font-size="9.8" font-weight="400" fill="#B91C1C" text-anchor="start">one inline-asm block: no C code runs on the new stack</text>
+<polyline points="274,110 328,88" fill="none" stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+<polyline points="274,130 300,130 300,380 328,380" fill="none" stroke="#B45309" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-amber)"/>
+<rect x="279.5" y="242.2" width="40.9" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="300" y="252" font-size="9.8" font-weight="500" fill="#B45309" text-anchor="middle">SP, PC</text>
+<rect x="750" y="64" width="230" height="150" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="760" y="109.75" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">Core state after step 6</text>
+<text x="760" y="124.75" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">MSP   = app initial SP</text>
+<text x="760" y="138.15" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">VTOR  = 0x08008000</text>
+<text x="760" y="151.55" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">PC    = app Reset_Handler</text>
+<text x="760" y="164.95000000000002" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">CONTROL = 0 (MSP, privileged)</text>
+<text x="760" y="178.35000000000002" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">PRIMASK = 0, no IRQ enabled</text>
+<rect x="750" y="236" width="230" height="150" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="760" y="275.65" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Why inline asm for step 6?</text>
+<text x="760" y="290.65" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">After MSP changes, any C code</text>
+<text x="760" y="303.84999999999997" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">that reads a local variable</text>
+<text x="760" y="317.04999999999995" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">from the stack reads the wrong</text>
+<text x="760" y="330.24999999999994" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">address. Loading MSP and</text>
+<text x="760" y="343.44999999999993" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">branching in one asm block</text>
+<text x="760" y="356.6499999999999" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">avoids that window.</text>
+<text x="24" y="450" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">If step 1 fails, boot_jump_to_app() returns and the bootloader stays resident - nothing has been de-initialised yet.</text>
+</svg>

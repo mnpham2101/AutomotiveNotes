@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+  <text x="500" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#1f4e79">Default startup sequence: STM32F411 Discovery (GCC / ST startup file)</text>
+
+  <!-- ===== Hardware reset ===== -->
+  <rect x="30" y="48" width="940" height="70" fill="#f3f4f6" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="46" y="68" font-size="12.5" font-weight="700" fill="#111827">Hardware reset: no software has run yet (Thread mode, privileged, MSP active)</text>
+  <text x="46" y="88" font-size="12" fill="#374151"><tspan font-family="Consolas, monospace">MSP ← word at 0x0000_0000</tspan> (Initial SP = _estack)      <tspan font-family="Consolas, monospace">PC ← word at 0x0000_0004</tspan> (reset vector = Reset_Handler)</text>
+  <text x="46" y="106" font-size="11.5" fill="#6b7280">BOOT0 = 0 aliases Main Flash (0x0800_0000) at 0x0000_0000. Source: RM0383 §2.4, Arm DUI0553 §2.1.3 and §2.3.4.</text>
+
+  <!-- entry arrow -->
+  <line x1="315" y1="118" x2="315" y2="140" stroke="#111827" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="326" y="133" font-size="11" font-style="italic" fill="#374151">image entry point</text>
+
+  <!-- ===== Left box: startup code ===== -->
+  <rect x="30" y="140" width="570" height="460" fill="#a9cbe8" stroke="#3d6a99" stroke-width="1.5"/>
+  <text x="46" y="162" font-size="14" font-weight="700" fill="#111827">Startup file: startup_stm32f411xe.s  (Reset_Handler)</text>
+
+  <!-- S1 -->
+  <rect x="46" y="176" width="538" height="60" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="196" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">1  ldr sp, =_estack</tspan></text>
+  <text x="58" y="213" font-size="11.5" fill="#ffffff">Set the stack pointer to the top of RAM (a linker-script symbol)</text>
+  <text x="58" y="229" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: __rt_entry (stack and heap setup)</text>
+  <line x1="315" y1="236" x2="315" y2="246" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- S2 -->
+  <rect x="46" y="246" width="538" height="60" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="266" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">2  bl SystemInit</tspan></text>
+  <text x="58" y="283" font-size="11.5" fill="#ffffff">CMSIS C function: enable the FPU (SCB-&gt;CPACR), set SCB-&gt;VTOR</text>
+  <text x="58" y="299" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: the same SystemInit call, made before __main</text>
+  <line x1="315" y1="306" x2="315" y2="316" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- S3 -->
+  <rect x="46" y="316" width="538" height="60" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="336" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">3  copy .data, zero .bss</tspan>  (two assembly loops)</text>
+  <text x="58" y="353" font-size="11.5" fill="#ffffff"><tspan font-family="Consolas, monospace">_sidata</tspan> (flash) → <tspan font-family="Consolas, monospace">_sdata.._edata</tspan> (RAM);  zero <tspan font-family="Consolas, monospace">_sbss.._ebss</tspan></text>
+  <text x="58" y="369" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: __scatterload (driven by the region table)</text>
+  <line x1="315" y1="376" x2="315" y2="386" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- S4 -->
+  <rect x="46" y="386" width="538" height="60" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="406" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">4  bl __libc_init_array</tspan></text>
+  <text x="58" y="423" font-size="11.5" fill="#ffffff">Calls the .preinit_array and .init_array entries (C++ constructors)</text>
+  <text x="58" y="439" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: __rt_entry → __rt_lib_init</text>
+  <line x1="315" y1="446" x2="315" y2="456" stroke="#111827" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- S5 -->
+  <rect x="46" y="456" width="538" height="44" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="476" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">5  bl main</tspan></text>
+  <text x="58" y="492" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: __rt_entry branches to main()</text>
+  <line x1="315" y1="500" x2="315" y2="520" stroke="#111827" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+
+  <!-- S6 -->
+  <rect x="46" y="520" width="538" height="60" fill="#2a78c9" stroke="#1f4e79" stroke-width="1.2"/>
+  <text x="58" y="540" font-size="12.5" font-weight="700" fill="#ffffff"><tspan font-family="Consolas, monospace">6  bx lr</tspan>  (reached only if main() returns)</text>
+  <text x="58" y="557" font-size="11.5" fill="#ffffff">LR holds this instruction's own address, so the CPU spins here</text>
+  <text x="58" y="573" font-size="10.5" font-style="italic" fill="#d6e8fa">Arm Compiler: exit() and the library shutdown</text>
+
+  <!-- ===== Right box: user code ===== -->
+  <rect x="640" y="140" width="330" height="460" fill="#a9cbe8" stroke="#3d6a99" stroke-width="1.5"/>
+  <text x="656" y="162" font-size="14" font-weight="700" fill="#111827">User code</text>
+  <text x="656" y="196" font-size="11.5" font-weight="700" fill="#1f4e79">What you write</text>
+  <text x="656" y="213" font-size="11.5" fill="#1f2937">main(), your drivers, and ISR bodies.</text>
+  <text x="656" y="238" font-size="11.5" fill="#1f2937">An ISR such as <tspan font-family="Consolas, monospace">SysTick_Handler</tspan></text>
+  <text x="656" y="254" font-size="11.5" fill="#1f2937">replaces the weak alias to <tspan font-family="Consolas, monospace">Default_Handler</tspan></text>
+  <text x="656" y="270" font-size="11.5" fill="#1f2937">in the vector table.</text>
+
+  <rect x="665" y="452" width="280" height="52" fill="#6f9a1a" stroke="#4d6f0f" stroke-width="1.2"/>
+  <text x="679" y="474" font-size="14" font-weight="700" fill="#ffffff" font-family="Consolas, monospace">main()</text>
+  <text x="679" y="493" font-size="11.5" fill="#ffffff">your application entry point</text>
+
+  <!-- call arrow -->
+  <line x1="584" y1="478" x2="665" y2="478" stroke="#111827" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="624" y="471" text-anchor="middle" font-size="10.5" fill="#111827">call</text>
+  <!-- return path -->
+  <polyline points="805,504 805,550 584,550" fill="none" stroke="#111827" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="700" y="543" text-anchor="middle" font-size="10.5" fill="#111827">return (normally never)</text>
+
+  <!-- ===== Arm Compiler strip ===== -->
+  <rect x="30" y="616" width="940" height="70" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="46" y="636" font-size="12" font-weight="700" fill="#111827">Same sequence with Arm Compiler (Keil MDK variant of startup_stm32f411xe.s)</text>
+  <text x="46" y="656" font-size="12" font-family="Consolas, monospace" fill="#1f4e79">Reset_Handler → SystemInit → __main → __scatterload → __rt_entry → main() → exit()</text>
+  <text x="46" y="675" font-size="11" fill="#6b7280">__scatterload does step 3. __rt_entry sets up the stack and heap and initializes the library (steps 1 and 4), then calls main().</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="1000" height="440" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="440" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="439" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 2 - USART2 TRANSMIT THROUGH DMA1 STREAM 6</text>
+<rect x="30" y="80" width="190" height="90" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="125.0" y="115.85" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">Memory (SRAM / flash)</text>
+<text x="125.0" y="130.85" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">M0AR = buffer</text>
+<text x="125.0" y="144.25" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">NDTR = length</text>
+<rect x="300" y="70" width="250" height="110" rx="6" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="425.0" y="109.15" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">DMA1 Stream 6, channel 4</text>
+<text x="425.0" y="124.15" font-size="10" font-weight="400" fill="#C7D2FE" text-anchor="middle">CHSEL=4  MINC=1  DIR=01</text>
+<text x="425.0" y="137.55" font-size="10" font-weight="400" fill="#C7D2FE" text-anchor="middle">direct mode (FCR = 0), bytes</text>
+<text x="425.0" y="150.95000000000002" font-size="10" font-weight="400" fill="#C7D2FE" text-anchor="middle">TCIE=1, priority 6</text>
+<rect x="630" y="80" width="160" height="90" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="710.0" y="115.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">USART2_DR</text>
+<text x="710.0" y="130.85" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">PAR = &amp;USART2-&gt;DR</text>
+<text x="710.0" y="144.25" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">fixed address</text>
+<rect x="840" y="80" width="130" height="90" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="905.0" y="115.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">PA2</text>
+<text x="905.0" y="130.85" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">AF7 USART2_TX</text>
+<text x="905.0" y="144.25" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">115108 baud</text>
+<polyline points="220,125 298,125" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<polyline points="550,125 628,125" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<polyline points="790,125 838,125" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<polyline points="710,172 710,205 425,205 425,182" fill="none" stroke="#1E3A5F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-navy)"/>
+<rect x="484.4" y="190.2" width="167.2" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="568" y="200" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">TXE -&gt; DMA request (CR3.DMAT)</text>
+<rect x="30" y="240" width="300" height="150" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="40" y="285.75" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">uart_dma_start(buf, len)</text>
+<text x="40" y="300.75" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">1  HIFCR: clear stream 6 flags</text>
+<text x="40" y="314.15" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">2  M0AR = buf, NDTR = len</text>
+<text x="40" y="327.54999999999995" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">3  SR = ~TC   (rc_w0)</text>
+<text x="40" y="340.94999999999993" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">4  __DMB()</text>
+<text x="40" y="354.3499999999999" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">5  CR |= EN</text>
+<rect x="360" y="240" width="290" height="150" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="370" y="292.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">DMA1_Stream6_IRQHandler</text>
+<text x="370" y="307.45" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start">TCIF6?  clear CTCIF6</text>
+<text x="370" y="320.84999999999997" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start">EN already 0 (normal mode)</text>
+<text x="370" y="334.24999999999994" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start">call uart_dma_on_done()</text>
+<text x="370" y="347.6499999999999" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start">-&gt; logger chains next chunk (Task 3)</text>
+<rect x="680" y="240" width="290" height="150" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="690" y="285.75" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="start">Fault path (1.22)</text>
+<text x="690" y="300.75" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">uart_dma_abort(): EN = 0, wait,</text>
+<text x="690" y="314.15" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">  clear DMAT</text>
+<text x="690" y="327.54999999999995" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">uart_poll_write(): TXE loop,</text>
+<text x="690" y="340.94999999999993" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">  wait TC at the end</text>
+<text x="690" y="354.3499999999999" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">never used in normal operation</text>
+<text x="30" y="420" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">RM0383: Table 27 picks stream + channel; 19.3.13 gives the TX order; 9.3.17 the stream rules; 19.3.4 BRR = 139.</text>
+</svg>

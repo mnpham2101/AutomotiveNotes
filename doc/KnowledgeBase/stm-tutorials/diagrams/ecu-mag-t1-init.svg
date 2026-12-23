@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" width="1100" height="460" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="460" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="459" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - I2C3 SET-UP, POLLED ID READ AND CONFIGURATION WRITE</text>
+<rect x="30" y="60" width="340" height="170" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="40" y="109.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">i2c3_init()</text>
+<text x="40" y="124.05" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">PA8, PC9: open-drain first, then AF4</text>
+<text x="40" y="137.45" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">SWRST pulse; timing written while PE = 0</text>
+<text x="40" y="150.85" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">FREQ  = 16   (PCLK1 in MHz)</text>
+<text x="40" y="164.25" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">CCR   = 80   (80 x 62.5 ns = 5 us high, 5 us low)</text>
+<text x="40" y="177.65" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">TRISE = 17   (1000 ns / 62.5 ns + 1)</text>
+<text x="40" y="191.05" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="start">PE    = 1</text>
+<rect x="30" y="250" width="340" height="100" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="40" y="284.15" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">wait_sr1(flag)</text>
+<text x="40" y="299.15" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">0 when the flag is set</text>
+<text x="40" y="312.54999999999995" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">AF (no ACK) or 10 ms: clear AF (rc_w0),</text>
+<text x="40" y="325.94999999999993" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">request STOP, return -1</text>
+<rect x="30" y="370" width="340" height="70" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="40" y="395.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Start-up only</text>
+<text x="40" y="410.85" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">nothing else runs yet: polling is fine,</text>
+<text x="40" y="424.25" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">but no loop may wait forever</text>
+<text x="400" y="72" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">1  Pointer write   hmc_write(0x0A, -, 0)</text>
+<rect x="400" y="82" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="414.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">S</text>
+<rect x="430" y="82" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="459.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x3C</text>
+<rect x="490" y="82" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="504.0" y="101.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="520" y="82" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="549.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x0A</text>
+<rect x="580" y="82" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="594.0" y="101.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="610" y="82" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="624.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">P</text>
+<text x="414.0" y="126" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">SB</text>
+<text x="504.0" y="126" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">ADDR</text>
+<text x="594.0" y="126" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="middle">BTF</text>
+<text x="700" y="72" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">2  Single-byte read   start_addr(0x3D)</text>
+<rect x="700" y="82" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="714.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">S</text>
+<rect x="730" y="82" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="759.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x3D</text>
+<rect x="790" y="82" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="804.0" y="101.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="820" y="82" width="58" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="849.0" y="101.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">'H'</text>
+<rect x="880" y="82" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="894.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">N</text>
+<rect x="910" y="82" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="924.0" y="101.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">P</text>
+<text x="700" y="126" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">ADDR set: ACK = 0, read SR2, set STOP</text>
+<text x="700" y="140" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">(RM0383 18.3.3: NACK during EV6, STOP after)</text>
+<text x="700" y="154" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">RXNE: read DR -&gt; id[i]</text>
+<text x="400" y="150" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="start">repeated for registers 10, 11, 12</text>
+<text x="400" y="192" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">3  Configuration   hmc_write(0x00, setup, 3)  -  the pointer auto-increments</text>
+<rect x="400" y="202" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="414.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">S</text>
+<rect x="430" y="202" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="459.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x3C</text>
+<rect x="490" y="202" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="504.0" y="221.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="520" y="202" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="549.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x00</text>
+<rect x="580" y="202" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="594.0" y="221.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="610" y="202" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="639.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x74</text>
+<rect x="670" y="202" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="684.0" y="221.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="700" y="202" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="729.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x20</text>
+<rect x="760" y="202" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="774.0" y="221.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="790" y="202" width="58" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="819.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0x00</text>
+<rect x="850" y="202" width="28" height="30" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="864.0" y="221.0" font-size="10.5" font-weight="400" fill="#065F46" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">A</text>
+<rect x="880" y="202" width="28" height="30" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="894.0" y="221.0" font-size="10.5" font-weight="400" fill="#FFFFFF" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">P</text>
+<text x="639.0" y="248" font-size="9.8" font-weight="600" fill="#1E3A5F" text-anchor="middle">CRA</text>
+<text x="729.0" y="248" font-size="9.8" font-weight="600" fill="#1E3A5F" text-anchor="middle">CRB</text>
+<text x="819.0" y="248" font-size="9.8" font-weight="600" fill="#1E3A5F" text-anchor="middle">Mode</text>
+<text x="400" y="268" font-size="9.8" font-weight="400" fill="#6B7280" text-anchor="start">CRA 0x74 = 0 | MA 11 (8 averaged) | DO 101 (30 Hz) | MS 00 (normal)     CRB 0x20 = 1090 LSB/Ga     Mode 0x00 = continuous</text>
+<rect x="400" y="290" width="14" height="12" rx="2" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="420" y="300" font-size="10" font-weight="400" fill="#374151" text-anchor="start">controller (STM32) drives SDA</text>
+<rect x="610" y="290" width="14" height="12" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="630" y="300" font-size="10" font-weight="400" fill="#374151" text-anchor="start">sensor drives SDA</text>
+<rect x="400" y="320" width="670" height="120" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="410" y="357.45" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="start">Outcome (one CH_C INIT line)</text>
+<text x="410" y="372.45" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">id = 'H','4','3'      CH_C INIT    HMC5883L id=H43 rate=30Hz</text>
+<text x="410" y="385.84999999999997" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">AF or timeout         CH_C INIT    FAIL no ACK at 0x1E (wiring? QMC5883L?)</text>
+<text x="410" y="399.24999999999994" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">ACK, other id         CH_C INIT    FAIL id=0x......</text>
+<text x="410" y="412.6499999999999" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">failed: mag_start() is never called, channel C stays silent</text>
+</svg>

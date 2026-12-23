@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="470" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="469" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● FLASH LAYOUT - DECIDED IN 1.13, NEVER CHANGES</text>
+<rect x="200" y="64" width="210" height="30" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="305.0" y="83.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 0   16 KB</text>
+<text x="188" y="68" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08000000</text>
+<rect x="200" y="94" width="210" height="30" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="305.0" y="113.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 1   16 KB</text>
+<text x="188" y="98" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08004000</text>
+<rect x="200" y="124" width="210" height="30" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="305.0" y="143.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 2   16 KB</text>
+<text x="188" y="128" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08008000</text>
+<rect x="200" y="154" width="210" height="30" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="305.0" y="173.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 3   16 KB</text>
+<text x="188" y="158" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x0800C000</text>
+<rect x="200" y="184" width="210" height="46" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="305.0" y="211.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 4   64 KB</text>
+<text x="188" y="188" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08010000</text>
+<rect x="200" y="230" width="210" height="62" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="305.0" y="265.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 5   128 KB</text>
+<text x="188" y="234" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08020000</text>
+<rect x="200" y="292" width="210" height="62" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="305.0" y="327.0" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sector 6   128 KB</text>
+<text x="188" y="296" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08040000</text>
+<rect x="200" y="354" width="210" height="62" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="305.0" y="389.0" font-size="11" font-weight="600" fill="#312E81" text-anchor="middle">Sector 7   128 KB</text>
+<text x="188" y="358" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08060000</text>
+<text x="188" y="420" font-size="10.5" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08080000</text>
+<text x="305.0" y="438" font-size="10" font-weight="400" fill="#6B7280" text-anchor="middle">512 KB main flash  (RM0383 Table 4)</text>
+<polyline points="422,66 430,66 430,122 422,122" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+<rect x="450" y="54.0" width="300" height="80" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="460" y="77.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Bootloader  -  32 KB  (sectors 0-1)</text>
+<text x="460" y="92.85" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="start">linker: ORIGIN 0x08000000, LENGTH 32K</text>
+<text x="460" y="106.44999999999999" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="start">write-protected: nWRP0 / nWRP1 (1.15)</text>
+<text x="460" y="120.04999999999998" font-size="10.2" font-weight="400" fill="#93C5FD" text-anchor="start">polled UART, CRC check, jump</text>
+<polyline points="422,126 430,126 430,352 422,352" fill="none" stroke="#B45309" stroke-width="1.6"/>
+<rect x="450" y="195.0" width="300" height="88" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="460" y="222.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">Application  -  352 KB  (sectors 2-6)</text>
+<text x="460" y="237.85" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="start">linker: ORIGIN 0x08008000, LENGTH 352K</text>
+<text x="460" y="251.45" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="start">first act: SCB-&gt;VTOR = 0x08008000</text>
+<text x="460" y="265.05" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="start">512-byte aligned vector table (OK)</text>
+<polyline points="422,356 430,356 430,414 422,414" fill="none" stroke="#4338CA" stroke-width="1.6"/>
+<rect x="450" y="341.0" width="300" height="88" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="460" y="368.85" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="start">Boot metadata  -  128 KB  (sector 7)</text>
+<text x="460" y="383.85" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="start">boot_meta_t at 0x08060000</text>
+<text x="460" y="397.45000000000005" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="start">magic, app_size, app_crc (1.14)</text>
+<text x="460" y="411.05000000000007" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="start">+ version, sensor config, cfg_crc (1.15)</text>
+<rect x="770" y="300" width="214" height="156" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="780" y="342.65" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Why a whole sector?</text>
+<text x="780" y="357.65" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">The F411 erases flash per sector</text>
+<text x="780" y="370.84999999999997" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">(16 / 64 / 128 KB), not per 2 KB</text>
+<text x="780" y="384.04999999999995" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">page. Metadata at 0x0807F800 would</text>
+<text x="780" y="397.24999999999994" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">share sector 7 with the app: erasing</text>
+<text x="780" y="410.44999999999993" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">it would wipe app code. One sector</text>
+<text x="780" y="423.6499999999999" font-size="9.8" font-weight="400" fill="#92400E" text-anchor="start">= one owner = one erase.</text>
+<rect x="770" y="64" width="214" height="108" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="780" y="95.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">SRAM  0x20000000</text>
+<text x="780" y="110.05" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">128 KB, ends 0x2001FFFF</text>
+<text x="780" y="123.64999999999999" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">initial SP = 0x20020000</text>
+<text x="780" y="137.25" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">used by the bootloader, then</text>
+<text x="780" y="150.85" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">re-initialised by the app</text>
+<rect x="770" y="184" width="214" height="100" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="780" y="211.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Programmed by</text>
+<text x="780" y="226.05" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">STM32CubeProgrammer over SWD</text>
+<text x="780" y="239.65" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">boot.bin  @ 0x08000000</text>
+<text x="780" y="253.25" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">app.bin   @ 0x08008000</text>
+<text x="780" y="266.85" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="start">meta.bin  @ 0x08060000</text>
+<rect x="24" y="442" width="14" height="12" rx="3" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="44" y="452" font-size="10" font-weight="400" fill="#374151" text-anchor="start">bootloader</text>
+<rect x="109.0" y="442" width="14" height="12" rx="3" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="129.0" y="452" font-size="10" font-weight="400" fill="#374151" text-anchor="start">application</text>
+<rect x="199.9" y="442" width="14" height="12" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="219.9" y="452" font-size="10" font-weight="400" fill="#374151" text-anchor="start">boot metadata</text>
+</svg>

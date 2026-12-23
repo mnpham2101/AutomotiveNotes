@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="440" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="439" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 2 - SNAPSHOT, SAFE STATE, THEN A RECORD THAT NEEDS NOTHING ELSE</text>
+<rect x="30" y="70" width="190" height="76" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="125.0" y="98.85" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">1  snapshot</text>
+<text x="125.0" y="113.85" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">MMFAR, BFAR first,</text>
+<text x="125.0" y="127.25" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">then CFSR, HFSR, ICSR</text>
+<rect x="242" y="70" width="190" height="76" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="337.0" y="98.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">2  mask</text>
+<text x="337.0" y="113.85" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">__disable_irq()</text>
+<text x="337.0" y="127.25" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">PRIMASK = 1</text>
+<polyline points="224,108 240,108" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="454" y="70" width="190" height="76" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="549.0" y="98.85" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="middle">3  safe state</text>
+<text x="549.0" y="113.85" font-size="10" font-weight="400" fill="#047857" text-anchor="middle">outputs_all_safe()</text>
+<text x="549.0" y="127.25" font-size="10" font-weight="400" fill="#047857" text-anchor="middle">PD12-14 low</text>
+<polyline points="436,108 452,108" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="666" y="70" width="190" height="76" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="761.0" y="98.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">4  UART</text>
+<text x="761.0" y="113.85" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">busy? remember</text>
+<text x="761.0" y="127.25" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">uart_dma_abort()</text>
+<polyline points="648,108 664,108" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="878" y="70" width="190" height="76" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="973.0" y="98.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">5  record</text>
+<text x="973.0" y="113.85" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">polled lines</text>
+<text x="973.0" y="127.25" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">then spin</text>
+<polyline points="860,108 876,108" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<text x="30" y="186" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">Record lines and their sources</text>
+<rect x="30" y="200" width="330" height="32" rx="3" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="40" y="221" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[     2ms] FAULT </text>
+<text x="380" y="221" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">line_begin(): same layout as log_begin(), width 6, grows past 999999</text>
+<rect x="30" y="238" width="330" height="32" rx="3" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="40" y="259" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">CFSR=0x02000000 PC=0x08008F3A</text>
+<text x="380" y="259" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">CFSR (cause)  +  frame[6] (stacked PC: where)</text>
+<rect x="30" y="276" width="330" height="32" rx="3" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="40" y="297" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">UsageFault HFSR=0x00000000</text>
+<text x="380" y="297" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">k_vect_name[ICSR.VECTACTIVE]  +  HFSR (FORCED = escalated)</text>
+<rect x="30" y="314" width="330" height="32" rx="3" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="40" y="335" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">LR=0x080091D5 SP=MSP</text>
+<text x="380" y="335" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">frame[5] (a hint)  +  EXC_RETURN bit 2</text>
+<rect x="30" y="352" width="330" height="32" rx="3" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+<text x="40" y="373" font-size="10.5" font-weight="400" fill="#111827" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">BFAR=0x20020000</text>
+<text x="380" y="373" font-size="10.5" font-weight="400" fill="#374151" text-anchor="start">only if CFSR.BFARVALID (bit 15)  -  MMFAR only if MMARVALID (bit 7)</text>
+<rect x="800" y="186" width="270" height="186" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="935.0" y="243.05" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="middle">Depends only on</text>
+<text x="935.0" y="258.05" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">GPIOD BSRR (one store)</text>
+<text x="935.0" y="271.45" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">USART2 + DMA1 S6 registers</text>
+<text x="935.0" y="284.84999999999997" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">time_ms(): one variable read</text>
+<text x="935.0" y="298.24999999999994" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle"></text>
+<text x="935.0" y="311.6499999999999" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">not: logger ring, printf,</text>
+<text x="935.0" y="325.0499999999999" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">heap, interrupts</text>
+<text x="30" y="410" font-size="10" font-weight="400" fill="#6B7280" text-anchor="start">A DMA transfer cut by uart_dma_abort() leaves half a line: the report sends CR LF first, so the record starts on its own line.</text>
+</svg>

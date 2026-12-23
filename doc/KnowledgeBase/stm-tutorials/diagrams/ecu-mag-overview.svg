@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 540" width="1100" height="540" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="540" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="539" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● 1.21 - HMC5883L: DRDY -&gt; I2C3 EVENTS -&gt; DMA1 STREAM 2 -&gt; CHANNEL C</text>
+<rect x="30" y="70" width="180" height="200" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="120.0" y="134.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">HMC5883L module</text>
+<text x="120.0" y="149.05" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">GY-271, address 0x1E</text>
+<text x="120.0" y="162.45000000000002" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">DRDY -&gt; PC6</text>
+<text x="120.0" y="175.85000000000002" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">SCL  -&gt; PA8</text>
+<text x="120.0" y="189.25000000000003" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">SDA  -&gt; PC9</text>
+<text x="120.0" y="202.65000000000003" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">3V, GND</text>
+<text x="120.0" y="216.05000000000004" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">pull-ups on the module</text>
+<rect x="270" y="70" width="200" height="80" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="370.0" y="100.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">EXTI9_5 dispatcher</text>
+<text x="370.0" y="115.85" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">line 6, falling edge</text>
+<text x="370.0" y="129.25" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">mag_drdy(): START</text>
+<polyline points="210,110 268,110" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<rect x="224.0" y="90.2" width="30.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="239" y="100" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">DRDY</text>
+<rect x="270" y="190" width="200" height="80" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="370.0" y="220.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">I2C3</text>
+<text x="370.0" y="235.85" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">PA8 / PC9, AF4, open-drain</text>
+<text x="370.0" y="249.25" font-size="10" font-weight="400" fill="#93C5FD" text-anchor="middle">100 kHz: CCR 80, TRISE 17</text>
+<polyline points="210,230 268,230" fill="none" stroke="#1E3A5F" stroke-width="2.2"/>
+<rect x="226.8" y="212.2" width="24.5" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="239" y="222" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">bus</text>
+<polyline points="370,150 370,188" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="352.3" y="162.2" width="35.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="370" y="172" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">START</text>
+<rect x="530" y="70" width="230" height="130" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="645.0" y="106.25" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">I2C3_EV  (state machine)</text>
+<text x="645.0" y="121.25" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">SB   -&gt; DR = 0x3C</text>
+<text x="645.0" y="134.45" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">ADDR -&gt; SR2, DR = 0x03</text>
+<text x="645.0" y="147.64999999999998" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">BTF  -&gt; repeated START</text>
+<text x="645.0" y="160.84999999999997" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">SB   -&gt; DR = 0x3D</text>
+<text x="645.0" y="174.04999999999995" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">ADDR -&gt; DMA on, ACK, DMAEN|LAST</text>
+<polyline points="470,215 500,215 500,160 528,160" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="479.5" y="180.2" width="40.9" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="500" y="190" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">events</text>
+<rect x="530" y="215" width="230" height="60" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="645.0" y="242.65" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="middle">I2C3_ER</text>
+<text x="645.0" y="257.65" font-size="9.8" font-weight="400" fill="#B91C1C" text-anchor="middle">AF ARLO BERR OVR: STOP, idle, err++</text>
+<polyline points="470,255 528,255" fill="none" stroke="#DC2626" stroke-width="1.4" marker-end="url(#a-red)"/>
+<rect x="800" y="70" width="270" height="90" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="935.0" y="105.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">DMA1_Stream2 TC</text>
+<text x="935.0" y="120.85" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">STOP; DMAEN, LAST off; idle</text>
+<text x="935.0" y="134.25" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="middle">chan_alive, copy, chan_publish(CH_C)</text>
+<rect x="800" y="190" width="270" height="80" rx="6" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="935.0" y="220.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">DMA1 Stream 2, Channel 3</text>
+<text x="935.0" y="235.85" font-size="10" font-weight="400" fill="#C7D2FE" text-anchor="middle">I2C3_RX, NDTR 6, bytes, MINC</text>
+<text x="935.0" y="249.25" font-size="10" font-weight="400" fill="#C7D2FE" text-anchor="middle">I2C_DR -&gt; s_rx[6]</text>
+<polyline points="760,180 780,180 780,215 798,215" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<rect x="770.5" y="190.2" width="19.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="780" y="200" font-size="9.8" font-weight="500" fill="#4338CA" text-anchor="middle">EN</text>
+<polyline points="370,270 370,300 935,300 935,272" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<rect x="495.1" y="294.2" width="309.8" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="650" y="304" font-size="9.8" font-weight="500" fill="#4338CA" text-anchor="middle">6 data bytes: RXNE -&gt; DMA request; LAST: NACK on byte 6</text>
+<polyline points="935,190 935,162" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="925.5" y="170.2" width="19.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="935" y="180" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">TC</text>
+<rect x="800" y="340" width="270" height="80" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="935.0" y="370.85" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">channel C slot (1.17)</text>
+<text x="935.0" y="385.85" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">s_sample[6] + g_chan[CH_C].ready</text>
+<text x="935.0" y="399.25" font-size="10" font-weight="400" fill="#4338CA" text-anchor="middle">slot full: chan_drop, overrun++</text>
+<polyline points="1070,115 1088,115 1088,380 1072,380" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="470" y="340" width="290" height="80" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="615.0" y="370.85" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">main loop: mag_poll()</text>
+<text x="615.0" y="385.85" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">X, Z, Y -&gt; atan2f(y, x) -&gt; heading</text>
+<text x="615.0" y="399.25" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">deviation, hysteresis, chan_output</text>
+<polyline points="800,380 762,380" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="230" y="340" width="200" height="80" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="330.0" y="370.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">GPIO_C  PD14</text>
+<text x="330.0" y="385.85" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">LD5 red</text>
+<text x="330.0" y="399.25" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">HIGH: deviation &gt; window</text>
+<polyline points="470,380 432,380" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="230" y="445" width="200" height="60" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="330.0" y="472.55" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">UART log</text>
+<text x="330.0" y="487.55" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">CH_C HDG ... GPIO_C=...</text>
+<polyline points="615,420 615,475 432,475" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="30" y="340" width="170" height="165" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="115.0" y="386.55" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="middle">Priority 4</text>
+<text x="115.0" y="401.55" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">EXTI9_5, I2C3_EV,</text>
+<text x="115.0" y="414.95" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">I2C3_ER, DMA1_Stream2</text>
+<text x="115.0" y="428.34999999999997" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle"></text>
+<text x="115.0" y="441.74999999999994" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">never preempt each</text>
+<text x="115.0" y="455.1499999999999" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">other: one writer</text>
+<text x="115.0" y="468.5499999999999" font-size="10" font-weight="400" fill="#92400E" text-anchor="middle">of s_state at a time</text>
+<rect x="470" y="445" width="600" height="60" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="480" y="472.05" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">Start-up (Task 1): polled, 10 ms timeouts, ID 'H43', CRA 0x74 CRB 0x20 Mode 0x00</text>
+<text x="480" y="486.05" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">mag_start(): one read at once, then DRDY routed (unlocks a sensor left mid-read)</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 430" width="1080" height="430" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1080" height="430" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1079" height="429" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● DATA PATH PATTERN - EVERY SENSOR CHANNEL FOLLOWS IT</text>
+<rect x="16" y="52" width="150" height="200" rx="8" fill="#F3F4F6" fill-opacity="0.6" stroke="#E5E7EB" stroke-width="1.2"/>
+<rect x="178" y="52" width="222" height="200" rx="8" fill="#CCFBF1" fill-opacity="0.45" stroke="#99F6E4" stroke-width="1.2"/>
+<rect x="412" y="52" width="136" height="200" rx="8" fill="#EEF2FF" fill-opacity="0.6" stroke="#C7D2FE" stroke-width="1.2"/>
+<rect x="560" y="52" width="232" height="200" rx="8" fill="#FEF3C7" fill-opacity="0.55" stroke="#FDE68A" stroke-width="1.2"/>
+<rect x="804" y="52" width="260" height="200" rx="8" fill="#CCFBF1" fill-opacity="0.45" stroke="#99F6E4" stroke-width="1.2"/>
+<text x="91" y="70" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">HARDWARE</text>
+<text x="289" y="70" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">INTERRUPT CONTEXT</text>
+<text x="480" y="70" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">SHARED STATE</text>
+<text x="676" y="70" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">THREAD CONTEXT</text>
+<text x="934" y="70" font-size="10" font-weight="600" fill="#6B7280" text-anchor="middle">INTERRUPT CONTEXT + HW</text>
+<rect x="28" y="92" width="126" height="120" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="91.0" y="135.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">Sensor</text>
+<text x="91.0" y="150.85" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="middle">MPU-6500</text>
+<text x="91.0" y="164.45" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="middle">HC-SR04</text>
+<text x="91.0" y="178.04999999999998" font-size="10.2" font-weight="400" fill="#4B5563" text-anchor="middle">HMC5883L</text>
+<rect x="192" y="92" width="194" height="120" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="289.0" y="129.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">ISR / DMA-complete</text>
+<text x="289.0" y="144.05" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">copy sample to slot</text>
+<text x="289.0" y="157.65" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">set volatile flag</text>
+<text x="289.0" y="171.25" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">wdg_count[ch]++</text>
+<text x="289.0" y="184.85" font-size="10.2" font-weight="400" fill="#99F6E4" text-anchor="middle">return in a few us</text>
+<rect x="424" y="92" width="112" height="120" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="480.0" y="129.05" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">volatile</text>
+<text x="480.0" y="144.05" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">imu_ready</text>
+<text x="480.0" y="157.65" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">echo_ready</text>
+<text x="480.0" y="171.25" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">mag_ready</text>
+<text x="480.0" y="184.85" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">+ sample slots</text>
+<rect x="572" y="92" width="208" height="120" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="676.0" y="129.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">Main loop</text>
+<text x="676.0" y="144.05" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">flag set? clear it</text>
+<text x="676.0" y="157.65" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">compute derived value</text>
+<text x="676.0" y="171.25" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">threshold -&gt; GPIO (BSRR)</text>
+<text x="676.0" y="184.85" font-size="10.2" font-weight="400" fill="#FDE68A" text-anchor="middle">log_enqueue(record)</text>
+<rect x="816" y="92" width="104" height="120" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="868.0" y="129.05" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">Ring buffer</text>
+<text x="868.0" y="144.05" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">head: main</text>
+<text x="868.0" y="157.65" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">tail: DMA ISR</text>
+<text x="868.0" y="171.25" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">drop + count</text>
+<text x="868.0" y="184.85" font-size="10.2" font-weight="400" fill="#4338CA" text-anchor="middle">when full</text>
+<rect x="940" y="92" width="112" height="120" rx="6" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="996.0" y="129.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">USART2 TX</text>
+<text x="996.0" y="144.05" font-size="10.2" font-weight="400" fill="#C7D2FE" text-anchor="middle">DMA1 S6 Ch4</text>
+<text x="996.0" y="157.65" font-size="10.2" font-weight="400" fill="#C7D2FE" text-anchor="middle">PA2, 115200</text>
+<text x="996.0" y="171.25" font-size="10.2" font-weight="400" fill="#C7D2FE" text-anchor="middle">-&gt; adapter</text>
+<text x="996.0" y="184.85" font-size="10.2" font-weight="400" fill="#C7D2FE" text-anchor="middle">-&gt; PC</text>
+<polyline points="154,152 190,152" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<text x="172" y="236" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="start">SPI DMA / I2C DMA / TIM capture</text>
+<polyline points="386,152 422,152" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<polyline points="536,152 570,152" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="780,152 814,152" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<polyline points="920,152 938,152" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<text x="24" y="286" font-size="10" font-weight="600" fill="#6B7280" text-anchor="start">RULES THE SENSOR DOCUMENTS IMPLEMENT AGAINST</text>
+<text x="36" y="308" font-size="11" font-weight="600" fill="#111827" text-anchor="start">• No sensor I/O in the main loop.</text>
+<text x="250" y="308" font-size="11" font-weight="400" fill="#374151" text-anchor="start">The loop only reads flags and sample slots written by ISRs.</text>
+<text x="36" y="328" font-size="11" font-weight="600" fill="#111827" text-anchor="start">• ISRs are short.</text>
+<text x="250" y="328" font-size="11" font-weight="400" fill="#374151" text-anchor="start">No printf, no blocking wait, no floating-point maths; they copy, flag, and return.</text>
+<text x="36" y="348" font-size="11" font-weight="600" fill="#111827" text-anchor="start">• One writer per shared variable.</text>
+<text x="250" y="348" font-size="11" font-weight="400" fill="#374151" text-anchor="start">Each flag is set by exactly one ISR and cleared only by the main loop.</text>
+<text x="36" y="368" font-size="11" font-weight="600" fill="#111827" text-anchor="start">• Logging never blocks.</text>
+<text x="250" y="368" font-size="11" font-weight="400" fill="#374151" text-anchor="start">log_enqueue() copies the line into the ring buffer; DMA drains it in the background.</text>
+<rect x="24" y="392" width="1032" height="26" rx="5" fill="#111827" stroke="#111827" stroke-width="1.2"/>
+<text x="36" y="410" font-size="11" font-weight="400" fill="#E5E7EB" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  1234ms] CH_A TILT    +2.3deg  ax=-0.01g  GPIO_A=HIGH        &lt;- one record = one line, produced by the main loop</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" width="1000" height="470" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="470" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="469" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - BOOTLOADER IMAGE IN MEMORY (LINKER SCRIPT)</text>
+<text x="210" y="60" font-size="10.5" font-weight="600" fill="#6B7280" text-anchor="middle">FLASH  ORIGIN 0x08000000  LENGTH 32K</text>
+<text x="102" y="76" font-size="10" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08000000</text>
+<rect x="110" y="72" width="200" height="44" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="210.0" y="91.5" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">.isr_vector</text>
+<text x="210.0" y="106.0" font-size="9.6" font-weight="400" fill="#93C5FD" text-anchor="middle">vector table: SP, Reset, ... IRQ85</text>
+<rect x="110" y="116" width="200" height="70" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="210.0" y="148.5" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">.text / .rodata</text>
+<text x="210.0" y="163.0" font-size="9.6" font-weight="400" fill="#93C5FD" text-anchor="middle">code + constant strings</text>
+<rect x="110" y="186" width="200" height="40" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="210.0" y="203.5" font-size="11" font-weight="600" fill="#312E81" text-anchor="middle">.data (load copy)</text>
+<text x="210.0" y="218.0" font-size="9.6" font-weight="400" fill="#4338CA" text-anchor="middle">initial values, copied to RAM</text>
+<rect x="110" y="226" width="200" height="70" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="210.0" y="258.5" font-size="11" font-weight="600" fill="#111827" text-anchor="middle">free</text>
+<text x="210.0" y="273.0" font-size="9.6" font-weight="400" fill="#4B5563" text-anchor="middle">linker error if the image grows past 32 KB</text>
+<text x="102" y="300" font-size="10" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x08008000</text>
+<text x="210.0" y="318" font-size="10" font-weight="400" fill="#B45309" text-anchor="middle">next byte = APP_BASE (application)</text>
+<text x="540" y="60" font-size="10.5" font-weight="600" fill="#6B7280" text-anchor="middle">RAM  ORIGIN 0x20000000  LENGTH 128K</text>
+<text x="442" y="76" font-size="10" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">0x20000000</text>
+<rect x="450" y="72" width="180" height="40" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="540.0" y="89.5" font-size="11" font-weight="600" fill="#312E81" text-anchor="middle">.data</text>
+<text x="540.0" y="104.0" font-size="9.6" font-weight="400" fill="#4338CA" text-anchor="middle">copied from flash by Reset_Handler</text>
+<rect x="450" y="112" width="180" height="40" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="540.0" y="129.5" font-size="11" font-weight="600" fill="#312E81" text-anchor="middle">.bss</text>
+<text x="540.0" y="144.0" font-size="9.6" font-weight="400" fill="#4338CA" text-anchor="middle">zeroed by Reset_Handler</text>
+<rect x="450" y="152" width="180" height="40" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="540.0" y="169.5" font-size="11" font-weight="600" fill="#111827" text-anchor="middle">heap (unused)</text>
+<text x="540.0" y="184.0" font-size="9.6" font-weight="400" fill="#4B5563" text-anchor="middle">no malloc in the bootloader</text>
+<rect x="450" y="192" width="180" height="70" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="540.0" y="231.0" font-size="11" font-weight="600" fill="#111827" text-anchor="middle">free</text>
+<rect x="450" y="262" width="180" height="60" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="540.0" y="289.5" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">stack</text>
+<text x="540.0" y="304.0" font-size="9.6" font-weight="400" fill="#99F6E4" text-anchor="middle">grows down from _estack</text>
+<text x="442" y="326" font-size="10" font-weight="400" fill="#374151" text-anchor="end" font-family="Consolas, 'Cascadia Mono', monospace">_estack 0x20020000</text>
+<polyline points="310,206 448,106" fill="none" stroke="#4338CA" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#a-indigo)"/>
+<rect x="351.3" y="140.2" width="57.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="380" y="150" font-size="9.8" font-weight="500" fill="#4338CA" text-anchor="middle">copy-down</text>
+<rect x="24" y="360" width="610" height="92" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="34" y="390.15" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">flash_layout.h - one source of truth, copied into both projects</text>
+<text x="34" y="405.15" font-size="10" font-weight="400" fill="#92400E" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">BOOT_BASE 0x08000000   BOOT_SIZE 32K     APP_BASE 0x08008000   APP_SIZE_MAX 352K</text>
+<text x="34" y="418.54999999999995" font-size="10" font-weight="400" fill="#92400E" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">META_BASE 0x08060000   META_SIZE 128K    SRAM_START 0x20000000 SRAM_END 0x20020000</text>
+<text x="34" y="431.94999999999993" font-size="10" font-weight="400" fill="#92400E" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">_Static_assert: regions touch, no overlap, APP_BASE 512-byte aligned</text>
+<rect x="660" y="72" width="320" height="170" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="670" y="121.65" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">STM32F411VETX_FLASH.ld (CubeIDE)</text>
+<text x="670" y="136.65" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">MEMORY</text>
+<text x="670" y="149.85" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">{</text>
+<text x="670" y="163.04999999999998" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 128K</text>
+<text x="670" y="176.24999999999997" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 32K</text>
+<text x="670" y="189.44999999999996" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">}</text>
+<text x="670" y="202.64999999999995" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">only LENGTH changes (was 512K)</text>
+<rect x="660" y="262" width="320" height="80" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="670" y="286.15" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">Why shrink LENGTH?</text>
+<text x="670" y="301.15" font-size="10" font-weight="400" fill="#047857" text-anchor="start">The linker now refuses an image that would</text>
+<text x="670" y="314.54999999999995" font-size="10" font-weight="400" fill="#047857" text-anchor="start">spill into sector 2 and be overwritten when</text>
+<text x="670" y="327.94999999999993" font-size="10" font-weight="400" fill="#047857" text-anchor="start">the application is programmed.</text>
+</svg>

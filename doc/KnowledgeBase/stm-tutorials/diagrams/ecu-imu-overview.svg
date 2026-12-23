@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="520" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="519" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● 1.18 - CHANNEL A: MPU-6500 OVER SPI1 WITH A DMA BURST PER SAMPLE</text>
+<rect x="30" y="80" width="170" height="120" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="115.0" y="124.15" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">MPU-6500</text>
+<text x="115.0" y="139.15" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">accel + gyro</text>
+<text x="115.0" y="152.55" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">100 Hz samples</text>
+<text x="115.0" y="165.95000000000002" font-size="10" font-weight="400" fill="#4B5563" text-anchor="middle">INT: 50 us pulse</text>
+<rect x="250" y="70" width="190" height="60" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="345.0" y="97.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">PB1 -&gt; SYSCFG -&gt; EXTI1</text>
+<text x="345.0" y="112.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">rising edge, PR1 latched</text>
+<rect x="250" y="150" width="190" height="60" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="345.0" y="177.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">SPI1  PB3/4/5  AF5</text>
+<text x="345.0" y="192.65" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">mode 3, 1 MHz, CS = PB0</text>
+<polyline points="200,100 248,100" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)"/>
+<rect x="211.8" y="82.2" width="24.5" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="224" y="92" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">INT</text>
+<polyline points="200,180 248,180" fill="none" stroke="#1E3A5F" stroke-width="1.4" marker-end="url(#a-navy)" marker-start="url(#a-navy-r)"/>
+<rect x="211.8" y="162.2" width="24.5" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="224" y="172" font-size="9.8" font-weight="500" fill="#1E3A5F" text-anchor="middle">SPI</text>
+<rect x="490" y="60" width="220" height="80" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="600.0" y="91.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">EXTI1_IRQHandler  (prio 3)</text>
+<text x="600.0" y="106.05" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">busy? count miss : CS low,</text>
+<text x="600.0" y="119.25" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">enable S0, S3, TX/RXDMAEN</text>
+<polyline points="440,100 488,100" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="490" y="170" width="220" height="70" rx="6" fill="#3730A3" stroke="#3730A3" stroke-width="1.2"/>
+<text x="600.0" y="196.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">DMA2 S3 ch3: k_burst_tx -&gt; DR</text>
+<text x="600.0" y="211.05" font-size="9.8" font-weight="400" fill="#C7D2FE" text-anchor="middle">DMA2 S0 ch3: DR -&gt; s_burst_rx</text>
+<text x="600.0" y="224.25" font-size="9.8" font-weight="400" fill="#C7D2FE" text-anchor="middle">15 bytes, 120 us</text>
+<polyline points="600,142 600,168" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<polyline points="440,195 488,195" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)" marker-start="url(#a-indigo-r)"/>
+<rect x="490" y="270" width="220" height="90" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="600.0" y="299.45" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">DMA2_Stream0_IRQHandler (prio 3)</text>
+<text x="600.0" y="314.45" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">BSY = 0, CS high, CR2 = 0</text>
+<text x="600.0" y="327.65" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">TEIF0? count error</text>
+<text x="600.0" y="340.84999999999997" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">alive++, copy bytes 1..6, publish</text>
+<polyline points="600,242 600,268" fill="none" stroke="#4338CA" stroke-width="1.4" marker-end="url(#a-indigo)"/>
+<rect x="614.3" y="246.2" width="35.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="632" y="256" font-size="9.8" font-weight="500" fill="#4338CA" text-anchor="middle">TCIF0</text>
+<rect x="760" y="270" width="150" height="90" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="835.0" y="299.45" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="middle">g_chan[CH_A]</text>
+<text x="835.0" y="314.45" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">ready / alive</text>
+<text x="835.0" y="327.65" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">overrun</text>
+<text x="835.0" y="340.84999999999997" font-size="9.8" font-weight="400" fill="#4338CA" text-anchor="middle">s_sample[6]</text>
+<polyline points="710,315 758,315" fill="none" stroke="#0F766E" stroke-width="1.4" marker-end="url(#a-teal)"/>
+<rect x="710.8" y="297.2" width="46.4" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="734" y="307" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">publish</text>
+<rect x="760" y="60" width="310" height="180" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="915.0" y="114.05" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">imu_poll()  main loop</text>
+<text x="915.0" y="129.05" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_ready -&gt; copy ax, ay, az -&gt; release</text>
+<text x="915.0" y="142.45000000000002" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">tilt = atan2(sqrt(ax^2 + ay^2), az)</text>
+<text x="915.0" y="155.85000000000002" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">cdeg &gt; limit -&gt; alarm on</text>
+<text x="915.0" y="169.25000000000003" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">cdeg + 100 &lt;= limit -&gt; alarm off</text>
+<text x="915.0" y="182.65000000000003" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_output(CH_A, alarm)</text>
+<text x="915.0" y="196.05000000000004" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="middle">chan_log_due -&gt; CH_A TILT line</text>
+<polyline points="835,268 835,242" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="851.0" y="246.2" width="30.0" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="866" y="256" font-size="9.8" font-weight="500" fill="#B45309" text-anchor="middle">take</text>
+<rect x="950" y="270" width="120" height="90" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="1010.0" y="306.05" font-size="11.5" font-weight="600" fill="#111827" text-anchor="middle">PD12  LD4</text>
+<text x="1010.0" y="321.05" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">GPIO_A</text>
+<text x="1010.0" y="334.25" font-size="9.8" font-weight="400" fill="#4B5563" text-anchor="middle">(green)</text>
+<polyline points="1010,242 1010,268" fill="none" stroke="#B45309" stroke-width="1.4" marker-end="url(#a-amber)"/>
+<rect x="30" y="400" width="520" height="90" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="40" y="435.85" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Start-up (polled, before interrupts)</text>
+<text x="40" y="450.85" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">100 ms -&gt; H_RESET -&gt; 100 ms -&gt; I2C_IF_DIS -&gt; CLKSEL 1 -&gt; WHO_AM_I 0x70</text>
+<text x="40" y="464.25" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">CONFIG 3, SMPLRT_DIV 9, ranges +-250 dps / +-2 g, ACCEL_CONFIG2 3, INT_PIN_CFG 0x10, INT_ENABLE 1</text>
+<rect x="580" y="400" width="490" height="90" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="590" y="435.85" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Log</text>
+<text x="590" y="450.85" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[   201ms] CH_A INIT    MPU-6500 WHO_AM_I=0x70 rate=100Hz</text>
+<text x="590" y="464.25" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">[  2346ms] CH_A TILT    17.2deg  ax=+0.29g  GPIO_A=HIGH</text>
+</svg>

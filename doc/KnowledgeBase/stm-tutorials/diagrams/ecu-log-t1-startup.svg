@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1000" height="430" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="999" height="429" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - APPLICATION START-UP</text>
+<rect x="30" y="70" width="280" height="150" rx="6" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="40" y="122.45" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Left by the bootloader (1.14 T4)</text>
+<text x="40" y="137.45" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">SysTick off, NVIC lines off + unpended</text>
+<text x="40" y="150.85" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">GPIOA, GPIOD, CRC, USART2 reset</text>
+<text x="40" y="164.25" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">VTOR = 0x08008000, PRIMASK = 0</text>
+<text x="40" y="177.65" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">HSI 16 MHz, prescalers 1</text>
+<rect x="350" y="70" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="500.0" y="90.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">SCB-&gt;VTOR = APP_BASE</text>
+<text x="500.0" y="104.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">own table, whoever started us</text>
+<rect x="350" y="126" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="500.0" y="146.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">fpu_enable()</text>
+<text x="500.0" y="160.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">CPACR |= 0xF &lt;&lt; 20, DSB, ISB</text>
+<polyline points="500,116 500,125" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="350" y="182" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="500.0" y="202.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">NVIC_SetPriorityGrouping(3)</text>
+<text x="500.0" y="216.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">16 preemption levels</text>
+<polyline points="500,172 500,181" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="350" y="238" width="300" height="46" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="500.0" y="258.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">time_init()</text>
+<text x="500.0" y="272.9" font-size="9.8" font-weight="400" fill="#99F6E4" text-anchor="middle">SysTick LOAD 15999, prio 15</text>
+<polyline points="500,228 500,237" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="350" y="294" width="300" height="46" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="500.0" y="314.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">outputs_init()</text>
+<text x="500.0" y="328.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">PD12-15 low, then output</text>
+<polyline points="500,284 500,293" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="350" y="350" width="300" height="46" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="500.0" y="370.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">main loop</text>
+<text x="500.0" y="384.9" font-size="9.8" font-weight="400" fill="#FDE68A" text-anchor="middle">heartbeat every 500 ms</text>
+<polyline points="500,340 500,349" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<polyline points="310,145 348,93" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="690" y="70" width="280" height="110" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+<text x="700" y="109.15" font-size="11.5" font-weight="600" fill="#065F46" text-anchor="start">Check over SWD (mode=HOTPLUG)</text>
+<text x="700" y="124.15" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">VTOR  0xE000ED08 = 0x08008000</text>
+<text x="700" y="137.55" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">CPACR 0xE000ED88 = 0x00F00000</text>
+<text x="700" y="150.95000000000002" font-size="10" font-weight="400" fill="#047857" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">AIRCR 0xE000ED0C = 0xFA050300</text>
+<rect x="690" y="200" width="280" height="120" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="700" y="237.45" font-size="11.5" font-weight="600" fill="#92400E" text-anchor="start">Time rules</text>
+<text x="700" y="252.45" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">1 tick = 16 000 HSI cycles = 1 ms</text>
+<text x="700" y="265.84999999999997" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">elapsed:  (now - start) &gt;= period</text>
+<text x="700" y="279.24999999999994" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">deadline: (int32_t)(now - next) &gt;= 0</text>
+<text x="700" y="292.6499999999999" font-size="10" font-weight="400" fill="#92400E" text-anchor="start">both survive the 49.7-day wrap</text>
+<rect x="30" y="240" width="280" height="120" rx="6" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+<text x="40" y="284.15" font-size="11.5" font-weight="600" fill="#111827" text-anchor="start">Why BSRR for outputs</text>
+<text x="40" y="299.15" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">ODR |= bit: read, modify, write</text>
+<text x="40" y="312.54999999999995" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">an ISR in between is undone</text>
+<text x="40" y="325.94999999999993" font-size="10" font-weight="400" fill="#4B5563" text-anchor="start">BSRR: one store, only bits written as 1</text>
+<text x="30" y="410" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">Order: VTOR before the first interrupt, FPU before any float, grouping before any priority.</text>
+</svg>

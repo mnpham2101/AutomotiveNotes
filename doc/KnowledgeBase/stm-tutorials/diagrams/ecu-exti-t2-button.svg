@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 440" width="1100" height="440" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="440" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="439" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 2 - B1: THE ISR RECORDS EDGES, THE MAIN LOOP ACCEPTS A SETTLED LEVEL</text>
+<path d="M101.9,120.0 L156.2,120.0 L156.2,120.0 L156.2,80.0 L159.0,80.0 L159.0,120.0 L161.2,120.0 L161.2,80.0 L165.6,80.0 L165.6,120.0 L168.1,120.0 L168.1,80.0 L175.3,80.0 L698.5,80.0 L698.5,80.0 L698.5,120.0 L701.0,120.0 L701.0,80.0 L704.6,80.0 L704.6,120.0 L706.8,120.0 L706.8,80.0 L711.8,80.0 L711.8,120.0 L1060.0,120.0" fill="none" stroke="#1E3A5F" stroke-width="1.6"/>
+<text x="30" y="104" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">PA0</text>
+<text x="30" y="164" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">EXTI0 ISR</text>
+<rect x="155.15384615384616" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="158.04615384615386" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="160.2153846153846" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="164.55384615384617" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="167.08461538461538" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="697.4615384615385" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="699.9923076923077" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="703.6076923076923" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="705.776923076923" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="710.8384615384615" y="150" width="4" height="20" rx="1" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<rect x="97.2" y="176.2" width="128.7" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="161.5769230769231" y="186" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">edges++, edge_ms = now</text>
+<rect x="639.5" y="176.2" width="128.7" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="703.8846153846154" y="186" font-size="9.8" font-weight="500" fill="#0F766E" text-anchor="middle">edges++, edge_ms = now</text>
+<rect x="168.08461538461538" y="205" width="90.38461538461539" height="18" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="213.27692307692308" y="218" font-size="9.5" font-weight="400" fill="#92400E" text-anchor="middle">50 ms quiet</text>
+<rect x="711.8384615384615" y="205" width="90.38461538461547" height="18" rx="2" fill="#FFFBEB" stroke="#D97706" stroke-width="1.2"/>
+<text x="757.0307692307692" y="218" font-size="9.5" font-weight="400" fill="#92400E" text-anchor="middle">50 ms quiet</text>
+<text x="30" y="218" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">settle</text>
+<text x="30" y="258" font-size="10.5" font-weight="600" fill="#1E3A5F" text-anchor="start">accepted</text>
+<path d="M101.9,268.0 L258.5,268.0 L258.5,248.0 L802.2,248.0 L802.2,268.0 L1060.0,268.0" fill="none" stroke="#059669" stroke-width="1.6"/>
+<rect x="254.5" y="228.2" width="172.6" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="258.46923076923076" y="238" font-size="9.8" font-weight="500" fill="#059669" text-anchor="start">press: return 1  -&gt;  BTN B1 xN</text>
+<rect x="798.2" y="280.2" width="101.3" height="13.8" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+<text x="802.223076923077" y="290" font-size="9.8" font-weight="500" fill="#059669" text-anchor="start">release: return 0</text>
+<rect x="30" y="320" width="330" height="105" rx="6" fill="#0F766E" stroke="#0F766E" stroke-width="1.2"/>
+<text x="40" y="356.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">EXTI0_IRQHandler  (prio 6, both edges)</text>
+<text x="40" y="371.65" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">PR = PR0</text>
+<text x="40" y="385.04999999999995" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">edge_ms = time_ms()</text>
+<text x="40" y="398.44999999999993" font-size="10" font-weight="400" fill="#99F6E4" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">edges++</text>
+<rect x="385" y="320" width="330" height="105" rx="6" fill="#B45309" stroke="#B45309" stroke-width="1.2"/>
+<text x="395" y="356.65" font-size="11.5" font-weight="600" fill="#FFFFFF" text-anchor="start">button_take()  main loop</text>
+<text x="395" y="371.65" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">no new edge, or &lt; 50 ms -&gt; 0</text>
+<text x="395" y="385.04999999999995" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">level = PA0; same as accepted -&gt; 0</text>
+<text x="395" y="398.44999999999993" font-size="10" font-weight="400" fill="#FDE68A" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">changed: accept; 1 if now high</text>
+<rect x="740" y="320" width="330" height="105" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+<text x="750" y="356.65" font-size="11.5" font-weight="600" fill="#991B1B" text-anchor="start">Why not 'rising edges 50 ms apart'</text>
+<text x="750" y="371.65" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">release bounce contains rising edges</text>
+<text x="750" y="385.04999999999995" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">a press held &gt; 50 ms would count twice</text>
+<text x="750" y="398.44999999999993" font-size="10" font-weight="400" fill="#B91C1C" text-anchor="start">-&gt; decide on settled levels instead</text>
+</svg>

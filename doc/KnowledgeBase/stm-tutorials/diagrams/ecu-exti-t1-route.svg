@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400" font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+<defs><marker id="a-grey" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#6B7280"/></marker><marker id="a-navy" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#1E3A5F"/></marker><marker id="a-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#0F766E"/></marker><marker id="a-amber" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#B45309"/></marker><marker id="a-indigo" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#4338CA"/></marker><marker id="a-red" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#DC2626"/></marker><marker id="a-green" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,1 L8,4.5 L0,8Z" fill="#059669"/></marker></defs>
+<rect width="1100" height="400" fill="#FFFFFF" rx="8"/>
+<rect x="0.5" y="0.5" width="1099" height="399" fill="none" stroke="#E2E6ED" rx="8"/>
+<text x="24" y="30" font-size="13" font-weight="600" fill="#1E3A5F" text-anchor="start" letter-spacing=".04em">● TASK 1 - EXTI_ROUTE(PORT, LINE, EDGES)</text>
+<rect x="30" y="70" width="190" height="64" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="125.0" y="99.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">1  SYSCFGEN</text>
+<text x="125.0" y="113.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">RCC_APB2ENR bit 14</text>
+<rect x="242" y="70" width="190" height="64" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="337.0" y="99.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">2  EXTICR[line / 4]</text>
+<text x="337.0" y="113.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">field (line % 4) x 4 = port</text>
+<polyline points="224,102 240,102" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="454" y="70" width="190" height="64" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="549.0" y="99.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">3  RTSR / FTSR</text>
+<text x="549.0" y="113.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">set or clear each edge bit</text>
+<polyline points="436,102 452,102" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="666" y="70" width="190" height="64" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="761.0" y="99.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">4  PR = bit</text>
+<text x="761.0" y="113.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">drop a stale edge</text>
+<polyline points="648,102 664,102" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<rect x="878" y="70" width="190" height="64" rx="6" fill="#1E3A5F" stroke="#1E3A5F" stroke-width="1.2"/>
+<text x="973.0" y="99.4" font-size="11" font-weight="600" fill="#FFFFFF" text-anchor="middle">5  IMR |= bit</text>
+<text x="973.0" y="113.9" font-size="9.8" font-weight="400" fill="#93C5FD" text-anchor="middle">line unmasked</text>
+<polyline points="860,102 876,102" fill="none" stroke="#6B7280" stroke-width="1.4" marker-end="url(#a-grey)"/>
+<text x="30" y="175" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">SYSCFG_EXTICR1  (lines 0-3)</text>
+<rect x="30" y="185" width="156" height="46" rx="3" fill="#F9FAFB" stroke="#6366F1" stroke-width="1.2"/>
+<text x="108" y="203" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI3[3:0]  bits 15:12</text>
+<text x="108" y="222" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000</text>
+<rect x="190" y="185" width="156" height="46" rx="3" fill="#F9FAFB" stroke="#6366F1" stroke-width="1.2"/>
+<text x="268" y="203" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI2[3:0]  bits 11:8</text>
+<text x="268" y="222" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000</text>
+<rect x="350" y="185" width="156" height="46" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="428" y="203" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI1[3:0]  bits 7:4</text>
+<text x="428" y="222" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0001  PB</text>
+<rect x="510" y="185" width="156" height="46" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="588" y="203" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI0[3:0]  bits 3:0</text>
+<text x="588" y="222" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000  PA</text>
+<text x="30" y="262" font-size="11" font-weight="600" fill="#1E3A5F" text-anchor="start">SYSCFG_EXTICR2  (lines 4-7)</text>
+<rect x="30" y="272" width="156" height="46" rx="3" fill="#F9FAFB" stroke="#6366F1" stroke-width="1.2"/>
+<text x="108" y="290" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI7[3:0]  bits 15:12</text>
+<text x="108" y="309" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000</text>
+<rect x="190" y="272" width="156" height="46" rx="3" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="268" y="290" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI6[3:0]  bits 11:8</text>
+<text x="268" y="309" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0010  PC</text>
+<rect x="350" y="272" width="156" height="46" rx="3" fill="#F9FAFB" stroke="#6366F1" stroke-width="1.2"/>
+<text x="428" y="290" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI5[3:0]  bits 7:4</text>
+<text x="428" y="309" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000</text>
+<rect x="510" y="272" width="156" height="46" rx="3" fill="#F9FAFB" stroke="#6366F1" stroke-width="1.2"/>
+<text x="588" y="290" font-size="9.8" font-weight="400" fill="#312E81" text-anchor="middle">EXTI4[3:0]  bits 3:0</text>
+<text x="588" y="309" font-size="10.5" font-weight="400" fill="#4338CA" text-anchor="middle" font-family="Consolas, 'Cascadia Mono', monospace">0000</text>
+<rect x="700" y="170" width="370" height="150" rx="6" fill="#EEF2FF" stroke="#6366F1" stroke-width="1.2"/>
+<text x="710" y="215.75" font-size="11.5" font-weight="600" fill="#312E81" text-anchor="start">Codes (RM0383 7.2.3)</text>
+<text x="710" y="230.75" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0000 PA   0001 PB   0010 PC</text>
+<text x="710" y="244.15" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">0011 PD   0100 PE   0111 PH</text>
+<text x="710" y="257.55" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace"></text>
+<text x="710" y="270.95" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">imu.c:  pin_mode(PB1, input)</text>
+<text x="710" y="284.34999999999997" font-size="10" font-weight="400" fill="#4338CA" text-anchor="start" font-family="Consolas, 'Cascadia Mono', monospace">exti_route(EXTI_PORT_B, 1, EXTI_RISING)</text>
+<text x="30" y="360" font-size="10.5" font-weight="400" fill="#6B7280" text-anchor="start">The module keeps what is specific to it: the GPIO mode and pull, and irq_enable() with its own priority (imu_start).</text>
+</svg>
